@@ -4,6 +4,15 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.63 BETA (2026-06-14)
+
+**AutoSync ZIP source: subdirectory hint and clearer prompts**
+
+- When the configured ZIP source folder contains no ZIP files at the top level, AutoSync now scans one level of subdirectories and lists any that do contain ZIPs — so you can immediately see the correct path to enter. This covers both interactive and unattended mode, and applies to the main collection source and the supplementary source.
+- The ZIP source path prompts now include a note that the path must point *directly* at the folder containing the ZIP files (not a parent folder), plus an example path.
+
+---
+
 ## v0.62 BETA (2026-06-14)
 
 **Supplementary game library support in AutoSync**

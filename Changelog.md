@@ -4,6 +4,16 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.67 BETA (2026-06-14)
+
+**Bug fix: D (Done) with empty queue now works correctly**
+
+- Pressing D with no games in the queue now proceeds correctly instead of blocking with "Queue is empty." D always means "proceed with what I selected" -- an empty queue extracts zero games. Use **A** to extract everything.
+- In the combined picker (main + supplementary), selecting games from the main collection but nothing from supplementary now correctly **skips supplementary extraction**. Previously D with an empty supplementary queue would extract all supplementary games.
+- `Expand-ZipFileSafe` archive handle leak fixed: `ZipFile::OpenRead` is now inside the `try` block so a failure cannot leak the handle.
+
+---
+
 ## v0.66 BETA (2026-06-14)
 
 **AutoSync: combined picker, extraction progress bar, network staging**

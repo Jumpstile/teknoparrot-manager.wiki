@@ -61,12 +61,14 @@ Then the selection menu:
 
 | Key | Action |
 |---|---|
-| A | All unextracted games -- fastest option for a full library |
+| A | All unextracted games -- extract everything not yet on disk |
 | L | Browse A-Z paginated list, pick by number |
 | S | Search by keyword, pick by number |
-| D | Done -- proceed with current queue |
+| D | Done -- proceed with current selection |
 
-You can switch freely between Browse (L) and Search (S) to build up a queue across multiple selections before pressing D. The header always shows how many games are queued.
+**A vs D with empty queue:** Pressing **A** extracts every unextracted game from both sources. Pressing **D** with nothing in the queue extracts **zero games** -- it skips that source entirely. If you select games from the main collection but nothing from supplementary, supplementary extraction is skipped. The header always shows how many games are queued.
+
+You can switch freely between Browse (L) and Search (S) to build up a queue across multiple selections before pressing D.
 
 ### Browse (L)
 

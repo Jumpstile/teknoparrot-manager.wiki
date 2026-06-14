@@ -10,6 +10,31 @@ Use AutoSync when your games are stored as ZIP files -- for example, on a NAS ru
 
 ---
 
+## Supplementary games folder
+
+AutoSync supports a second, optional ZIP source called the **supplementary folder**. Use it for a separate library of extra or regional games that you keep apart from your main collection.
+
+On the first AutoSync run (or whenever no supplementary folder is configured), the script asks:
+
+```
+  Supplementary games folder (optional)
+  Point directly at the folder containing the Supplementary .zip files, not a parent folder.
+  Example: W:\ROMS\TeknoParrot Supplementary
+  Path (or press Enter to skip):
+```
+
+Press **Enter** to skip. If you enter a valid path the folder is saved to config and used on every subsequent AutoSync run, showing its own game selection menu and its own extraction summary before the combined registration pass.
+
+The supplementary folder:
+- Extracts into the **same staging folder** as the main collection
+- Must not overlap the main ZIP source folder or the staging folder
+- Must not be inside the TeknoParrot folder
+- Is not prompted in Unattended mode -- set it interactively first
+
+To remove it later: press N at the "Use these settings?" prompt on the next run, which re-runs the config questions including the supplementary prompt.
+
+---
+
 ## Staging folder rules
 
 The script enforces these rules to keep your library healthy:

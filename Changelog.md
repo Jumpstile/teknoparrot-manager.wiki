@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.65 BETA (2026-06-14)
+
+**Bug fix: AutoSync supplementary source prompt now shown correctly**
+
+- The supplementary ZIP folder prompt was being suppressed when the user accepted a saved configuration that predated the supplementary feature. Users with an existing config that had no supplementary folder set would never be asked to configure one. Fixed so the prompt now appears whenever the supplementary source is not configured, mirroring the behaviour of the main collection prompt. In Unattended mode the prompt is still skipped (configure it interactively first).
+
+---
+
 ## v0.64 BETA (2026-06-14)
 
 **Registration improvements: .xbe/.dll scanning and profile code fuzzy pass**

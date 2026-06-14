@@ -4,6 +4,21 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.64 BETA (2026-06-14)
+
+**Registration improvements: .xbe/.dll scanning and profile code fuzzy pass**
+
+- `.xbe` and `.dll` files are now included when scanning for game executables. Sega Chihiro games emulated via cxbxr (Virtua Cop 3, OutRun 2, Ollie King, etc.) use `.xbe` files; Konami PC arcade games (DanceDanceRevolution 2013, Steel Chronicle, Silent Scope Bone Eater, Metal Gear Arcade, Love Plus Arcade) use a game-specific `.dll`. Both were previously invisible to the scanner.
+- A third registration pass now Dice-matches normalised folder names against normalised GameProfile code names. This catches games with an empty `<ExecutableName>` in their profile (BladeStrangers, LuigisMansion, MaiMaiGreen, PokkenTournament, ProjectDiva, SonicDashExtreme, StreetFighterVTypeArcade, HydroThunder, and others) that fell through the exe-index and dat passes.
+
+**Security / reliability**
+
+- TLS protocol now uses bitwise OR so existing protocols (e.g. TLS 1.3) are preserved rather than replaced. Redundant per-function TLS lines removed.
+- Eggman dat download fallback updated from deprecated `WebClient.DownloadFile` to `Invoke-WebRequest`.
+- dgVoodoo2 API scan now logs profile parse errors instead of discarding them silently.
+
+---
+
 ## v0.63 BETA (2026-06-14)
 
 **AutoSync ZIP source: subdirectory hint and clearer prompts**

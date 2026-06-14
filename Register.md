@@ -14,6 +14,7 @@ Use this mode when your games are already extracted. [[AutoSync]] (mode 1) runs 
 | **Registered (fuzzy)** | Folder name matched a specific profile by similarity score -- shown in cyan, spot-check the match |
 | **Registered (dat/exact)** | Game folder name matched a dat entry exactly -- profile code taken from the dat |
 | **Registered (dat/fuzzy)** | Game folder name matched a dat entry by fuzzy similarity |
+| **Registered (code/fuzzy)** | Folder name matched a profile code by similarity -- used for games with empty ExecutableName |
 | **Already set** | A profile for this game already exists -- left exactly as-is |
 | **Register manually** | Executable is shared, folder name did not match confidently enough -- see ACTION REQUIRED |
 
@@ -48,6 +49,18 @@ Meaningful parenthesised names like `(Special Edition)` are kept -- they may be 
 ```json
 { "forceArchetype": { "WrongCode": "CorrectCode" } }
 ```
+
+---
+
+## Registration passes
+
+The script runs three passes to resolve every game:
+
+1. **Exe-index pass** -- matches each scanned executable filename against all GameProfile `<ExecutableName>` values. Handles `.exe`, `.elf`, `.iso`, `.gcm`, `.gcz`, `.bin`, `.e4`, `.zip`, `.xbe` (Sega Chihiro/cxbxr games such as Virtua Cop 3, OutRun 2, Ollie King), and `.dll` (Konami PC arcade games such as DanceDanceRevolution 2013, Steel Chronicle, Silent Scope Bone Eater, Metal Gear Arcade, Love Plus Arcade).
+
+2. **Dat pass** -- for folders that survived pass 1 without a match, normalises the folder name and looks it up in the Eggman dat. Handles ELF / pcsx2x6 games and shared executables not already resolved by fuzzy matching.
+
+3. **Profile code pass** -- for folders still unmatched after pass 2, Dice-compares the normalised folder name against every normalised GameProfile code. Resolves games whose profile has an empty `<ExecutableName>` (BladeStrangers, LuigisMansion, MaiMaiGreen, PokkenTournament, ProjectDiva, SonicDashExtreme, StreetFighterVTypeArcade, HydroThunder, and others).
 
 ---
 

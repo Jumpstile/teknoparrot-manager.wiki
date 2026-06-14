@@ -1,0 +1,99 @@
+# Quick Start
+
+Get TeknoParrot Manager running in a few minutes. For full details on any topic, see the relevant page linked throughout.
+
+---
+
+## Requirements
+
+- Windows 10 or 11
+- PowerShell 5.1 or later (built in — no install needed)
+- TeknoParrot installed, with `TeknoParrotUi.exe` run at least once so it has downloaded its GameProfiles folder
+- Your games as ZIP files on a NAS/drive (for AutoSync) or already extracted into per-game subfolders
+
+---
+
+## Run it
+
+**1.** Open PowerShell in the folder containing `TeknoParrot-Manager.ps1`:
+
+```
+cd "C:\path\to\TeknoParrot\Scripts"
+```
+
+**2.** Start the script:
+
+```
+.\TeknoParrot-Manager.ps1
+```
+
+If the script is blocked by execution policy, allow it for this session only:
+
+```
+powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
+```
+
+**3.** On first run the script scans common install locations for `TeknoParrotUi.exe` and offers a match. Confirm it or type the path manually.
+
+**4.** Pick a mode:
+
+| # | Mode | Use when |
+|---|---|---|
+| 1 | AutoSync | Games are ZIPs on a NAS or local drive |
+| 2 | Register only | Games are already extracted |
+| 3 | Restore backup | You want to roll back UserProfiles |
+| 4 | Crosshair setup | You want custom cursors on lightgun games |
+| 5 | ReShade setup | You want visual enhancements |
+| 6 | dgVoodoo2 setup | Games crash or show black screens |
+| 7 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
+| 8 | Exit | |
+
+After each mode completes you return to this menu.
+
+**5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Then choose what to extract:
+
+| Key | Action |
+|---|---|
+| A | All unextracted games |
+| L | Browse A-Z list, pick by number |
+| S | Search by keyword, pick by number |
+| D | Done — proceed with current queue |
+
+**6.** Launch `TeknoParrotUi.exe` — your games now appear.
+
+---
+
+## Copy your controls (recommended)
+
+1. In TeknoParrot, fully bind **one game per control type** — buttons, axes, Test, Service, Coin, Start. Good starting points:
+   - **Fighting/buttons:** Street Fighter III, BlazBlue, Tekken 7
+   - **Driving:** Daytona Championship USA, Initial D, OutRun 2 SP
+   - **Lightgun:** House of the Dead 4, Aliens Extermination
+   - **Trackball:** Golden Tee Live, Silver Strike Bowling
+
+2. Re-run the script. After registration it runs propagation automatically, copying those controls to every other game of the same type.
+
+3. Launch **one** updated game and test it before trusting the rest.
+
+---
+
+## Optional features (run any time from the menu)
+
+- **[[Crosshairs]] (mode 4)** — 321 crosshair designs included; pick by number from an HTML preview.
+- **[[ReShade]] (mode 5)** — sharpening, CRT scanlines, colour. Already bundled in the ZIP release.
+- **[[dgVoodoo2]] (mode 6)** — only needed for games that crash or show black screens.
+- **[[GPU Fix]] (mode 7)** — safe to run any time; re-run after changing GPU or drivers.
+
+---
+
+## If something goes wrong
+
+Profiles are backed up automatically at the start of every run to:
+
+```
+<TeknoParrotRoot>\UserProfiles\FullBackup\<date_time>\
+```
+
+To restore: choose **mode 3 — Restore backup** from the main menu.
+
+See [[Troubleshooting]] for common problems.

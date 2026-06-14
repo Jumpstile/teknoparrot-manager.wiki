@@ -23,7 +23,7 @@ On the first AutoSync run (or whenever no supplementary folder is configured), t
   Path (or press Enter to skip):
 ```
 
-Press **Enter** to skip. If you enter a valid path the folder is saved to config and used on every subsequent AutoSync run, showing its own game selection menu and its own extraction summary before the combined registration pass.
+Press **Enter** to skip. If you enter a valid path the folder is saved to config and used on every subsequent AutoSync run. Both sources are then presented in a **single combined game picker** so you select from the entire library at once.
 
 The supplementary folder:
 - Extracts into the **same staging folder** as the main collection
@@ -39,7 +39,7 @@ To remove it later: press N at the "Use these settings?" prompt on the next run,
 
 The script enforces these rules to keep your library healthy:
 
-- Must be on a **local drive** (network extraction is too slow)
+- **Local drive recommended.** Network drives are allowed -- the script runs a write-speed benchmark and warns if throughput is too low for smooth extraction or gameplay. You can still proceed if you accept the risk.
 - Must **not** be inside the TeknoParrot folder
 - Must **not** overlap the ZIP source folder
 - Must have enough free space -- the script warns if the drive has less than ~1.5x the total ZIP size and asks before continuing
@@ -50,11 +50,11 @@ Example: `D:\TeknoParrotGames`
 
 ## Game selection menu
 
-After entering your folders the script scans the staging folder and filters out games already extracted. It then shows:
+After entering your folders the script scans both sources, filters out games already extracted, and shows a **combined list**. When a supplementary library is configured, entries from it are marked `[+]` and the header shows per-source counts:
 
 ```
 347 game(s) already extracted -- not shown.
-136 game(s) available to extract.
+136 game(s) available to extract (104 collection, 32 supplementary [+]).
 ```
 
 Then the selection menu:
@@ -70,7 +70,7 @@ You can switch freely between Browse (L) and Search (S) to build up a queue acro
 
 ### Browse (L)
 
-Shows unextracted games in alphabetical order, 20 at a time. Commands:
+Shows unextracted games in alphabetical order, 20 at a time. Supplementary titles are marked `[+]`. Commands:
 
 | Key | Action |
 |---|---|
@@ -84,11 +84,15 @@ Games already queued are marked with `*`.
 
 ### Search (S)
 
-Type any part of a game name. Matching unextracted games are shown numbered. Type numbers or ranges to add them to the queue. Type `back` to return to the menu or `done` to finish.
+Type any part of a game name. Matching unextracted games are shown numbered (supplementary marked `[+]`). Type numbers or ranges to add them to the queue. Type `back` to return to the menu or `done` to finish.
 
 ---
 
 ## Extraction behaviour
+
+A real-time progress bar shows file count and percentage during each game's extraction.
+
+
 
 - **Naming:** Extraction folders use the raw ZIP filename, matching the collection's naming convention. If a game was previously extracted under an older naming convention (spaces vs no spaces between bracket groups), the script recognises the existing folder and does not create a duplicate.
 

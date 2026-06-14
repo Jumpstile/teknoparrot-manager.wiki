@@ -4,6 +4,17 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.66 BETA (2026-06-14)
+
+**AutoSync: combined picker, extraction progress bar, network staging**
+
+- Game selection now combines the main collection and supplementary library into one A-Z list. Supplementary entries are marked `[+]` and the header shows per-source counts. No more two separate menus back to back.
+- A real-time progress bar now shows file count and percentage during each extraction. Previously the screen showed a blinking cursor with no feedback.
+- The staging folder can now be on a network drive. The previous hard error is replaced by a write-speed benchmark: the script measures throughput, rates it, and asks Y/N whether to proceed.
+- Supplementary source validation now runs before the picker so errors appear before you're asked to make a selection.
+
+---
+
 ## v0.65 BETA (2026-06-14)
 
 **Bug fix: AutoSync supplementary source prompt now shown correctly**

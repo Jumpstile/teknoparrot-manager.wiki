@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.62 BETA (2026-06-14)
+
+**Supplementary game library support in AutoSync**
+
+- AutoSync now supports a second optional ZIP source folder for the TeknoParrot Supplementary collection. When configured, a separate game picker and extraction pass runs after the main collection, both extracting into the same staging folder and sharing the same sync-state file. The supplementary ZIP source is saved to config so subsequent runs use it automatically without re-prompting.
+
+---
+
 ## v0.61 BETA (2026-06-14)
 
 **EggmanDat URL validation fix**

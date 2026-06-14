@@ -4,6 +4,16 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.68 BETA (2026-06-14)
+
+**Bug fixes: AutoSync crash and ZIP source paths not saved between runs**
+
+- Fixed a crash at AutoSync startup: the queue-status header used `(if ...)` inline as a cmdlet argument, which PowerShell 5.1 does not allow. Changed to `$(if ...)` subexpression syntax.
+- Fixed the main collection ZIP folder and supplementary ZIP folder not being remembered between runs. Both are prompted inside the main menu loop after the initial config save runs, so they were always written as null/empty. A config re-save now fires immediately after the paths are captured.
+- Fixed the supplementary folder prompt repeating every run when the user had explicitly skipped it. A deliberate skip (pressing Enter) is now saved as an empty string and distinguished from "never asked" so the prompt does not reappear.
+
+---
+
 ## v0.67 BETA (2026-06-14)
 
 **Bug fix: D (Done) with empty queue now works correctly**

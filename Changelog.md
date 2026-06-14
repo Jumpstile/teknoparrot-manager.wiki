@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.69 BETA (2026-06-14)
+
+**Bug fix: supplementary ZIP source prompt now re-appears after a prior skip**
+
+- Fixed the supplementary source prompt being silently skipped when the user had previously pressed Enter to skip it. The v0.68 fix saved an empty string to suppress re-prompting, but this left users with no way to add a supplementary source on a later run without editing the config JSON manually. The prompt now fires whenever the supplementary path is not configured (null or empty), regardless of prior skips.
+
+---
+
 ## v0.68 BETA (2026-06-14)
 
 **Bug fixes: AutoSync crash and ZIP source paths not saved between runs**

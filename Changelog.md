@@ -4,6 +4,15 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.74 BETA (2026-06-16)
+
+**README restructure (no script changes)**
+
+- Added **Who is this for?** section near the top so readers can immediately judge whether the script suits their setup.
+- Condensed **How fuzzy matching works** to a plain decision table. Full algorithm details moved to a new appendix at the end of the README.
+
+---
+
 ## v0.69 BETA (2026-06-14)
 
 **Bug fix: supplementary ZIP source prompt now re-appears after a prior skip**

@@ -27,6 +27,42 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 
 ---
 
+## Who is this for?
+
+TeknoParrot Manager is intended for:
+
+- Large TeknoParrot libraries
+- NAS-based collections
+- LaunchBox users
+- HyperSpin 2 users
+- RetroBat / Batocera users
+
+You may not need it if you only manage a handful of games manually.
+
+---
+
+## Typical workflow
+
+1. Run TeknoParrotUi.exe once so it downloads its game profiles.
+2. Run TeknoParrot Manager and choose **AutoSync** or **Register only**.
+3. Launch TeknoParrotUI and verify your games appear.
+4. In TeknoParrotUI, bind one game of each controller type you use.
+5. Re-run the script — it copies those controls to all similar games.
+6. Test one updated game before trusting the rest.
+
+---
+
+## Safety features
+
+- Full UserProfiles backup before every run
+- Script aborts if backup creation fails, rather than proceeding without a restore point
+- Interrupted extractions are detected and re-extracted automatically on the next run
+- Existing bindings are never overwritten
+- Existing icons are never overwritten
+- Restore mode available from the main menu at any time
+
+---
+
 ## Pages
 
 - [[Quick Start]] -- Get up and running in minutes

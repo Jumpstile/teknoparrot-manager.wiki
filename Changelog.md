@@ -4,6 +4,17 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.79 BETA (2026-06-17)
+
+**Full bug/vulnerability sweep + documentation accuracy pass**
+
+- Saved configuration with a blank TeknoParrot root or games install folder is now treated as corrupt and falls through to manual prompts, instead of silently reusing empty values.
+- AutoSync: added a path-containment guard on the resolved extraction folder before destructive use, matching the defense-in-depth pattern already used everywhere else a script-controlled folder is joined with an externally-influenced name.
+- Verified BOM-less UTF-8 writes, `-LiteralPath` usage, backup-before-destructive-operation, and error-handling conventions hold with zero exceptions across the full script.
+- Fixed stale version numbers in project docs.
+
+---
+
 ## v0.78 BETA (2026-06-16)
 
 **Bug sweep follow-up (low-severity nits)**
@@ -38,6 +49,44 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 - Added **Who is this for?** section near the top so readers can immediately judge whether the script suits their setup.
 - Condensed **How fuzzy matching works** to a plain decision table. Full algorithm details moved to a new appendix at the end of the README.
+
+---
+
+## v0.73 BETA (2026-06-16)
+
+**Download retry logic**
+
+- Added retry loops (up to 3 attempts) to all four network download sites: the GitHub profile-set query, the Eggman dat release query, the Eggman dat ZIP download fallback, and the thumbnail download loop. 5xx/connection errors retry with a delay; 4xx errors (e.g. rate-limits, 404) fall through immediately without retrying.
+
+---
+
+## v0.72 BETA (2026-06-16)
+
+**Comment audit pass 2 + bug/security hardening**
+
+- Log writes now use BOM-less UTF-8 consistently (previously used the system default encoding, which silently corrupted non-ASCII game names/paths in the log).
+- HyperSpin export and config load both hardened against PS 5.1's `ConvertFrom-Json` returning `$null` instead of an empty array/object for empty input.
+- AutoSync failure-path cleanup now guards against an empty extraction path before `Remove-Item`.
+
+---
+
+## v0.71 BETA (2026-06-16)
+
+**Comment audit, bug fixes, and security hardening**
+
+- Corrupt UserProfile XMLs and corrupted HyperSpin JSON files were previously skipped silently; both now log the failure before continuing.
+- Added `IsNullOrWhiteSpace` guards before `Get-ChildItem -LiteralPath` calls in the AutoSync game pickers, replacing a hard crash on an empty path with a graceful "no ZIPs found" message.
+
+---
+
+## v0.70 BETA (2026-06-16)
+
+**Full code review -- bug fixes, security fixes, and documentation corrections**
+
+- **Critical fix**: config saves from ReShade/dgVoodoo2 setup (modes 5/6) were silently dropping the Eggman dat fields (`EggmanDatZip`, `DatFilePath`, `SupplementaryDatPath`, `IncludeSupplementary`) on every write, permanently disabling dat-based registration after running either mode.
+- Security: XPath field-name interpolation in cursor-hide and input-API setters is now escaped consistently via `ConvertTo-XPathStringLiteral`, matching the existing GPU-fix pattern.
+- Fixed a NAS ZIP size comparison that mismatched types for files over 2.1 GB in PS 5.1.
+- README/QuickStart corrections: ReShade DLLs are not bundled in the release ZIP (users must obtain them from reshade.me); fixed a wrong config filename reference; documented that `spinner` is never auto-detected and must be set via `familyOverride`.
 
 ---
 

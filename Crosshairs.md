@@ -18,7 +18,7 @@ TeknoParrot supports custom cursor images placed as `P1.png` and `P2.png` in the
 |---|---|
 | Standard games | `P1.png` + `P2.png` in the folder containing the game's `.exe` |
 | ElfLdr2 games | Shared pair in the ElfLdr2 loader folder |
-| Pcsx2x6 games | Shared pair in the pcsx2x6 folder; `inis\PCSX2.ini` is also updated with `cursor_path` for each USB guncon2 port |
+| Pcsx2x6 games | Shared pair in the pcsx2x6 folder; `inis\PCSX2.ini` is also updated with `cursor_path` for each USB guncon2 port (v0.78+: `PCSX2.ini` is backed up to `.bak_<timestamp>` first) |
 
 ---
 

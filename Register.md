@@ -112,6 +112,15 @@ Bind ONE game of each control type once; the script copies those controls to eve
 - Game-specific controls that do not exist in the reference game
 - Games whose control type has no reference game bound yet -- listed in ACTION REQUIRED
 
+**Before you confirm propagation (v0.76+):** the script lists every reference game's carried aim-mode settings -- relative input, sensitivity, hide-cursor, "Use Keyboard/Button For Axis" -- since these copy to every other game of that type, not just the one you bound. Check them against your real hardware before answering Y.
+
+It also auto-flags known device-mismatch patterns with a red `WARNING`, since they usually mean the reference game was bound with a substitute device instead of its real hardware:
+- **Driving:** `Use Keyboard/Button For Axis` = True (wheel/pedal axes would be read as digital input, not analog -- wrong if you use a real wheel)
+- **Lightgun:** `Use Relative Input` = True (gun aim would be read as relative mouse movement, not absolute screen position -- wrong for most real lightguns)
+- **Any family:** a carried sensitivity value of 0 (silently disables aiming/axis response)
+
+A WARNING does not block propagation -- it is a prompt to fix the reference game in TeknoParrotUI before answering Y, then re-run.
+
 ---
 
 ## Device survey

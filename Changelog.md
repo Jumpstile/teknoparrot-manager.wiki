@@ -4,6 +4,34 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.78 BETA (2026-06-16)
+
+**Bug sweep follow-up (low-severity nits)**
+
+- `PCSX2.ini` is now backed up (`.bak_<timestamp>`) before Crosshair setup rewrites its `cursor_path` entries, same as other config/profile writes.
+- Added guard comments above every backup/restore pipeline explaining why `-LiteralPath` is unnecessary there today (the pipeline already passes resolved file objects, bypassing wildcard expansion) and flagging that it must be added back if a future refactor swaps the source for raw path strings.
+
+---
+
+## v0.77 BETA (2026-06-16)
+
+**Bug/vulnerability sweep fixes**
+
+- GPU fix setup (mode 7) now backs up UserProfiles to `FullBackup\GpuFix_<timestamp>` before writing vendor-fix fields. Previously this mode had no backup step at all when reached directly from the main menu.
+- HyperSpin export's final write is now atomic, with a Delete+Move fallback for environments where `File.Replace`'s 3-argument overload throws.
+- Fixed a stale User-Agent version literal sent with GitHub API requests.
+
+---
+
+## v0.76 BETA (2026-06-16)
+
+**Control propagation safety**
+
+- Before the "Propagate controls now?" prompt, the script lists each reference game's carried aim-mode settings (relative input, sensitivity, hide-cursor, "Use Keyboard/Button For Axis") alongside its bound count and device, since these settings copy to every other game of that type.
+- Added automatic red WARNING flags for known device-mismatch patterns: "Use Keyboard/Button For Axis" = True on a driving reference, "Use Relative Input" = True on a lightgun reference, and any carried sensitivity value of 0. All three usually mean the reference game was bound with a substitute device (keyboard/mouse) rather than its real hardware. See [[Register]] for details.
+
+---
+
 ## v0.74 BETA (2026-06-16)
 
 **README restructure (no script changes)**

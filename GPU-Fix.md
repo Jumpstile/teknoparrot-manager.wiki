@@ -34,3 +34,4 @@ Choose **mode 7** from the main menu, or answer Y when prompted at the end of an
 - Only UserProfiles (registered games) are updated -- GameProfile templates are never modified.
 - Games that do not have a GPU fix field in their profile are silently skipped.
 - If a game already has the correct value, it is counted as Unchanged and left alone.
+- (v0.77+) A full UserProfiles backup is taken to `FullBackup\GpuFix_<timestamp>` before any field is written, the same safety net used by Crosshair setup's cursor-hide option.

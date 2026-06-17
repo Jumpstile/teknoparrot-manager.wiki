@@ -4,6 +4,16 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.84 BETA (2026-06-17)
+
+**New feature: per-game ReShade presets**
+
+- Mode 5 (ReShade setup) previously applied one preset choice to every selected game in a run. Added `ReShadePresets\<ProfileCode>.ini`: a file named by profile code overrides the global preset for that one game only, falling back to the global choice for every other selected game.
+- Same convention as `CustomThumbnails\<ProfileCode>.png` -- validated against registered profiles, with a `WRONG NAME` warning for typos.
+- The end-of-run summary now reports how many games received a per-game override.
+
+---
+
 ## v0.83 BETA (2026-06-17)
 
 **External code review follow-up (third pass)**

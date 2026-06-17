@@ -58,6 +58,16 @@ The wizard will:
 
 ---
 
+## Per-game presets
+
+The preset chosen above applies to every selected game. To give one specific game a different preset (or a preset while every other game stays on "no preset"), create a `ReShadePresets\` folder next to the script and drop a file named `ProfileCode.ini` in it -- for example `ReShadePresets\Daytona3.ini`.
+
+A per-game file always overrides the global choice for that one game only; every other selected game still gets whatever was chosen in the wizard. Find a game's profile code in `TeknoParrot-Manager-controls.txt`.
+
+Same convention as [[Register]]'s CustomThumbnails -- a filename that doesn't match any registered profile code is reported as `WRONG NAME` and ignored, not silently skipped.
+
+---
+
 ## Using ReShade in-game
 
 Once installed, launch any game and press the **Home** key. The ReShade overlay appears with a list of effects. Toggle effects with a tickbox and adjust settings with sliders. Settings are saved to `ReShade.ini` in the game folder automatically.

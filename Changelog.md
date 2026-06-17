@@ -4,6 +4,15 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.83 BETA (2026-06-17)
+
+**External code review follow-up (third pass)**
+
+- `Test-IsNetworkPath` used a WMI query (`Get-CimInstance -ClassName Win32_LogicalDisk`) to classify drive letters. WMI queries against a mapped network drive that has dropped off the network or gone to sleep can hang 20-30 seconds before timing out, stalling the script at startup during the drive scan. Replaced with `[System.IO.DriveInfo]::GetDrives()`, which classifies drive type via a local Win32 call instead of a WMI round-trip.
+- Confirmed as a false positive: a report that docs still showed v0.81 after the v0.82 bump. Verified against `origin/main` and the v0.82 release asset -- everything was already correctly at v0.82.
+
+---
+
 ## v0.82 BETA (2026-06-17)
 
 **External code review follow-up (second pass)**

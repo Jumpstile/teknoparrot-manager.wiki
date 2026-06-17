@@ -4,6 +4,15 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.82 BETA (2026-06-17)
+
+**External code review follow-up (second pass)**
+
+- `Get-ReShadeLatestVersion`'s regex required exactly three dot-separated version components. Verified live against reshade.me -- it currently serves a 3-part version, so today's behavior was correct, but the regex would have silently truncated a future 4-part release instead of erroring. The capture group now accepts an optional fourth segment.
+- Reviewed and confirmed as already correct: XXE prevention, zip-slip guards, XPath literal escaping, atomic writes, HTML encoding in the crosshair preview, List[T] usage, and the HyperSpin single-element-array unwrap handling.
+
+---
+
 ## v0.81 BETA (2026-06-17)
 
 **External security review follow-up**

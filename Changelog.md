@@ -4,6 +4,25 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.81 BETA (2026-06-17)
+
+**External security review follow-up**
+
+- Fixed recurring version drift: the GitHub API User-Agent header was hardcoded to a stale `TeknoParrot-Manager/0.76` in two places (same class of bug fixed once before at v0.71). All GitHub API calls and the startup banner/log now read from a single version variable.
+- Hardened profile discovery against the upstream `teknogods/TeknoParrotUI` repository ever renaming its default branch: the script now queries the repo's actual default branch via the GitHub API instead of hardcoding "master", falling back to "master" if that lookup fails.
+- Reviewed and confirmed as non-issues: crosshair preview HTML generation already HTML-encodes filenames/titles; config and overrides JSON parsing already tolerates missing properties and validates required fields.
+
+---
+
+## v0.80 BETA (2026-06-17)
+
+**Registration fix: duplicate profile codes no longer silently dropped**
+
+- Fixed a bug where games whose executable name (or dat/folder match) resolves to a TeknoParrot profile code already claimed by another folder in the same run were silently dropped -- no entry in Registered, Already, Ambiguous, or Unmatched. This hit any game with several on-disk variants sharing one generic exe name and one TeknoParrot profile (multiple Virtua Fighter 5 Lindbergh ROM revisions, multiple Taiko no Tatsujin versions, multiple Star Wars Battle Pod releases).
+- These "duplicate profile code" conflicts now appear in the REGISTER THESE GAMES IN TEKNOPARROTUI action item, naming which folder already holds the profile.
+
+---
+
 ## v0.79 BETA (2026-06-17)
 
 **Full bug/vulnerability sweep + documentation accuracy pass**

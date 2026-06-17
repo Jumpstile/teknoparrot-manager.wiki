@@ -17,6 +17,7 @@ Use this mode when your games are already extracted. [[AutoSync]] (mode 1) runs 
 | **Registered (code/fuzzy)** | Folder name matched a profile code by similarity -- used for games with empty ExecutableName |
 | **Already set** | A profile for this game already exists -- left exactly as-is |
 | **Register manually** | Executable is shared, folder name did not match confidently enough -- see ACTION REQUIRED |
+| **Register manually (duplicate)** | This folder's profile code was already claimed by another folder this run (e.g. multiple ROM revisions sharing one generic exe and one profile) -- see ACTION REQUIRED |
 
 Existing UserProfiles are never overwritten.
 
@@ -184,7 +185,7 @@ At the end of every run the script prints (and saves to `TeknoParrot-Manager-Act
 | Section | Meaning |
 |---|---|
 | Not in TeknoParrot | Game folders with no matching profile -- informational, no action needed |
-| Register these games | Shared-exe games below auto-register threshold -- pick manually in TeknoParrotUI |
+| Register these games | Shared-exe games below auto-register threshold, or games whose one matching profile was already claimed by another folder this run -- pick manually in TeknoParrotUI |
 | Fix these game paths | Broken paths the script could not auto-fix |
 | Extract first | Games with broken paths because not yet extracted |
 | Set up controls | Control types with no reference game bound yet |

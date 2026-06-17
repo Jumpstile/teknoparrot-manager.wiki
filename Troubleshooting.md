@@ -8,7 +8,7 @@
 Its GamePath is pointing to the wrong executable or the game was not fully extracted. Open TeknoParrotUI, find the game, and point it to the correct `.exe`. Re-run the script and choose Repair to fix broken paths automatically where possible.
 
 **A game does not appear in TeknoParrotUI after running the script.**
-Check the ACTION REQUIRED section printed at the end of the run. The game may need manual registration (shared executable) or may not yet be extracted. If neither applies, check `TeknoParrot-Manager.log` for a registration error for that game.
+Check the ACTION REQUIRED section printed at the end of the run. The game may need manual registration (shared executable, or its profile was already claimed by another copy of the game) or may not yet be extracted. If neither applies, check `TeknoParrot-Manager.log` for a registration error for that game.
 
 **A fuzzy-matched game was registered against the wrong profile.**
 Delete that game's `.xml` from `UserProfiles` and add a `forceArchetype` entry in `overrides.json`:

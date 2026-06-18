@@ -19,6 +19,8 @@ If you answer Y, the script scans your TeknoParrot install's `GameProfiles` for 
 
 A free, separately-maintained plugin ([mightymikem/FFBArcadePlugin](https://github.com/mightymikem/FFBArcadePlugin)) that adds force feedback to a different set of arcade racers and shooters. The script always fetches the current supported-games list and DLLs live from that project's GitHub repository -- nothing is bundled with this script, so the list of supported games can grow over time without needing a script update.
 
+**Controller support** (per the plugin's own documentation): true force feedback on FFB-capable wheels (Thrustmaster and similar), and rumble on Xbox/XInput-style controllers and similar rumble-capable pads. The plugin's own GUI (`FFBPluginGUI.exe`, not part of this script) has a "Reverse Rumble" option if a controller's motors feel backwards.
+
 **Plugin DLL collisions:** a few games need the same destination DLL name for both ReShade and this plugin (for example H2Overdrive needs `d3d9.dll` for both). If ReShade already occupies that filename in a game's folder, FFB plugin setup skips that game with a warning rather than overwriting it.
 
 ---

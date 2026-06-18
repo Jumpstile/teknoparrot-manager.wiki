@@ -46,7 +46,8 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 5 | ReShade setup | You want visual enhancements |
 | 6 | dgVoodoo2 setup | Games crash or show black screens |
 | 7 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
-| 8 | Exit | |
+| 8 | Library health check | Quick read-only status check, safe any time |
+| 9 | Exit | |
 
 After each mode completes you return to this menu.
 

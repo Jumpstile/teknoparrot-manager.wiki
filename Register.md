@@ -21,6 +21,8 @@ Use this mode when your games are already extracted. [[AutoSync]] (mode 1) runs 
 
 Existing UserProfiles are never overwritten.
 
+**Resolving duplicate conflicts (v0.85+):** right after registration, if any "duplicate" conflicts were found, the script offers to resolve them on the spot -- for each one it shows which folder currently holds the profile and which folder is contesting it, then lets you choose **[K]eep** the current copy, **[S]witch** the profile to the other copy, or **[Q]uit** and leave the rest for manual handling in TeknoParrotUI. Anything not resolved this way still appears in ACTION REQUIRED.
+
 ---
 
 ## Fuzzy matching

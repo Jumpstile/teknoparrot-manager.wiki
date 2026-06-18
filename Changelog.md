@@ -4,6 +4,18 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.85 BETA (2026-06-17)
+
+**Bug fix + four follow-on enhancements**
+
+- Fixed a false-positive "duplicate profile" report that could affect shared-executable games (NESiCAxLive's `game.exe` and similar). A folder whose own name didn't fuzzy-match well would incidentally mark unrelated already-registered titles as "claimed" while scanning the shared candidate pool; when that title's own folder was processed later, it got wrongly flagged as a conflict even though it was already correctly registered. One real run hit ~140 false positives from this. Now fixed by snapshotting which codes existed before the run started.
+- dgVoodoo2 per-game config override: `dgVoodoo2Presets\<ProfileCode>.conf` overrides the global config for one game, always overwriting (unlike the global conf, which never overwrites).
+- Interactive duplicate-profile resolution: right after registration, genuine same-run conflicts (e.g. multiple ROM revisions sharing one profile) can now be resolved on the spot with [K]eep / [S]witch / [Q]uit, instead of requiring a trip to TeknoParrotUI.
+- New mode 8: Library health check -- read-only, reports valid/broken/empty profile counts. No extraction, registration, repair, or network access.
+- Bounded timeout on the GPU-vendor detection WMI query, consistent with the v0.83 network-drive fix.
+
+---
+
 ## v0.84 BETA (2026-06-17)
 
 **New feature: per-game ReShade presets**

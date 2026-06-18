@@ -45,6 +45,12 @@ For **manually selected** games with no detectable API, all available DLLs are d
 
 If `dgVoodoo.conf` is present in your dgVoodoo2 folder it is copied alongside the DLLs (once per game -- never overwritten on re-runs).
 
+## Per-game config overrides
+
+The global `dgVoodoo.conf` above applies to every selected game. To give one specific game a different config, create a `dgVoodoo2Presets\` folder next to the script and drop a file named `ProfileCode.conf` in it -- for example `dgVoodoo2Presets\VF5.conf`.
+
+Unlike the global conf, a per-game file always overwrites the destination on every run (it's an explicit per-game choice), so it takes effect even if a previous run already deployed a config to that game. A filename that doesn't match any registered profile code is reported as `WRONG NAME` and ignored, same as [[ReShade]]'s per-game presets.
+
 ---
 
 ## Removing dgVoodoo2

@@ -191,6 +191,9 @@ At the end of every run the script prints (and saves to `TeknoParrot-Manager-Act
 | Fix these game paths | Broken paths the script could not auto-fix |
 | Extract first | Games with broken paths because not yet extracted |
 | Set up controls | Control types with no reference game bound yet |
+| Path too long | Specific games (Raw Thrills titles, Yu-Gi-Oh! Duel Terminal 6) whose install path exceeds a hard-coded engine-specific limit -- shows the exact short folder name to use. Checked automatically every run. |
+| File version mismatch | Specific games needing an OLDER pinned version of a particular file (BlazBlue-series/`iDmacDrv32.dll`, Tekken Tag Tournament 2/`EBOOT.BIN`) -- shows the file name, current/required CRC32, and where to get it. Checked automatically every run. |
+| GPU incompatibility | Specific registered games confirmed not to work on your detected GPU vendor (AMD or Intel). Informational only -- no fix exists. Checked automatically every run; silently skipped if the vendor can't be auto-detected. |
 
 ---
 

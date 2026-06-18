@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.95 BETA (2026-06-18)
+
+- Library health check (mode 10) now also reports **dgVoodoo2** coverage -- which registered games import a legacy DX8/DDraw/Glide API but don't have the matching DLL deployed yet, checked locally with no network access.
+- Also reports, purely informationally, how many registered games have **ReShade** or **BepInEx** installed (not flagged as a gap to fix).
+- Fixed a pre-existing stale "mode 6" reference for dgVoodoo2 setup in the README (it's mode 5).
+
+---
+
 ## v0.94 BETA (2026-06-18)
 
 - The extraction summary now shows how many games a preview run would extract.

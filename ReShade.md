@@ -107,3 +107,7 @@ The script checks reshade.me for a newer version each time mode 4 runs. To updat
 ## Attribution
 
 ReShade is developed by crosire, distributed under the BSD 3-Clause licence. The bundled DLLs are unmodified binaries of the official release. Source code and latest version: [reshade.me](https://reshade.me) / [github.com/crosire/reshade](https://github.com/crosire/reshade).
+
+---
+
+(v0.95+) Mode 10 (Library health check) reports, purely informationally, how many registered games have ReShade installed -- not flagged as something to fix, since it's a per-game cosmetic choice rather than a clear right answer.

@@ -56,3 +56,5 @@ Unlike the global conf, a per-game file always overwrites the destination on eve
 ## Removing dgVoodoo2
 
 Delete the deployed DLL files (`D3D8.dll`, `DDraw.dll`, `Glide2x.dll`, `Glide3x.dll`) and `dgVoodoo.conf` from the game's folder. Nothing else is changed.
+
+(v0.95+) Mode 10 (Library health check) reports which registered games import a legacy API but don't have the matching DLL deployed yet -- read-only, no network access.

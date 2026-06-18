@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.86 BETA (2026-06-17)
+
+**Bug fix: silently-dropped games when a sibling sharing their exe was already registered**
+
+For shared-executable games (Raw Thrills' `sdaemon.exe` and similar), a folder whose name didn't fuzzy-match well used to be skipped entirely if ANY sibling sharing that exe was already registered -- even though the folder's own game was a different title that was never actually registered. It vanished completely: not registered, not flagged, not even logged. Found from a real run where X-Games Snowboarder and Winter X Games never appeared anywhere. Fixed: only the folder's own best-guess candidate being already registered now counts as "handled".
+
+---
+
 ## v0.85 BETA (2026-06-17)
 
 **Bug fix + four follow-on enhancements**

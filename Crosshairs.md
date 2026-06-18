@@ -1,4 +1,4 @@
-# Crosshairs (Mode 4)
+# Crosshairs (Mode 3)
 
 Deploys custom P1/P2 crosshair cursor images to all registered lightgun games. 321 designs are included in the `Crosshairs\` folder next to the script.
 
@@ -34,7 +34,7 @@ TeknoParrot supports custom cursor images placed as `P1.png` and `P2.png` in the
 
 5. You are then asked whether to also **hide the Windows cursor** for all lightgun games. Answering Y sets the cursor-hide field (`HideCursor`, `"Hide Cursor"`, or `DisableCursor` depending on the game) in each gun game's UserProfile XML. A timestamped backup is taken automatically before any XML is changed.
 
-You can answer N to the cursor-hide step and run mode 4 again later if you change your mind.
+You can answer N to the cursor-hide step and run mode 3 again later if you change your mind.
 
 ---
 
@@ -48,4 +48,4 @@ The 321 included designs (000.png -- 320.png) are sourced from the emuline.org c
 
 ## Re-running
 
-Run mode 4 any time to change the crosshair design. Previously deployed images are replaced.
+Run mode 3 any time to change the crosshair design. Previously deployed images are replaced.

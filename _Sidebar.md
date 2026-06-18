@@ -9,11 +9,12 @@
 **Modes**
 - [[AutoSync]] (1)
 - [[Register]] (2)
-- [[Restore Backup]] (3)
-- [[Crosshairs]] (4)
-- [[ReShade]] (5)
-- [[dgVoodoo2]] (6)
-- [[GPU Fix]] (7)
+- [[Crosshairs]] (3)
+- [[ReShade]] (4)
+- [[dgVoodoo2]] (5)
+- [[GPU Fix]] (6)
+- [[FFB Setup]] (7)
+- [[Restore Backup]] (8)
 
 **Reference**
 - [[Troubleshooting]]

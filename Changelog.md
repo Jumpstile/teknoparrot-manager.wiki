@@ -4,6 +4,22 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.87 BETA (2026-06-17)
+
+**New feature: [[FFB Setup]] (mode 7)**
+
+Two independent force feedback mechanisms, both optional:
+- **FFB Blaster** -- TeknoParrot's own built-in force feedback. Paywalled (requires a paid membership), field discovered dynamically, backed up before writing.
+- **Third-party plugin** ([mightymikem/FFBArcadePlugin](https://github.com/mightymikem/FFBArcadePlugin)) -- free, no subscription, the per-game DLL table and DLLs are fetched live from GitHub every run.
+
+Real overlap between the two turned out to be substantial (roughly half the third-party table also has a native FFB Blaster field). Too many for a per-game prompt, so the script lists every overlapping game once and asks a single question: keep native for all of them, or use the plugin for all of them. See [[FFB Setup]] for full details.
+
+**Menu reorder:** modes renumbered so related features sit together -- see the updated tables on [[Home]] and [[Quick Start]].
+
+**Bug fix:** the Eggman dat collection's source repo (Eggmansworld/Datfiles) posted its final release and moved to Eggmansworld/TeknoParrot, which uses date-based release tags instead of a fixed tag. The script now queries that repo's "latest" release instead -- dat downloads would otherwise have silently stopped working.
+
+---
+
 ## v0.86 BETA (2026-06-17)
 
 **Bug fix: silently-dropped games when a sibling sharing their exe was already registered**

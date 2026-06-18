@@ -1,4 +1,4 @@
-# dgVoodoo2 (Mode 6)
+# dgVoodoo2 (Mode 5)
 
 dgVoodoo2 (by Dege) is a free compatibility layer that translates old DirectX 8, DirectDraw, and 3dfx Glide API calls into modern DirectX 11/12. It works by placing one or more small DLL files in a game's folder. Your original game files are never modified.
 
@@ -26,7 +26,7 @@ dgVoodoo2 (by Dege) is a free compatibility layer that translates old DirectX 8,
    - From `MS\x86\`: `D3D8.dll`, `DDraw.dll`, `D3DImm.dll`
    - From `3Dfx\x86\`: `Glide2x.dll`, `Glide3x.dll`
    - From the root of the ZIP: `dgVoodoo.conf`
-3. Run TeknoParrot Manager and choose mode 6, or answer Y at the end of any run.
+3. Run TeknoParrot Manager and choose mode 5, or answer Y at the end of any run.
 
 ### Method B -- Custom folder
 

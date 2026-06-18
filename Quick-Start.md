@@ -41,13 +41,14 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 |---|---|---|
 | 1 | AutoSync | Games are ZIPs on a NAS or local drive |
 | 2 | Register only | Games are already extracted |
-| 3 | Restore backup | You want to roll back UserProfiles |
-| 4 | Crosshair setup | You want custom cursors on lightgun games |
-| 5 | ReShade setup | You want visual enhancements |
-| 6 | dgVoodoo2 setup | Games crash or show black screens |
-| 7 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
-| 8 | Library health check | Quick read-only status check, safe any time |
-| 9 | Exit | |
+| 3 | Crosshair setup | You want custom cursors on lightgun games |
+| 4 | ReShade setup | You want visual enhancements |
+| 5 | dgVoodoo2 setup | Games crash or show black screens |
+| 6 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
+| 7 | FFB setup | Wheel/stick rumble and force feedback |
+| 8 | Restore backup | You want to roll back UserProfiles |
+| 9 | Library health check | Quick read-only status check, safe any time |
+| 10 | Exit | |
 
 After each mode completes you return to this menu.
 
@@ -80,10 +81,11 @@ After each mode completes you return to this menu.
 
 ## Optional features (run any time from the menu)
 
-- **[[Crosshairs]] (mode 4)** — 321 crosshair designs included; pick by number from an HTML preview.
-- **[[ReShade]] (mode 5)** — sharpening, CRT scanlines, colour. Already bundled in the ZIP release.
-- **[[dgVoodoo2]] (mode 6)** — only needed for games that crash or show black screens.
-- **[[GPU Fix]] (mode 7)** — safe to run any time; re-run after changing GPU or drivers.
+- **[[Crosshairs]] (mode 3)** — 321 crosshair designs included; pick by number from an HTML preview.
+- **[[ReShade]] (mode 4)** — sharpening, CRT scanlines, colour. Already bundled in the ZIP release.
+- **[[dgVoodoo2]] (mode 5)** — only needed for games that crash or show black screens.
+- **[[GPU Fix]] (mode 6)** — safe to run any time; re-run after changing GPU or drivers.
+- **[[FFB Setup]] (mode 7)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.
 
 ---
 
@@ -95,6 +97,6 @@ Profiles are backed up automatically at the start of every run to:
 <TeknoParrotRoot>\UserProfiles\FullBackup\<date_time>\
 ```
 
-To restore: choose **mode 3 — Restore backup** from the main menu.
+To restore: choose **mode 8 — Restore backup** from the main menu.
 
 See [[Troubleshooting]] for common problems.

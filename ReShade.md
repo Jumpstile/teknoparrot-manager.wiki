@@ -1,6 +1,6 @@
-# ReShade (Mode 5)
+# ReShade (Mode 4)
 
-ReShade is a free post-processing tool that adds visual effects to games -- sharpening, CRT scanlines, colour boost, borders -- without modifying any game files. Mode 5 installs it into your game folders automatically.
+ReShade is a free post-processing tool that adds visual effects to games -- sharpening, CRT scanlines, colour boost, borders -- without modifying any game files. Mode 4 installs it into your game folders automatically.
 
 Your games work perfectly **without** ReShade. It is entirely optional and can be removed at any time.
 
@@ -38,7 +38,7 @@ The script looks for ReShade DLLs in the `ReShade\` folder next to the script:
 
 | File | Used for |
 |---|---|
-| `ReShade64.dll` | 64-bit games (required for mode 5 to work) |
+| `ReShade64.dll` | 64-bit games (required for mode 4 to work) |
 | `ReShade32.dll` | 32-bit games (optional; 32-bit games are skipped if absent) |
 
 **If you downloaded the ZIP release:** the DLLs are already included. Go straight to step 4.
@@ -48,7 +48,7 @@ The script looks for ReShade DLLs in the `ReShade\` folder next to the script:
 1. Go to [reshade.me](https://reshade.me) and download the free installer (standard version).
 2. Run the installer. When it asks for a game executable, point it at any 64-bit TeknoParrot game `.exe`. Let the installation complete.
 3. Copy the generated DLL into the `ReShade\` folder next to the script and rename it to `ReShade64.dll`. For 32-bit games, repeat with a 32-bit game `.exe` and rename to `ReShade32.dll`.
-4. Run TeknoParrot Manager and choose mode 5, or answer Y when prompted at the end of a normal run.
+4. Run TeknoParrot Manager and choose mode 4, or answer Y when prompted at the end of a normal run.
 
 The wizard will:
 - Show the bundled DLL version and check [reshade.me](https://reshade.me) for updates
@@ -87,12 +87,12 @@ Common effects for arcade games:
 
 ## Updating ReShade
 
-The script checks reshade.me for a newer version each time mode 5 runs. To update:
+The script checks reshade.me for a newer version each time mode 4 runs. To update:
 
 1. Download the new installer from reshade.me.
 2. Run it on any game exe (or extract the DLL manually with 7-Zip).
 3. Copy the new DLL to `ReShade\ReShade64.dll`, replacing the old one. Update `ReShade32.dll` too if you use it.
-4. Re-run mode 5 to redeploy the updated DLLs.
+4. Re-run mode 4 to redeploy the updated DLLs.
 
 ---
 

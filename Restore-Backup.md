@@ -1,6 +1,6 @@
-# Restore Backup (Mode 3)
+# Restore Backup (Mode 8)
 
-TeknoParrot Manager backs up your entire `UserProfiles` folder automatically at the start of every run. Mode 3 lets you restore any of those backups from inside the script -- no File Explorer needed.
+TeknoParrot Manager backs up your entire `UserProfiles` folder automatically at the start of every run. Mode 8 lets you restore any of those backups from inside the script -- no File Explorer needed.
 
 ---
 
@@ -17,7 +17,7 @@ If backup folder creation fails (disk full, permissions), the script exits rathe
 ## How to restore
 
 1. Close TeknoParrot completely (the script checks and will stop if it detects TeknoParrot is still running).
-2. Run the script and choose **mode 3 -- Restore backup**.
+2. Run the script and choose **mode 8 -- Restore backup**.
 3. The script lists all available backups, most recent first, with file counts.
 4. Pick one by number.
 5. Type `YES` to confirm.

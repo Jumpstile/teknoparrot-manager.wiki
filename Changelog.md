@@ -4,6 +4,16 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.89 BETA (2026-06-18)
+
+Verified the v0.88 compatibility tables against the new structured replacement for the old game notes document ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) and found two genuinely new cases:
+- **Yu-Gi-Oh! Duel Terminal 6** (YugiohDT6U) -- its own 64-character path limit.
+- **Tekken Tag Tournament 2** (ttt2) -- needs `EBOOT.BIN` at CRC32 `3DD05100`, not `919F19EC`. The version-pin check is now generalized to any per-game filename, not just `iDmacDrv32.dll`.
+
+Other CRC mentions in the new source describe known-valid alternate file versions or antivirus false positives, not "broken version" cases -- not added.
+
+---
+
 ## v0.88 BETA (2026-06-18)
 
 **New feature: [[BepInEx]] update check (mode 8)**

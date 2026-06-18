@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.94 BETA (2026-06-18)
+
+- The extraction summary now shows how many games a preview run would extract.
+- Library health check (mode 10) now also reports **GPU fix** and **FFB Blaster** coverage -- which registered games are eligible but don't have it applied yet, checked locally with no network access.
+- Crosshair setup (mode 3) remembers your last P1/P2 choice and offers it as a default.
+
+---
+
 ## v0.93 BETA (2026-06-18)
 
 After AutoSync/Register's preview/dry-run mode finishes, the script now asks **"Apply these changes for real now?"** instead of requiring a manual re-run. Answering Y silently re-enters the same mode for real; N returns to the menu unchanged.

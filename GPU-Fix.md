@@ -35,3 +35,4 @@ Choose **mode 6** from the main menu, or answer Y when prompted at the end of an
 - Games that do not have a GPU fix field in their profile are silently skipped.
 - If a game already has the correct value, it is counted as Unchanged and left alone.
 - (v0.77+) A full UserProfiles backup is taken to `FullBackup\GpuFix_<timestamp>` before any field is written, the same safety net used by Crosshair setup's cursor-hide option.
+- (v0.94+) Not sure if you're missing any? Mode 10 (Library health check) reports which registered games are eligible for a GPU fix but don't have it applied yet, read-only, without changing anything.

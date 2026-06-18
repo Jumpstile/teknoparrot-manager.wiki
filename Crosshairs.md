@@ -28,7 +28,7 @@ TeknoParrot supports custom cursor images placed as `P1.png` and `P2.png` in the
 
 2. An HTML preview grid (`TeknoParrot-Crosshairs-Preview.html`) is generated and opened in your browser so you can browse all designs visually.
 
-3. Enter the index number for your **Player 1** crosshair and **Player 2** crosshair. The two can be the same or different.
+3. Enter the index number for your **Player 1** crosshair and **Player 2** crosshair. The two can be the same or different. (v0.94+) The script remembers your last choice by filename and offers it as a default -- press Enter to reuse it.
 
 4. The script copies the chosen images to every registered lightgun game folder and reports: deployed / skipped / errors.
 

@@ -13,6 +13,8 @@ The script cannot check your subscription status, so it asks directly before cha
 
 If you answer Y, the script scans your TeknoParrot install's `GameProfiles` for the FFB Blaster field. This is detected at runtime by pattern (never hardcoded), so it keeps working as TeknoParrot adds support for more games. It then enables the field on every registered profile that has it. Your `UserProfiles` are backed up first, same as every other destructive operation in this script.
 
+(v0.94+) Mode 10 (Library health check) also reports which registered games are eligible for FFB Blaster but don't have it enabled yet -- read-only, no network access. Third-party plugin coverage isn't included there since checking it needs a live lookup; use this mode for that.
+
 ---
 
 ## Mechanism 2 -- Third-party FFB plugin (free, no subscription needed)

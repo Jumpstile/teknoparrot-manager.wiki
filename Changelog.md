@@ -4,6 +4,16 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.90 BETA (2026-06-18)
+
+**New automatic check: known GPU-vendor incompatibilities**
+
+Went back through eggmansworld.github.io/TeknoParrot's structured per-vendor GPU status fields (a clean enum, not free text) and found 16 games confirmed not to work on AMD and 45 on Intel (verified directly against the live data; NVIDIA has none).
+
+Every AutoSync/Register run now silently auto-detects your GPU vendor and flags any registered game confirmed broken on that vendor in ACTION REQUIRED. Informational only -- no fix to apply, just earlier confirmation that something is a known limitation rather than a setup mistake.
+
+---
+
 ## v0.89 BETA (2026-06-18)
 
 Verified the v0.88 compatibility tables against the new structured replacement for the old game notes document ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) and found two genuinely new cases:

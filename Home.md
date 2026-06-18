@@ -1,6 +1,6 @@
 # TeknoParrot Manager
 
-**v0.89 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v0.90 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
@@ -23,7 +23,7 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | GPU fix | Applies the correct AMD/NVIDIA/Intel fix flag to every registered game that supports one |
 | Force feedback (FFB) | Native FFB Blaster (paid membership) and/or a free third-party plugin, fetched live |
 | BepInEx update check | Updates an existing BepInEx install to the latest stable 64-bit release |
-| Automatic compatibility warnings | Install-path-length limits and pinned-file-version requirements for specific known games, flagged every run |
+| Automatic compatibility warnings | Install-path-length limits, pinned-file-version requirements, and known GPU-vendor incompatibilities for specific known games, flagged every run |
 | Frontend export | Exports to LaunchBox XML or HyperSpin 2 game list |
 | Thumbnail download | Fetches missing game icons from TeknoParrotUIThumbnails |
 | Unattended mode | `-Unattended` switch for Windows Task Scheduler overnight runs |

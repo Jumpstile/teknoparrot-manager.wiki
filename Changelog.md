@@ -4,6 +4,12 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.93 BETA (2026-06-18)
+
+After AutoSync/Register's preview/dry-run mode finishes, the script now asks **"Apply these changes for real now?"** instead of requiring a manual re-run. Answering Y silently re-enters the same mode for real; N returns to the menu unchanged.
+
+---
+
 ## v0.92 BETA (2026-06-18)
 
 **Preview / dry-run mode.** AutoSync and Register only can now show what they would do (extractions, registrations, repairs, control propagation) without writing anything -- answer Y to the new "Run in PREVIEW mode first?" prompt, or pass `-DryRun` on the command line. No backup is created and the LaunchBox/HyperSpin export, thumbnail download, and GPU fix follow-up offers are skipped in preview mode.

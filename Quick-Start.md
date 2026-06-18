@@ -46,9 +46,10 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 5 | dgVoodoo2 setup | Games crash or show black screens |
 | 6 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
 | 7 | FFB setup | Wheel/stick rumble and force feedback |
-| 8 | Restore backup | You want to roll back UserProfiles |
-| 9 | Library health check | Quick read-only status check, safe any time |
-| 10 | Exit | |
+| 8 | BepInEx update check | A game with BepInEx installed may be outdated |
+| 9 | Restore backup | You want to roll back UserProfiles |
+| 10 | Library health check | Quick read-only status check, safe any time |
+| 11 | Exit | |
 
 After each mode completes you return to this menu.
 
@@ -86,6 +87,7 @@ After each mode completes you return to this menu.
 - **[[dgVoodoo2]] (mode 5)** — only needed for games that crash or show black screens.
 - **[[GPU Fix]] (mode 6)** — safe to run any time; re-run after changing GPU or drivers.
 - **[[FFB Setup]] (mode 7)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.
+- **[[BepInEx]] (mode 8)** — updates an existing BepInEx install to the latest stable 64-bit release; never installs it fresh.
 
 ---
 
@@ -97,6 +99,6 @@ Profiles are backed up automatically at the start of every run to:
 <TeknoParrotRoot>\UserProfiles\FullBackup\<date_time>\
 ```
 
-To restore: choose **mode 8 — Restore backup** from the main menu.
+To restore: choose **mode 9 — Restore backup** from the main menu.
 
 See [[Troubleshooting]] for common problems.

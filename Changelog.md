@@ -4,6 +4,22 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.88 BETA (2026-06-18)
+
+**New feature: [[BepInEx]] update check (mode 8)**
+
+Checks every registered game that already has BepInEx installed against the latest stable release on GitHub and offers a single batched update. Never installs BepInEx fresh, never touches a 32-bit install, never uses a pre-release build. Backs up the existing install before overwriting anything.
+
+**Baked into the script: two automatic compatibility checks**
+
+These used to live only in a separate game-notes document that won't be available going forward. They now run automatically on every AutoSync/Register run as new ACTION REQUIRED items, with step-by-step fix instructions:
+- **Raw Thrills path-length limits** -- specific older titles fail to launch if their install path is too long for that engine era. The script tells you the exact short folder name to rename to.
+- **iDmacDrv32.dll version pins** -- five BlazBlue-series games need a specific OLDER DLL version (a newer one causes a coin error). The script checks the CRC32 and tells you the required version and where to get it.
+
+**Documentation fixes:** README.md (the GitHub homepage) was missing the entire Force Feedback section from v0.87 -- fixed, along with several stale mode-number references and a factual error in the staging-folder network-drive rule.
+
+---
+
 ## v0.87 BETA (2026-06-17)
 
 **New feature: [[FFB Setup]] (mode 7)**

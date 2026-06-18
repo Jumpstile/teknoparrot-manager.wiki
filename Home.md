@@ -1,6 +1,6 @@
 # TeknoParrot Manager
 
-**v0.87 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v0.88 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
@@ -22,6 +22,8 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | dgVoodoo2 | Fixes older games that use DirectX 8, DirectDraw, or Glide |
 | GPU fix | Applies the correct AMD/NVIDIA/Intel fix flag to every registered game that supports one |
 | Force feedback (FFB) | Native FFB Blaster (paid membership) and/or a free third-party plugin, fetched live |
+| BepInEx update check | Updates an existing BepInEx install to the latest stable 64-bit release |
+| Automatic compatibility warnings | Raw Thrills path-length limits and BlazBlue iDmacDrv32.dll version pins, flagged every run |
 | Frontend export | Exports to LaunchBox XML or HyperSpin 2 game list |
 | Thumbnail download | Fetches missing game icons from TeknoParrotUIThumbnails |
 | Unattended mode | `-Unattended` switch for Windows Task Scheduler overnight runs |
@@ -75,7 +77,8 @@ You may not need it if you only manage a handful of games manually.
 - [[dgVoodoo2]] -- Mode 5: legacy DirectX 8 / DirectDraw / Glide compatibility
 - [[GPU Fix]] -- Mode 6: GPU vendor fix flags (AMD / NVIDIA / Intel)
 - [[FFB Setup]] -- Mode 7: native FFB Blaster (membership) and free third-party plugin
-- [[Restore Backup]] -- Mode 8: roll back UserProfiles to a previous backup
+- [[BepInEx]] -- Mode 8: update an existing BepInEx install to the latest stable 64-bit release
+- [[Restore Backup]] -- Mode 9: roll back UserProfiles to a previous backup
 - [[Troubleshooting]] -- Common problems and fixes
 - [[Changelog]] -- Version history
 

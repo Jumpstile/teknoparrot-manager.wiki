@@ -14,7 +14,8 @@
 - [[dgVoodoo2]] (5)
 - [[GPU Fix]] (6)
 - [[FFB Setup]] (7)
-- [[Restore Backup]] (8)
+- [[BepInEx]] (8)
+- [[Restore Backup]] (9)
 
 **Reference**
 - [[Troubleshooting]]

@@ -4,6 +4,18 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.91 BETA (2026-06-18)
+
+**Security hardening.** A deep manual code review (whole script, not just recent additions) plus PSScriptAnalyzer and Microsoft InjectionHunter found and fixed four real issues, none known to be exploited:
+- Path traversal in `Invoke-FFBPluginSetup` (untrusted destination filename from a live-fetched file).
+- Path traversal in `Invoke-BepInExUpdateCheck` (untrusted filename from the GitHub Releases API).
+- Path traversal in the Eggman dat downloader's default save path (same root cause).
+- Malformed `\\?\` long-path prefix for UNC destination paths in `Expand-ZipFileSafe`.
+
+All four fixed and verified with synthetic tests.
+
+---
+
 ## v0.90 BETA (2026-06-18)
 
 **New automatic check: known GPU-vendor incompatibilities**

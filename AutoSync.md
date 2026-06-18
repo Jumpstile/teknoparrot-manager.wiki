@@ -48,6 +48,21 @@ Example: `D:\TeknoParrotGames`
 
 ---
 
+## Preview / dry-run mode
+
+After the folder prompts, the script asks:
+
+```
+  Run in PREVIEW mode first? No changes will be written -- this just shows
+  what AutoSync/Register would do. (Y/N)
+```
+
+Answer **Y** to see exactly which games would extract (and why -- new, changed on NAS, etc.) and which would register, with **zero files written**. No backup is created, and the follow-up offers (LaunchBox/HyperSpin export, thumbnail download, GPU fix) are skipped since there's nothing yet to act on.
+
+To always preview without being asked, pass `-DryRun` on the command line. Combine with `-Unattended` to preview a scheduled run with no prompts at all.
+
+---
+
 ## Game selection menu
 
 After entering your folders the script scans both sources, filters out games already extracted, and shows a **combined list**. When a supplementary library is configured, entries from it are marked `[+]` and the header shows per-source counts:

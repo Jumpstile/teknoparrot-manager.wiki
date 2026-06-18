@@ -53,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 
 After each mode completes you return to this menu.
 
-**5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Then choose what to extract:
+**5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Not sure yet? Answer Y to "Run in PREVIEW mode first?" to see what would happen with zero files written -- see [[AutoSync#preview--dry-run-mode]]. Then choose what to extract:
 
 | Key | Action |
 |---|---|

@@ -4,6 +4,8 @@ Registration scans your games folder, matches each executable to the correct Tek
 
 Use this mode when your games are already extracted. [[AutoSync]] (mode 1) runs registration automatically after extraction.
 
+Like AutoSync, this mode offers a preview/dry-run option first -- see [[AutoSync#preview--dry-run-mode]]. Answering Y shows exactly which games would register, with zero `UserProfiles` XML files written.
+
 ---
 
 ## Registration outcomes

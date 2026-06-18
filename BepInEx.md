@@ -1,13 +1,8 @@
 # BepInEx Update Check (Mode 8)
 
-[BepInEx](https://docs.bepinex.dev) is a third-party Unity plugin/modding framework — not part of TeknoParrot itself. A handful of TeknoParrot games need a community plugin running on top of BepInEx to get controls or fixes working, including:
+[BepInEx](https://docs.bepinex.dev) is a third-party Unity plugin/modding framework — not part of TeknoParrot itself. A handful of TeknoParrot games need a community plugin running on top of BepInEx to get controls or fixes working.
 
-- Family Guy Bowling
-- Mars Sortie
-- NERF Arcade
-- Rainbow BomberGirl
-- Super Bikes 3
-- TMNT
+Mode 8 shows a **live-fetched** example list each time you open it (checked against the eggmansworld.github.io compatibility data), so it keeps tracking new games as they're added upstream instead of going stale. As of this writing the list includes Family Guy Bowling, Mars Sortie, NERF Arcade, Rainbow BomberGirl, Super Bikes 3, and TMNT, but check the menu itself for the current list.
 
 ---
 

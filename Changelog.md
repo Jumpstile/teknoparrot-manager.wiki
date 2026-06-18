@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.92 BETA (2026-06-18)
+
+**Preview / dry-run mode.** AutoSync and Register only can now show what they would do (extractions, registrations, repairs, control propagation) without writing anything -- answer Y to the new "Run in PREVIEW mode first?" prompt, or pass `-DryRun` on the command line. No backup is created and the LaunchBox/HyperSpin export, thumbnail download, and GPU fix follow-up offers are skipped in preview mode.
+
+**Live BepInEx game list.** The BepInEx Update Check menu (mode 8) now shows a live-fetched example list of games known to require BepInEx instead of a hardcoded one that could go stale.
+
+---
+
 ## v0.91 BETA (2026-06-18)
 
 **Security hardening.** A deep manual code review (whole script, not just recent additions) plus PSScriptAnalyzer and Microsoft InjectionHunter found and fixed four real issues, none known to be exploited:

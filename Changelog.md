@@ -4,6 +4,13 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.97 BETA (2026-06-18)
+
+- Every binary downloaded from a third party (Eggman dat ZIP, BepInEx release ZIP, both FFBArcadePlugin DLLs) now has its source URL, filename, version (where known), and **SHA256** logged to `TeknoParrot-Manager.log` -- an audit trail, not a verification gate, since none of these sources publish checksums to check against.
+- ReShade setup now checks the **Authenticode signature** on your `ReShade64.dll`/`ReShade32.dll` before deploying them, since ReShade's own installer is code-signed. An invalid or missing signature is shown with a plain-English explanation plus the raw status, but does not block setup.
+
+---
+
 ## v0.96 BETA (2026-06-18)
 
 - ACTION REQUIRED now includes a **GAME-SPECIFIC SETUP NOTES** section for any registered game with special setup notes in the community compatibility database ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) -- shows the expected executable name and the full notes text, word-wrapped and separated game-by-game.

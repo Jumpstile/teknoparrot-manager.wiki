@@ -127,7 +127,7 @@ Requires saved settings (run once interactively first). Designed for Windows Tas
 |---|---|
 | `TeknoParrot-Manager.config.json` | Saved settings |
 | `TeknoParrot-Manager.overrides.json` | Per-game overrides |
-| `TeknoParrot-Manager.log` | Log of every run |
+| `TeknoParrot-Manager.log` | Log of every run; includes a download audit trail (source/filename/version/SHA256) for fetched binaries |
 | `TeknoParrot-Manager.syncstate.json` | Tracks extracted ZIPs (in staging folder) |
 | `TeknoParrot-Manager-controls.txt` | Controls state snapshot after every run |
 | `TeknoParrot-Manager-ActionItems.txt` | Outstanding action items from last registration run |

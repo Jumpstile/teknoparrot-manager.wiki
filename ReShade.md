@@ -52,6 +52,7 @@ The script looks for ReShade DLLs in the `ReShade\` folder next to the script:
 
 The wizard will:
 - Show the bundled DLL version and check [reshade.me](https://reshade.me) for updates
+- Check the Authenticode signature on the DLL(s) -- ReShade's own installer is code-signed, and that signature survives extracting/renaming the DLL. An invalid or missing signature is shown as a warning (plain-English reason plus the raw status) but does not block setup, since you supplied the file yourself
 - Ask whether to use a preset file (ready-made effects) or install bare and configure in-game
 - Let you pick which games to install on (all, or a selection from a list)
 - Copy the correct DLL into each selected game folder
@@ -111,3 +112,5 @@ ReShade is developed by crosire, distributed under the BSD 3-Clause licence. The
 ---
 
 (v0.95+) Mode 10 (Library health check) reports, purely informationally, how many registered games have ReShade installed -- not flagged as something to fix, since it's a per-game cosmetic choice rather than a clear right answer.
+
+(v0.97+) Authenticode signature check before deployment, described above.

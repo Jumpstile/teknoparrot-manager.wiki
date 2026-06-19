@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.98 BETA (2026-06-19)
+
+- **New:** direct LaunchBox integration. The script can now write registered games straight into LaunchBox's own library files -- no import wizard needed. Checks LaunchBox/BigBox are closed first, backs up every file it's about to change into `Scripts\LaunchBoxBackups\`, and never duplicates a game already present. The first time you use it, choose how TeknoParrot games should appear: mixed into your existing Arcade platform, a separate "TeknoParrot" platform, a platform with a name you choose, or both at once. See [[Register#launchbox]] and [[Restore Backup]].
+- **New:** a "LaunchBox library backup" option under mode 9 restores the exact LaunchBox files the direct integration last changed.
+- **Fix:** the LaunchBox manual-import reference file had its `ApplicationPath` pointing at the game's executable. Confirmed against a real working LaunchBox installation that this is wrong -- LaunchBox's own TeknoParrot emulator entry launches by profile (`--profile=%romfile%.xml`), so the path it needs is the GameProfile XML itself. Also fixed the printed import-wizard instructions, which told users to import `*.exe` files; the correct target is the `UserProfiles\*.xml` profile files.
+
+---
+
 ## v0.97 BETA (2026-06-18)
 
 - Every binary downloaded from a third party (Eggman dat ZIP, BepInEx release ZIP, both FFBArcadePlugin DLLs) now has its source URL, filename, version (where known), and **SHA256** logged to `TeknoParrot-Manager.log` -- an audit trail, not a verification gate, since none of these sources publish checksums to check against.

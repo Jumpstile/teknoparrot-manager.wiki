@@ -57,7 +57,7 @@ After the folder prompts, the script asks:
   what AutoSync/Register would do. (Y/N)
 ```
 
-Answer **Y** to see exactly which games would extract (and why -- new, changed on NAS, etc.) and which would register, with **zero files written**. No backup is created, and the follow-up offers (LaunchBox/HyperSpin export, thumbnail download, GPU fix) are skipped since there's nothing yet to act on.
+Answer **Y** to see exactly which games would extract (and why -- new, changed on NAS, etc.) and which would register, with **zero files written**. No backup is created, and the follow-up offers (LaunchBox direct integration/HyperSpin export, thumbnail download, GPU fix) are skipped since there's nothing yet to act on.
 
 To always preview without being asked, pass `-DryRun` on the command line. Combine with `-Unattended` to preview a scheduled run with no prompts at all.
 

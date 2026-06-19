@@ -131,4 +131,5 @@ Requires saved settings (run once interactively first). Designed for Windows Tas
 | `TeknoParrot-Manager.syncstate.json` | Tracks extracted ZIPs (in staging folder) |
 | `TeknoParrot-Manager-controls.txt` | Controls state snapshot after every run |
 | `TeknoParrot-Manager-ActionItems.txt` | Outstanding action items from last registration run |
-| `TeknoParrot-LaunchBox-Import.xml` | LaunchBox reference XML (when export is run) |
+| `TeknoParrot-LaunchBox-Import.xml` | LaunchBox manual-import reference XML (only if you skip direct integration) |
+| `LaunchBoxBackups\` | Timestamped backups of LaunchBox's own files, made before each direct write |

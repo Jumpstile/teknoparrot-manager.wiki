@@ -153,13 +153,37 @@ After registration the script offers to download missing game icons:
 
 ### LaunchBox
 
-At the end of each run the script offers to export `TeknoParrot-LaunchBox-Import.xml` -- a reference file listing every registered game with title, platform, the path to `TeknoParrotUi.exe`, and the `--profile=` argument.
+At the end of each run the script offers to add your registered games **directly into LaunchBox's own library** -- no import wizard needed (v0.98+):
 
-**To add games to LaunchBox** (use the built-in import wizard -- safer than writing LaunchBox's database directly):
+```
+Add your registered games to LaunchBox now? (Y/N)
+```
 
-1. If TeknoParrot is not yet in LaunchBox: Tools > Manage > Emulators > Add. Name: TeknoParrot. Path: `TeknoParrotUi.exe`. Command-line: `--profile="{rom}"`.
+Before writing anything, the script:
+
+- Checks LaunchBox and BigBox are both closed (refuses to write while either is running).
+- Backs up every file it's about to change into `Scripts\LaunchBoxBackups\<timestamp>\`. If the backup fails, nothing is written.
+- Creates the TeknoParrot emulator entry if one doesn't already exist, or reuses your existing one by name (never duplicates it on re-runs).
+- Skips any game that already has an entry in the target platform, so re-runs never duplicate games or touch favorites/play counts you've already set.
+
+The first time you use this, you're asked how TeknoParrot games should appear in LaunchBox:
+
+1. Mixed into your existing Arcade platform
+2. A separate "TeknoParrot" platform
+3. A separate platform with a name you choose
+4. Both -- mixed into Arcade AND a separate TeknoParrot platform
+
+Your choice is remembered for next time. Choosing "Both" creates two separate game records (one per platform) pointing at the same TeknoParrot profile, since LaunchBox has no concept of one game belonging to two platforms at once -- favorites and play counts are tracked separately between the two views.
+
+New games have no box art or metadata yet. In LaunchBox, right-click a newly added game and use **Edit... -> Search** to fetch it, the same way you would for any manually-imported game.
+
+**If anything looks wrong afterward:** use mode 9 ([[Restore Backup]]) and choose "LaunchBox library backup" to restore the exact files the script changed.
+
+**Prefer the manual import wizard instead?** Answer N to the direct-integration question, then Y to the follow-up, to get a reference file (`TeknoParrot-LaunchBox-Import.xml`) and step-by-step wizard instructions instead -- useful if you'd rather not let the script touch LaunchBox's files directly:
+
+1. If TeknoParrot is not yet in LaunchBox: Tools > Manage > Emulators > Add. Name: TeknoParrot. Path: `TeknoParrotUi.exe`. Command-line: `--profile=%romfile%.xml`.
 2. Tools > Import > Emulated Games.
-3. Wizard: Emulator = TeknoParrot, Import type = ROM files, Folder = your staging folder, File types = `*.exe`.
+3. Wizard: Emulator = TeknoParrot, Import type = ROM files, Folder = your `UserProfiles` folder, File types = `*.xml` (import the profile files themselves, not the game executables -- TeknoParrot launches by profile, so the profile XML is what LaunchBox treats as the "rom").
 4. Click Next, review matches, click Import.
 
 Re-run the wizard any time you add more games -- LaunchBox skips games already in your library.

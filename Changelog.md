@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.96 BETA (2026-06-18)
+
+- ACTION REQUIRED now includes a **GAME-SPECIFIC SETUP NOTES** section for any registered game with special setup notes in the community compatibility database ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) -- shows the expected executable name and the full notes text, word-wrapped and separated game-by-game.
+- Saving the ACTION REQUIRED summary now opens a **Save dialog** instead of always writing silently to `TeknoParrot-Manager-ActionItems.txt` next to the script. Skipped automatically in unattended runs and preview/dry-run mode.
+- Internal: extracted the eggmansworld.github.io fetch-and-parse logic into a shared `Get-EggmanGameData` helper, reused by both the BepInEx required-games list and the new setup-notes lookup.
+
+---
+
 ## v0.95 BETA (2026-06-18)
 
 - Library health check (mode 10) now also reports **dgVoodoo2** coverage -- which registered games import a legacy DX8/DDraw/Glide API but don't have the matching DLL deployed yet, checked locally with no network access.

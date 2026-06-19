@@ -184,7 +184,7 @@ After registration the script offers to repair broken game paths (empty or point
 
 ## ACTION REQUIRED summary
 
-At the end of every run the script prints (and saves to `TeknoParrot-Manager-ActionItems.txt`) everything that needs attention:
+At the end of every run the script prints -- and saves to a text file -- everything that needs attention. By default that's `TeknoParrot-Manager-ActionItems.txt` next to the script, but a Save dialog lets you pick a different location or file name (skipped automatically during unattended runs and preview/dry-run mode, which save to the default path with no prompt).
 
 | Section | Meaning |
 |---|---|
@@ -196,6 +196,7 @@ At the end of every run the script prints (and saves to `TeknoParrot-Manager-Act
 | Path too long | Specific games (Raw Thrills titles, Yu-Gi-Oh! Duel Terminal 6) whose install path exceeds a hard-coded engine-specific limit -- shows the exact short folder name to use. Checked automatically every run. |
 | File version mismatch | Specific games needing an OLDER pinned version of a particular file (BlazBlue-series/`iDmacDrv32.dll`, Tekken Tag Tournament 2/`EBOOT.BIN`) -- shows the file name, current/required CRC32, and where to get it. Checked automatically every run. |
 | GPU incompatibility | Specific registered games confirmed not to work on your detected GPU vendor (AMD or Intel). Informational only -- no fix exists. Checked automatically every run; silently skipped if the vendor can't be auto-detected. |
+| Setup notes | Registered games with special setup notes in the community compatibility database ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) -- shows the expected executable name and the full notes text, word-wrapped and separated game-by-game. Informational only; skipped silently if the live fetch fails. |
 
 ---
 

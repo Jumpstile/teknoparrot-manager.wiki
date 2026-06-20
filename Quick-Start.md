@@ -47,9 +47,10 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 6 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
 | 7 | FFB setup | Wheel/stick rumble and force feedback |
 | 8 | BepInEx update check | A game with BepInEx installed may be outdated |
-| 9 | Restore backup | You want to roll back UserProfiles |
+| 9 | Restore backup | You want to roll back UserProfiles, LaunchBox files, or Postgres databases |
 | 10 | Library health check | Quick read-only status check, safe any time |
-| 11 | Exit | |
+| 11 | Postgres setup | A registered game needs PostgreSQL (Golden Tee Live, etc.) |
+| 12 | Exit | |
 
 After each mode completes you return to this menu.
 

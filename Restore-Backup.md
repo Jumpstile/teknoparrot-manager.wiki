@@ -1,11 +1,12 @@
 # Restore Backup (Mode 9)
 
-TeknoParrot Manager backs up your entire `UserProfiles` folder automatically at the start of every run, and (since v0.98) backs up LaunchBox's own library files before every direct write. Mode 9 lets you restore either kind of backup from inside the script -- no File Explorer needed.
+TeknoParrot Manager backs up your entire `UserProfiles` folder automatically at the start of every run, backs up LaunchBox's own library files before every direct write (since v0.98), and backs up your Postgres databases before every [[Postgres Setup]] run (since v0.99). Mode 9 lets you restore any of these from inside the script -- no File Explorer needed.
 
 When you choose mode 9, you're first asked which backup to restore:
 
 1. **TeknoParrot UserProfiles backup**
 2. **LaunchBox library backup** -- only relevant if you've used the [direct LaunchBox integration](Register#launchbox)
+3. **Postgres database backup** -- only relevant if you've used [[Postgres Setup]]
 
 ---
 
@@ -67,7 +68,31 @@ If you need to restore outside the script:
 
 ---
 
+## Postgres database backup
+
+### Backup location
+
+```
+Scripts\PostgresBackups\<date_time>\<dbname>.backup
+```
+
+Every existing Postgres database belonging to a registered, Postgres-needing game is backed up (via `pg_dump`, custom format) every time [[Postgres Setup]] runs, before anything else happens. Skipped silently if PostgreSQL isn't installed yet, or no databases exist -- nothing to back up on a first run.
+
+### How to restore
+
+1. Run the script, choose **mode 9 -- Restore backup**, then **3) Postgres database backup**.
+2. The script lists all available backups, most recent first, with the database names in each.
+3. Pick one by number.
+4. Type `YES` to confirm -- this **replaces the current content** of each database being restored.
+5. The script drops and recreates each database from its backup (your existing PostgreSQL install is not touched, just the database content).
+
+### Manual restore
+
+If you need to restore outside the script, use `pg_restore` directly against the `.backup` file with PostgreSQL's own tools (`pg_restore.exe` in `C:\Program Files (x86)\PostgreSQL\8.3\bin\`).
+
+---
+
 ## Notes
 
 - Restore mode cannot run with `-Unattended` -- it requires you to pick a backup interactively.
-- Only UserProfile XMLs (and, for the LaunchBox backup, LaunchBox's own library files) are backed up and restored; game files on your staging drive are never touched.
+- UserProfile XMLs, LaunchBox's own library files, and Postgres databases are each backed up and restored independently; game files on your staging drive are never touched.

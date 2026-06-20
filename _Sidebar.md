@@ -16,6 +16,7 @@
 - [[FFB Setup]] (7)
 - [[BepInEx]] (8)
 - [[Restore Backup]] (9)
+- [[Postgres Setup]] (11)
 
 **Reference**
 - [[Troubleshooting]]

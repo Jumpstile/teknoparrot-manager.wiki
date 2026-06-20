@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99 BETA (2026-06-19)
+
+- **New:** [[Postgres Setup]] (mode 11). Installs and configures the local PostgreSQL 8.3 database that some Incredible Technologies games need (Golden Tee Live, Power Putt Live, Silver Strike Bowling Live, Target Toss Pro, Orange County Choppers Pinball). Detects which of your registered games need it automatically -- no manual list to maintain. Never reinstalls PostgreSQL if it's already installed, and never recreates or restores over a database that already exists. For older game profiles that predate TeknoParrot's own "Automatically create Database" feature, creates the database and restores that game's bundled backup itself; for newer profiles, just fills in the connection settings. Installing PostgreSQL itself requires running the script as Administrator -- the first feature in this script that does.
+- **New:** Postgres database backups. Every Postgres setup run backs up every existing database first. Restore them via mode 9 ([[Restore Backup]]), alongside the TeknoParrot UserProfiles and LaunchBox library backup choices.
+- **New:** the database password is encrypted with Windows DPAPI before being saved -- the first secret this script has ever stored.
+
+---
+
 ## v0.98 BETA (2026-06-19)
 
 - **New:** direct LaunchBox integration. The script can now write registered games straight into LaunchBox's own library files -- no import wizard needed. Checks LaunchBox/BigBox are closed first, backs up every file it's about to change into `Scripts\LaunchBoxBackups\`, and never duplicates a game already present. The first time you use it, choose how TeknoParrot games should appear: mixed into your existing Arcade platform, a separate "TeknoParrot" platform, a platform with a name you choose, or both at once. See [[Register#launchbox]] and [[Restore Backup]].

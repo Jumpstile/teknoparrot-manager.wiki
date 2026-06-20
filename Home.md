@@ -23,6 +23,7 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | GPU fix | Applies the correct AMD/NVIDIA/Intel fix flag to every registered game that supports one |
 | Force feedback (FFB) | Native FFB Blaster (paid membership) and/or a free third-party plugin, fetched live |
 | BepInEx update check | Updates an existing BepInEx install to the latest stable 64-bit release |
+| Postgres setup | Installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, Silver Strike Bowling Live, Target Toss Pro). Never reinstalls Postgres or recreates an existing database |
 | Automatic compatibility warnings | Install-path-length limits, pinned-file-version requirements, and known GPU-vendor incompatibilities for specific known games, flagged every run |
 | Frontend integration | Writes games directly into LaunchBox's own library (or a manual-import file), and/or exports to HyperSpin 2's game list |
 | Thumbnail download | Fetches missing game icons from TeknoParrotUIThumbnails |

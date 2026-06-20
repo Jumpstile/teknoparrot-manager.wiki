@@ -133,3 +133,4 @@ Requires saved settings (run once interactively first). Designed for Windows Tas
 | `TeknoParrot-Manager-ActionItems.txt` | Outstanding action items from last registration run |
 | `TeknoParrot-LaunchBox-Import.xml` | LaunchBox manual-import reference XML (only if you skip direct integration) |
 | `LaunchBoxBackups\` | Timestamped backups of LaunchBox's own files, made before each direct write |
+| `PostgresBackups\` | Timestamped `pg_dump` backups of Postgres databases, made before each Postgres setup run |

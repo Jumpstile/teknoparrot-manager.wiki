@@ -36,6 +36,8 @@ The database password is encrypted using **Windows DPAPI** (tied to your Windows
 
 This automates the manual setup process documented at [Eggmansworld/tp-it-guides](https://github.com/Eggmansworld/tp-it-guides), including the real PostgreSQL 8.3 installer (bundled in that repo's release ZIP). If you'd rather not automate this, that guide covers doing it entirely by hand via pgAdmin III.
 
+**A note on trust:** the installer itself is not Authenticode-signed, so the script records SHA256/source audit information for every download but cannot independently verify publisher authenticity the way it does for ReShade (whose installer genuinely is signed). This is a limitation of the installer itself, not something a stronger check in this script could fix.
+
 ---
 
 ## Health check coverage

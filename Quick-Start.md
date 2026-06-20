@@ -89,6 +89,7 @@ After each mode completes you return to this menu.
 - **[[GPU Fix]] (mode 6)** — safe to run any time; re-run after changing GPU or drivers.
 - **[[FFB Setup]] (mode 7)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.
 - **[[BepInEx]] (mode 8)** — updates an existing BepInEx install to the latest stable 64-bit release; never installs it fresh.
+- **[[Postgres Setup]] (mode 11)** — installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, etc.). Requires Administrator only if PostgreSQL isn't installed yet.
 
 ---
 

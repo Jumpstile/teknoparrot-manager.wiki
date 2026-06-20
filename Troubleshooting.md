@@ -2,6 +2,18 @@
 
 ---
 
+## Known issues being investigated
+
+Not yet confirmed bugs -- tracked on GitHub so you can follow progress or add your own findings.
+
+**Control propagation may not be setting Input API for some games.**
+[Issue #1](https://github.com/Jumpstile/teknoparrot-manager/issues/1) -- fighting/shooter-family propagation may not be setting `MergedInput` the way trackball-family propagation does. Possibly expected behavior (not every game's Input API dropdown lists that option) -- still being confirmed.
+
+**FFB Blaster field not found despite a paid membership.**
+[Issue #2](https://github.com/Jumpstile/teknoparrot-manager/issues/2) -- the field-discovery scan found nothing on at least one real install. Root cause not yet confirmed (could be expected if the field isn't shipped locally, or a real detection gap).
+
+---
+
 ## Registration
 
 **A game appears in TeknoParrotUI but won't launch.**

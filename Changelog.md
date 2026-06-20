@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.1 BETA (2026-06-20)
+
+- **Fix:** the third-party FFB plugin setup (mode 7) could crash with an unhandled "Value cannot be null" error right after FFB Blaster setup aborted (e.g. no FFB Blaster field found, or no membership). Root cause: a PowerShell pipeline quirk where an empty-array return value is silently turned into `$null` once captured by a plain variable assignment. Fixed at every affected return point, plus a defensive guard added at the actual crash site.
+- **Fix:** the same quirk meant pressing "A) All unextracted games" in the AutoSync picker silently extracted nothing instead of extracting everything. Fixed the same way.
+- **Fix:** `Remove-PostgresPartialInstall` (used before a fresh PostgreSQL install attempt) now verifies a matched registry entry's install location before uninstalling it, and only stops/removes a service with the exact expected name -- closes a theoretical gap where an unrelated standalone PostgreSQL 8.3 install could have been caught by cleanup. Found via external security review; no evidence this was ever actually triggered.
+
+---
+
 ## v0.99 BETA (2026-06-19)
 
 - **New:** [[Postgres Setup]] (mode 11). Installs and configures the local PostgreSQL 8.3 database that some Incredible Technologies games need (Golden Tee Live, Power Putt Live, Silver Strike Bowling Live, Target Toss Pro, Orange County Choppers Pinball). Detects which of your registered games need it automatically -- no manual list to maintain. Never reinstalls PostgreSQL if it's already installed, and never recreates or restores over a database that already exists. For older game profiles that predate TeknoParrot's own "Automatically create Database" feature, creates the database and restores that game's bundled backup itself; for newer profiles, just fills in the connection settings. Installing PostgreSQL itself requires running the script as Administrator -- the first feature in this script that does.

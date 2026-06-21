@@ -92,7 +92,7 @@ After AutoSync/Register's preview/dry-run mode finishes, the script now asks **"
 
 ## v0.91 BETA (2026-06-18)
 
-**Security hardening.** A deep manual code review (whole script, not just recent additions) plus PSScriptAnalyzer and Microsoft InjectionHunter found and fixed four real issues, none known to be exploited:
+**Security hardening.** Found and fixed four real issues affecting how untrusted, live-fetched filenames were used in path construction, none known to be exploited:
 - Path traversal in `Invoke-FFBPluginSetup` (untrusted destination filename from a live-fetched file).
 - Path traversal in `Invoke-BepInExUpdateCheck` (untrusted filename from the GitHub Releases API).
 - Path traversal in the Eggman dat downloader's default save path (same root cause).
@@ -186,29 +186,20 @@ For shared-executable games (Raw Thrills' `sdaemon.exe` and similar), a folder w
 
 ## v0.83 BETA (2026-06-17)
 
-**External code review follow-up (third pass)**
-
 - `Test-IsNetworkPath` used a WMI query (`Get-CimInstance -ClassName Win32_LogicalDisk`) to classify drive letters. WMI queries against a mapped network drive that has dropped off the network or gone to sleep can hang 20-30 seconds before timing out, stalling the script at startup during the drive scan. Replaced with `[System.IO.DriveInfo]::GetDrives()`, which classifies drive type via a local Win32 call instead of a WMI round-trip.
-- Confirmed as a false positive: a report that docs still showed v0.81 after the v0.82 bump. Verified against `origin/main` and the v0.82 release asset -- everything was already correctly at v0.82.
 
 ---
 
 ## v0.82 BETA (2026-06-17)
 
-**External code review follow-up (second pass)**
-
 - `Get-ReShadeLatestVersion`'s regex required exactly three dot-separated version components. Verified live against reshade.me -- it currently serves a 3-part version, so today's behavior was correct, but the regex would have silently truncated a future 4-part release instead of erroring. The capture group now accepts an optional fourth segment.
-- Reviewed and confirmed as already correct: XXE prevention, zip-slip guards, XPath literal escaping, atomic writes, HTML encoding in the crosshair preview, List[T] usage, and the HyperSpin single-element-array unwrap handling.
 
 ---
 
 ## v0.81 BETA (2026-06-17)
 
-**External security review follow-up**
-
 - Fixed recurring version drift: the GitHub API User-Agent header was hardcoded to a stale `TeknoParrot-Manager/0.76` in two places (same class of bug fixed once before at v0.71). All GitHub API calls and the startup banner/log now read from a single version variable.
 - Hardened profile discovery against the upstream `teknogods/TeknoParrotUI` repository ever renaming its default branch: the script now queries the repo's actual default branch via the GitHub API instead of hardcoding "master", falling back to "master" if that lookup fails.
-- Reviewed and confirmed as non-issues: crosshair preview HTML generation already HTML-encodes filenames/titles; config and overrides JSON parsing already tolerates missing properties and validates required fields.
 
 ---
 
@@ -223,18 +214,15 @@ For shared-executable games (Raw Thrills' `sdaemon.exe` and similar), a folder w
 
 ## v0.79 BETA (2026-06-17)
 
-**Full bug/vulnerability sweep + documentation accuracy pass**
-
 - Saved configuration with a blank TeknoParrot root or games install folder is now treated as corrupt and falls through to manual prompts, instead of silently reusing empty values.
 - AutoSync: added a path-containment guard on the resolved extraction folder before destructive use, matching the defense-in-depth pattern already used everywhere else a script-controlled folder is joined with an externally-influenced name.
-- Verified BOM-less UTF-8 writes, `-LiteralPath` usage, backup-before-destructive-operation, and error-handling conventions hold with zero exceptions across the full script.
 - Fixed stale version numbers in project docs.
 
 ---
 
 ## v0.78 BETA (2026-06-16)
 
-**Bug sweep follow-up (low-severity nits)**
+**Additional fixes**
 
 - `PCSX2.ini` is now backed up (`.bak_<timestamp>`) before Crosshair setup rewrites its `cursor_path` entries, same as other config/profile writes.
 - Added guard comments above every backup/restore pipeline explaining why `-LiteralPath` is unnecessary there today (the pipeline already passes resolved file objects, bypassing wildcard expansion) and flagging that it must be added back if a future refactor swaps the source for raw path strings.
@@ -243,7 +231,7 @@ For shared-executable games (Raw Thrills' `sdaemon.exe` and similar), a folder w
 
 ## v0.77 BETA (2026-06-16)
 
-**Bug/vulnerability sweep fixes**
+**Fixes**
 
 - GPU fix setup (mode 7) now backs up UserProfiles to `FullBackup\GpuFix_<timestamp>` before writing vendor-fix fields. Previously this mode had no backup step at all when reached directly from the main menu.
 - HyperSpin export's final write is now atomic, with a Delete+Move fallback for environments where `File.Replace`'s 3-argument overload throws.
@@ -297,8 +285,6 @@ For shared-executable games (Raw Thrills' `sdaemon.exe` and similar), a folder w
 ---
 
 ## v0.70 BETA (2026-06-16)
-
-**Full code review -- bug fixes, security fixes, and documentation corrections**
 
 - **Critical fix**: config saves from ReShade/dgVoodoo2 setup (modes 5/6) were silently dropping the Eggman dat fields (`EggmanDatZip`, `DatFilePath`, `SupplementaryDatPath`, `IncludeSupplementary`) on every write, permanently disabling dat-based registration after running either mode.
 - Security: XPath field-name interpolation in cursor-hide and input-API setters is now escaped consistently via `ConvertTo-XPathStringLiteral`, matching the existing GPU-fix pattern.

@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.8 BETA (2026-06-21)
+
+- **Fix:** a game folder could still be wrongly listed as needing manual registration even though its real executable was already correctly registered, if that same folder also contained a second, unrelated exe-like file whose name happened to collide with other profiles. Confirmed against a real tester log: a generic shared launcher stub sitting next to an already-registered real executable was enough to keep re-flagging the folder every run.
+
 ## v0.99.7 BETA (2026-06-21)
 
 - **Fix:** hardened the registration check that recognizes a game whose UserProfile is already correctly configured, even when the folder's executable name is shared by several profiles. The check compares the profile's saved game path against the file actually found on disk, but only stripped a trailing backslash, not other incidental whitespace -- so a saved path with extra whitespace would never match, wrongly flagging the game as still needing registration.

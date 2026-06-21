@@ -4,6 +4,19 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.4 BETA (2026-06-21)
+
+- **Fix:** registration could mark an entire game folder as "accounted for" the moment any exe-like file inside it (an installer, uninstaller, redistributable stub, or other non-launcher file) happened to share a filename with an unrelated profile's executable name -- even when that collision itself only produced an unresolved "needs manual registration" result. This permanently blocked the dat-lookup and profile-code fuzzy-match passes from ever getting a chance to resolve the folder's real launcher via a different exe in the same folder. A folder is now only marked accounted for when an exe's own outcome was conclusive (registered, already registered, or a genuine profile-code conflict).
+
+## v0.99.3 BETA (2026-06-21)
+
+- **Fix:** a folder whose game was already correctly registered in TeknoParrotUI could still be wrongly flagged as needing manual registration, when that folder's executable name is shared by several TeknoParrot profiles. Registration now also checks, before any fuzzy-name matching, whether any existing UserProfile already points its GamePath at this exact executable -- a name-independent signal that catches cases where the correct profile's own code doesn't fuzzy-match the folder name closely enough, or was never even a fuzzy-match candidate to begin with.
+
+## v0.99.2 BETA (2026-06-21)
+
+- **Fix:** on newer TeknoParrot builds, FFB Blaster setup (mode 7) and the Library health check's FFB Blaster coverage report could find zero eligible games even with a paid membership. The identifying text moved from the field's name to its category label in newer GameProfile XML. Discovery now checks the category label first, falling back to the old field-name check for older profiles.
+- **Fix:** control propagation (mode 6) could copy a real, correct button binding into a target profile but leave its buttons appearing empty in the TeknoParrot UI, because the propagated archetype's Input API (e.g. MergedInput) was being silently rejected when the target profile's on-disk FieldOptions hadn't listed it yet. Now mirrors TeknoParrot's own UI behavior of dynamically adding that option.
+
 ## v0.99.1 BETA (2026-06-20)
 
 - **Fix:** the third-party FFB plugin setup (mode 7) could crash with an unhandled "Value cannot be null" error right after FFB Blaster setup aborted (e.g. no FFB Blaster field found, or no membership). Root cause: a PowerShell pipeline quirk where an empty-array return value is silently turned into `$null` once captured by a plain variable assignment. Fixed at every affected return point, plus a defensive guard added at the actual crash site.

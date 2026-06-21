@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.7 BETA (2026-06-21)
+
+- **Fix:** hardened the registration check that recognizes a game whose UserProfile is already correctly configured, even when the folder's executable name is shared by several profiles. The check compares the profile's saved game path against the file actually found on disk, but only stripped a trailing backslash, not other incidental whitespace -- so a saved path with extra whitespace would never match, wrongly flagging the game as still needing registration.
+
 ## v0.99.6 BETA (2026-06-21)
 
 - **Fix:** profiles that require two executables (`HasTwoExecutables=true` -- e.g. Initial D: Arcade Stage Zero/Ver. 2/The Arcade and its companion `amdaemon.exe` process) only ever had their primary `GamePath` configured during registration. The second executable's required `GamePath2` field was never set, leaving these profiles half-configured even though registration reported success. Registration now also looks for the profile's `ExecutableName2` alongside the already-resolved primary exe and sets `GamePath2` when found. Never overwrites an existing `GamePath2` and never blocks registration of the primary exe if the companion file isn't found.

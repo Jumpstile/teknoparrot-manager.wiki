@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.6 BETA (2026-06-21)
+
+- **Fix:** profiles that require two executables (`HasTwoExecutables=true` -- e.g. Initial D: Arcade Stage Zero/Ver. 2/The Arcade and its companion `amdaemon.exe` process) only ever had their primary `GamePath` configured during registration. The second executable's required `GamePath2` field was never set, leaving these profiles half-configured even though registration reported success. Registration now also looks for the profile's `ExecutableName2` alongside the already-resolved primary exe and sets `GamePath2` when found. Never overwrites an existing `GamePath2` and never blocks registration of the primary exe if the companion file isn't found.
+
 ## v0.99.5 BETA (2026-06-21)
 
 - **Fix:** `Write-DownloadAudit` (the SHA256 logging done for every third-party binary this script downloads -- the Eggman dat ZIP, the BepInEx release ZIP, and the FFBArcadePlugin DLLs) silently swallowed a missing or locked source file instead of logging it as a hashing failure, because `Get-FileHash`'s default non-terminating error was never caught by the existing try/catch. No security impact (this logging never gated or blocked anything), but the audit trail itself was misleading on failure. Fixed by forcing the error to be terminating so the catch behaves as documented.

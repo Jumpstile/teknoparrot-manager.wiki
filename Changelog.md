@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.11 BETA (2026-06-21)
+
+- **Fix:** the Eggman collection dat parser was silently dropping roughly half of all games from its lookup index (493 opened, only 236 indexed in a real collection dat), due to an off-by-one in how it skips each game's checksum entries for performance. Confirmed as the real cause behind several previously-reported "game not recognized" cases, including OutRun 2 and Time Crisis 5 -- both have perfectly valid catalog entries and were just two of the ~257 games this bug happened to drop. 476 games now index correctly.
+
 ## v0.99.10 BETA (2026-06-21)
 
 - **Fix:** control propagation's Input API correction (added in v0.99.2 for "button"-family games whose archetype uses MergedInput) only ever ran as part of the same pass that copies button bindings. A game that was already fully bound from an earlier run -- including every game bound before v0.99.2 shipped -- skips that whole pass, so it could never have its Input API retroactively corrected even after upgrading. Propagation now checks and fixes the Input API on an already-bound profile too, without touching any of its button bindings.

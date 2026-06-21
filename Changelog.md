@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.10 BETA (2026-06-21)
+
+- **Fix:** control propagation's Input API correction (added in v0.99.2 for "button"-family games whose archetype uses MergedInput) only ever ran as part of the same pass that copies button bindings. A game that was already fully bound from an earlier run -- including every game bound before v0.99.2 shipped -- skips that whole pass, so it could never have its Input API retroactively corrected even after upgrading. Propagation now checks and fixes the Input API on an already-bound profile too, without touching any of its button bindings.
+
 ## v0.99.9 BETA (2026-06-21)
 
 - **Fix:** the `GamePath2` fix from v0.99.6 (for two-executable games like Initial D: Arcade Stage Zero) only ever ran when registering a brand-new profile. A profile that was already registered -- including any registered before v0.99.6 added this field at all -- was skipped as "already done" and never got `GamePath2` backfilled. Registration now also backfills `GamePath2` on an already-registered profile if it's missing and the companion executable is found.

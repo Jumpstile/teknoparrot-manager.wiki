@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.9 BETA (2026-06-21)
+
+- **Fix:** the `GamePath2` fix from v0.99.6 (for two-executable games like Initial D: Arcade Stage Zero) only ever ran when registering a brand-new profile. A profile that was already registered -- including any registered before v0.99.6 added this field at all -- was skipped as "already done" and never got `GamePath2` backfilled. Registration now also backfills `GamePath2` on an already-registered profile if it's missing and the companion executable is found.
+
 ## v0.99.8 BETA (2026-06-21)
 
 - **Fix:** a game folder could still be wrongly listed as needing manual registration even though its real executable was already correctly registered, if that same folder also contained a second, unrelated exe-like file whose name happened to collide with other profiles. Confirmed against a real tester log: a generic shared launcher stub sitting next to an already-registered real executable was enough to keep re-flagging the folder every run.

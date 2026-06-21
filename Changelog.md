@@ -4,6 +4,11 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.5 BETA (2026-06-21)
+
+- **Fix:** `Write-DownloadAudit` (the SHA256 logging done for every third-party binary this script downloads -- the Eggman dat ZIP, the BepInEx release ZIP, and the FFBArcadePlugin DLLs) silently swallowed a missing or locked source file instead of logging it as a hashing failure, because `Get-FileHash`'s default non-terminating error was never caught by the existing try/catch. No security impact (this logging never gated or blocked anything), but the audit trail itself was misleading on failure. Fixed by forcing the error to be terminating so the catch behaves as documented.
+- Added a Pester regression suite covering the script's pure/read-only helper functions, now run as part of the standing pre-release sweep.
+
 ## v0.99.4 BETA (2026-06-21)
 
 - **Fix:** registration could mark an entire game folder as "accounted for" the moment any exe-like file inside it (an installer, uninstaller, redistributable stub, or other non-launcher file) happened to share a filename with an unrelated profile's executable name -- even when that collision itself only produced an unresolved "needs manual registration" result. This permanently blocked the dat-lookup and profile-code fuzzy-match passes from ever getting a chance to resolve the folder's real launcher via a different exe in the same folder. A folder is now only marked accounted for when an exe's own outcome was conclusive (registered, already registered, or a genuine profile-code conflict).

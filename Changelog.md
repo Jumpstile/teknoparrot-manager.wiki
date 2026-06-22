@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.17 BETA (2026-06-22)
+
+- **New:** `canonicalArchetype` overrides.json key. A reference game is normally never modified -- not its bindings, and not its Input API, since the script has no reliable way to tell which of two reference games in the same control family is actually correct if they disagree. `canonicalArchetype` lets you name the correct one explicitly, per family; every OTHER reference game in that family then gets its Input API corrected to match it on the next control propagation run. Bindings are still never touched, only the Input API field. See issue #1.
+
 ## v0.99.16 BETA (2026-06-22)
 
 - **Fix:** `Register-Games` could fail to auto-register a game whose executable name is shared by several profiles (e.g. `sdaemon.exe` across multiple Raw Thrills titles) if its staging folder had been renamed to the short name recommended by a PATH TOO LONG warning in ACTION REQUIRED (e.g. `NicktoonsNitro` -> `NTN`). The folder-vs-profile-code fuzzy match never knew about that rename, so the renamed folder no longer resembled its actual profile code closely enough to clear the auto-match threshold and was reported as needing manual registration instead. The fuzzy match now also tries the recommended short name as an alias for each candidate profile.

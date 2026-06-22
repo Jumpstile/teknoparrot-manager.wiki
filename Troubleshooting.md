@@ -6,8 +6,8 @@
 
 Not yet confirmed bugs -- tracked on GitHub so you can follow progress or add your own findings.
 
-**Control propagation may not be setting Input API for some games.**
-[Issue #1](https://github.com/Jumpstile/teknoparrot-manager/issues/1) -- fighting/shooter-family propagation may not be setting `MergedInput` the way trackball-family propagation does. Possibly expected behavior (not every game's Input API dropdown lists that option) -- still being confirmed.
+**Two reference games in the same control family disagree on Input API.**
+[Issue #1](https://github.com/Jumpstile/teknoparrot-manager/issues/1) -- the script has no reliable signal for which of two independently-plausible reference games is "correct" in cases like this, so by default neither is ever modified. As of v0.99.17, you can resolve this yourself with the `canonicalArchetype` override -- see Setup's "Overrides file" section. RetroBat itself has been ruled out as a cause (confirmed via on-machine testing: it does not rewrite `UserProfiles` XML on launch).
 
 **FFB Blaster field not found despite a paid membership.**
 [Issue #2](https://github.com/Jumpstile/teknoparrot-manager/issues/2) -- the field-discovery scan found nothing on at least one real install. Root cause not yet confirmed (could be expected if the field isn't shipped locally, or a real detection gap).

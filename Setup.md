@@ -77,12 +77,13 @@ Settings are saved to `TeknoParrot-Manager.config.json` next to the script. On l
 
 ```json
 {
-  "noSync":         ["ZipBaseName1", "ZipBaseName2"],
-  "onlySync":       ["ZipBaseName1", "ZipBaseName2"],
-  "noPropagate":    ["ProfileCode1", "ProfileCode2"],
-  "forceArchetype": { "ProfileCode": "ReferenceProfileCode" },
-  "familyOverride": { "ProfileCode": "trackball" },
-  "datFile":        "C:\\full\\path\\to\\collection.dat"
+  "noSync":             ["ZipBaseName1", "ZipBaseName2"],
+  "onlySync":           ["ZipBaseName1", "ZipBaseName2"],
+  "noPropagate":        ["ProfileCode1", "ProfileCode2"],
+  "forceArchetype":     { "ProfileCode": "ReferenceProfileCode" },
+  "familyOverride":     { "ProfileCode": "trackball" },
+  "canonicalArchetype": { "button": "ReferenceProfileCode" },
+  "datFile":            "C:\\full\\path\\to\\collection.dat"
 }
 ```
 
@@ -93,6 +94,7 @@ Settings are saved to `TeknoParrot-Manager.config.json` next to the script. On l
 | `noPropagate` | Profile codes to leave untouched during control propagation |
 | `forceArchetype` | Pin a game to copy controls from a specific reference game |
 | `familyOverride` | Override the auto-detected control family for a game |
+| `canonicalArchetype` | The one reference game per control family whose Input API is treated as correct -- every other reference game in that family gets its Input API corrected to match it |
 | `datFile` | Full path to a dat file -- overrides the setup-configured path |
 
 All keys are optional. Bad or missing entries are ignored safely.

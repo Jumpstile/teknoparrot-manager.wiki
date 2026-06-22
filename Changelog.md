@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.14 BETA (2026-06-22)
+
+- **Fix:** reverts a regression introduced in v0.99.12. That release let an archetype's own Input API be retroactively "corrected" against the best-overlap match from other archetypes, but in practice almost every well-bound button-family profile is itself an archetype, so this ended up cross-correcting independently-correct profiles against each other with no real signal for which one was right -- confirmed on a real library, where it flipped a manually-configured `MergedInput` reference profile to `DirectInput` because an unrelated profile won an overlap comparison. An archetype's Input API (and bindings) are once again never modified, full stop.
+
 ## v0.99.13 BETA (2026-06-22)
 
 - **Fix:** `GamePath2` backfill for two-executable profiles (Initial D: Arcade Stage Zero/Ver. 2 and similar) refused to touch a `GamePath2` that was already non-empty, even if it was stale -- e.g. left pointing at a pre-migration folder after `GamePath` itself had since been repaired to a new location. `GamePath2` is now only left alone when it already points at the correct companion exe; a stale value gets corrected the same way a stale `GamePath` already does.

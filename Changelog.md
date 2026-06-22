@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.13 BETA (2026-06-22)
+
+- **Fix:** `GamePath2` backfill for two-executable profiles (Initial D: Arcade Stage Zero/Ver. 2 and similar) refused to touch a `GamePath2` that was already non-empty, even if it was stale -- e.g. left pointing at a pre-migration folder after `GamePath` itself had since been repaired to a new location. `GamePath2` is now only left alone when it already points at the correct companion exe; a stale value gets corrected the same way a stale `GamePath` already does.
+
+## v0.99.12 BETA (2026-06-22)
+
+- **Fix:** control propagation's retroactive Input API correction (added in v0.99.10) could never actually reach the games it was meant to fix. Any profile bound well enough to qualify for the API check also qualified, at the same threshold, to become a reference archetype for its control family -- and an archetype was always skipped outright, so the API check never ran on it. The fix now still never copies button bindings into an archetype, but its own Input API is checked and corrected against the best-matching other archetype just like any other already-bound profile.
+
 ## v0.99.11 BETA (2026-06-21)
 
 - **Fix:** the Eggman collection dat parser was silently dropping roughly half of all games from its lookup index (493 opened, only 236 indexed in a real collection dat), due to an off-by-one in how it skips each game's checksum entries for performance. Confirmed as the real cause behind several previously-reported "game not recognized" cases, including OutRun 2 and Time Crisis 5 -- both have perfectly valid catalog entries and were just two of the ~257 games this bug happened to drop. 476 games now index correctly.

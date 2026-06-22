@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.15 BETA (2026-06-22)
+
+- **Fix:** AutoSync and the extraction pickers (modes 1/2) could report a game as "available to extract" even though it was already extracted, if its staging folder had been manually renamed to the short name recommended by a PATH TOO LONG warning in ACTION REQUIRED (e.g. `AliensArmageddon` -> `ALIENS`). The folder-matching logic only compared normalised names, and a renamed folder no longer matched the ZIP's original name. Already-synced games are now also self-healed: AutoSync recognises the renamed folder and updates its stored path automatically.
+
 ## v0.99.14 BETA (2026-06-22)
 
 - **Fix:** reverts a regression introduced in v0.99.12. That release let an archetype's own Input API be retroactively "corrected" against the best-overlap match from other archetypes, but in practice almost every well-bound button-family profile is itself an archetype, so this ended up cross-correcting independently-correct profiles against each other with no real signal for which one was right -- confirmed on a real library, where it flipped a manually-configured `MergedInput` reference profile to `DirectInput` because an unrelated profile won an overlap comparison. An archetype's Input API (and bindings) are once again never modified, full stop.

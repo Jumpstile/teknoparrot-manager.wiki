@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.20 BETA (2026-06-23)
+
+- **Fix:** a reference game whose Input API was corrected via the `canonicalArchetype` override (v0.99.17) had that correction written to disk, but other games that propagate their controls from that same reference game later in the same run still picked up the old, pre-correction Input API value -- the fix never applied to anything it propagated to until the NEXT run. Both the reference game's correction and every other game's propagation from it now use the corrected value within a single run. See issue #1.
+
 ## v0.99.19 BETA (2026-06-23)
 
 - **Fix:** the shared-executable-name disambiguation pass (used when several profiles use a generic exe name like `game.exe`) had no tie-break between candidates. If two different profiles both scored at or above the auto-register threshold against the same folder name, whichever one the internal candidate list happened to be iterated to last would silently win, with no real signal it was the better match. A folder name that's a near-miss of two different real profile codes (typo, truncation, etc.) could previously have been auto-registered to the wrong one with no warning. Now requires a clear score gap between the best and runner-up candidate before trusting an automatic match; anything too close to call falls through to the existing dat lookup / manual ACTION REQUIRED review instead. See issue #15.

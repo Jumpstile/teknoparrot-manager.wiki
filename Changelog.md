@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.19 BETA (2026-06-23)
+
+- **Fix:** the shared-executable-name disambiguation pass (used when several profiles use a generic exe name like `game.exe`) had no tie-break between candidates. If two different profiles both scored at or above the auto-register threshold against the same folder name, whichever one the internal candidate list happened to be iterated to last would silently win, with no real signal it was the better match. A folder name that's a near-miss of two different real profile codes (typo, truncation, etc.) could previously have been auto-registered to the wrong one with no warning. Now requires a clear score gap between the best and runner-up candidate before trusting an automatic match; anything too close to call falls through to the existing dat lookup / manual ACTION REQUIRED review instead. See issue #15.
+
 ## v0.99.18 BETA (2026-06-22)
 
 - **Fix:** AutoSync and the extraction pickers could still report a game as "available to extract" even though it was already extracted and fully registered, if its folder had been renamed to something the folder-name-matching logic could not predict. The v0.99.15 fix only ever helped a narrow case; extraction availability is now also cross-checked against the game's own registered GamePath, so an already-registered game is never reported as missing again regardless of what its folder is named. See issue #13.

@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.18 BETA (2026-06-22)
+
+- **Fix:** AutoSync and the extraction pickers could still report a game as "available to extract" even though it was already extracted and fully registered, if its folder had been renamed to something the folder-name-matching logic could not predict. The v0.99.15 fix only ever helped a narrow case; extraction availability is now also cross-checked against the game's own registered GamePath, so an already-registered game is never reported as missing again regardless of what its folder is named. See issue #13.
+
 ## v0.99.17 BETA (2026-06-22)
 
 - **New:** `canonicalArchetype` overrides.json key. A reference game is normally never modified -- not its bindings, and not its Input API, since the script has no reliable way to tell which of two reference games in the same control family is actually correct if they disagree. `canonicalArchetype` lets you name the correct one explicitly, per family; every OTHER reference game in that family then gets its Input API corrected to match it on the next control propagation run. Bindings are still never touched, only the Input API field. See issue #1.

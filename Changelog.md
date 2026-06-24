@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.22 BETA (2026-06-24)
+
+- **Security hardening:** before uninstalling a stale/partial PostgreSQL install (only ever done when its registered InstallLocation already matches this script's expected install path), it now also cross-checks PostgreSQL's own installer-written registry record as a second, independent confirmation before proceeding. No change to normal operation -- this only affects the rare partial-install cleanup path. See issue #4.
+
 ## v0.99.21 BETA (2026-06-23)
 
 - **Security hardening:** every Postgres database helper that shells out to psql.exe/pg_dump.exe/pg_restore.exe/createdb.exe/dropdb.exe used to pass the database password via the PGPASSWORD environment variable for the duration of that call -- briefly visible in that child process's own environment block to anything else on the system that could inspect it. These now use a temporary PostgreSQL `.pgpass` credential file instead (locked down to the current user, deleted immediately after use). No user-visible behavior change. See issue #3.

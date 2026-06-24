@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.24 BETA (2026-06-24)
+
+- **Hardening:** two Postgres install-path comparisons used -like/-notlike (wildcard pattern matching) where exact equality was actually intended. Harmless in practice since the compared path is a fixed constant with no wildcard characters, but switched to the correct case-insensitive exact-equality operators, found during a full code scan. No change to normal operation.
+
 ## v0.99.23 BETA (2026-06-24)
 
 - **Hardening:** the network-vs-local drive detection used when suggesting your TeknoParrot/LaunchBox folder and warning about a network staging/source path is now wrapped in a hard timeout, so a deeply unresponsive network share can never block the script indefinitely. This closes a residual, never-actually-observed theoretical gap on top of the v0.83 fix for a real 20-30s hang this same check used to have. No change to normal operation. See issue #5.

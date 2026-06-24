@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.26 BETA (2026-06-24)
+
+- **Packaging:** the release ZIP now includes the project's MIT LICENSE file. No script changes.
+
 ## v0.99.25 BETA (2026-06-24)
 
 - **Fix:** the FFB plugin setup summary lumped two different situations together under "Skipped (no match)" -- a game the plugin's table doesn't know about, vs. a game it knows about but whose DLL isn't downloaded locally (fixable). These now get separate, clearly labelled counts.

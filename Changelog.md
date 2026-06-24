@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.23 BETA (2026-06-24)
+
+- **Hardening:** the network-vs-local drive detection used when suggesting your TeknoParrot/LaunchBox folder and warning about a network staging/source path is now wrapped in a hard timeout, so a deeply unresponsive network share can never block the script indefinitely. This closes a residual, never-actually-observed theoretical gap on top of the v0.83 fix for a real 20-30s hang this same check used to have. No change to normal operation. See issue #5.
+
 ## v0.99.22 BETA (2026-06-24)
 
 - **Security hardening:** before uninstalling a stale/partial PostgreSQL install (only ever done when its registered InstallLocation already matches this script's expected install path), it now also cross-checks PostgreSQL's own installer-written registry record as a second, independent confirmation before proceeding. No change to normal operation -- this only affects the rare partial-install cleanup path. See issue #4.

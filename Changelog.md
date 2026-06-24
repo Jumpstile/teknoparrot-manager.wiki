@@ -4,6 +4,11 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.25 BETA (2026-06-24)
+
+- **Fix:** the FFB plugin setup summary lumped two different situations together under "Skipped (no match)" -- a game the plugin's table doesn't know about, vs. a game it knows about but whose DLL isn't downloaded locally (fixable). These now get separate, clearly labelled counts.
+- **Docs fix:** the README and QuickStart .txt files told you to choose "mode 5" for ReShade setup in several places -- that's dgVoodoo2's number; ReShade is mode 4. Corrected (this wiki and README.md already had it right).
+
 ## v0.99.24 BETA (2026-06-24)
 
 - **Hardening:** two Postgres install-path comparisons used -like/-notlike (wildcard pattern matching) where exact equality was actually intended. Harmless in practice since the compared path is a fixed constant with no wildcard characters, but switched to the correct case-insensitive exact-equality operators, found during a full code scan. No change to normal operation.

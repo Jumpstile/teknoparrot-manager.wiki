@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.21 BETA (2026-06-23)
+
+- **Security hardening:** every Postgres database helper that shells out to psql.exe/pg_dump.exe/pg_restore.exe/createdb.exe/dropdb.exe used to pass the database password via the PGPASSWORD environment variable for the duration of that call -- briefly visible in that child process's own environment block to anything else on the system that could inspect it. These now use a temporary PostgreSQL `.pgpass` credential file instead (locked down to the current user, deleted immediately after use). No user-visible behavior change. See issue #3.
+
 ## v0.99.20 BETA (2026-06-23)
 
 - **Fix:** a reference game whose Input API was corrected via the `canonicalArchetype` override (v0.99.17) had that correction written to disk, but other games that propagate their controls from that same reference game later in the same run still picked up the old, pre-correction Input API value -- the fix never applied to anything it propagated to until the NEXT run. Both the reference game's correction and every other game's propagation from it now use the corrected value within a single run. See issue #1.

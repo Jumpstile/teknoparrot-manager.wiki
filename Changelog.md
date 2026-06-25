@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.29 BETA (2026-06-25)
+
+- **Fix:** control propagation could copy the wrong physical input into a game's directional slots when two profiles share an InputMapping enum value but use it for different purposes. For example, SF3 uses `P1ButtonUp` for the joystick Up direction; Tekken 6 assigns the same key to "Left Punch". The script now checks that source and target slots agree on whether they represent a joystick direction (pure Up/Down/Left/Right label) before copying a binding; a mismatch leaves the slot in the ACTION REQUIRED manual list instead of writing incorrect input data. Games already configured with wrong directional bindings from a prior run need those specific buttons rebound manually in TeknoParrot's UI.
+
 ## v0.99.28 BETA (2026-06-25)
 
 - **New:** every prompt that asks you to type a file or folder path -- the TeknoParrot root, games install folder, ZIP source and supplementary ZIP source folders, Eggman dat files, ReShade preset/DLL, dgVoodoo2 folder, LaunchBox root, HyperSpin 2 data path, and the Eggman ZIP download save location -- now also accepts typing "B" to open a native Windows folder/file browser instead of typing the path by hand. Typing the path directly still works exactly as before.

@@ -4,6 +4,11 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.28 BETA (2026-06-25)
+
+- **New:** every prompt that asks you to type a file or folder path -- the TeknoParrot root, games install folder, ZIP source and supplementary ZIP source folders, Eggman dat files, ReShade preset/DLL, dgVoodoo2 folder, LaunchBox root, HyperSpin 2 data path, and the Eggman ZIP download save location -- now also accepts typing "B" to open a native Windows folder/file browser instead of typing the path by hand. Typing the path directly still works exactly as before.
+- **Fix:** two prompts (ReShade and dgVoodoo2 "DLL/folder not found") told you to choose the wrong menu option number for getting back to that setup step. Corrected to match the real menu.
+
 ## v0.99.27 BETA (2026-06-25)
 
 - **Fix:** a regression from v0.99.23's network-drive-detection hard timeout. Declining "Use these settings? (Y/N)" (or running for the first time, or anything else that triggers auto-detecting your TeknoParrot folder) threw a wall of "Test-IsNetworkPath : Cannot process argument transformation on parameter 'Drives'" errors. Root cause: the background-job mechanism used for the hard timeout doesn't preserve .NET object types across the job boundary. Fixed by only ever passing plain data across that boundary. Also hardened the saved-settings loader against a stale config file with the TeknoParrot root stored in the wrong internal format. Thanks to the tester who reported this.

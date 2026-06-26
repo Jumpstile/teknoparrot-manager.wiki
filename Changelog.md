@@ -4,6 +4,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.30 BETA (2026-06-25)
+
+- **Fix:** control propagation now detects directional/action slot mismatches on already-bound (REFERENCE) profiles and flags them in the ACTION REQUIRED output and controls-status file, so you know which buttons to rebind manually in TeknoParrot's UI without needing a manual XML dump. No bindings are ever rewritten. (#17 follow-up)
+- **Fix:** the AutoSync-entry network-path checks (staging folder and ZIP source) now share a single drive-info fetch instead of each spawning an independent background job. Drive info is cached for the duration of each menu pass and refreshed automatically when you return to the menu. (#19)
+- **Fix:** the duplicate-path conflict resolver's "switch to conflicting copy" choice now respects dry-run mode instead of always writing to disk. (#34)
+- **Fix:** `Get-PrimaryExecutableName` now uses the DOM parser directly instead of a regex pre-pass. The DOM parser ignores XML comments by design, which was the original goal of the regex -- the regex approach was fragile and redundant. (#22, #25)
+- **Fix:** GameProfile XML reads in the profile-index scan now explicitly use UTF-8 encoding. (#24)
+
 ## v0.99.29 BETA (2026-06-25)
 
 - **Fix:** control propagation could copy the wrong physical input into a game's directional slots when two profiles share an InputMapping enum value but use it for different purposes. For example, SF3 uses `P1ButtonUp` for the joystick Up direction; Tekken 6 assigns the same key to "Left Punch". The script now checks that source and target slots agree on whether they represent a joystick direction (pure Up/Down/Left/Right label) before copying a binding; a mismatch leaves the slot in the ACTION REQUIRED manual list instead of writing incorrect input data. Games already configured with wrong directional bindings from a prior run need those specific buttons rebound manually in TeknoParrot's UI.

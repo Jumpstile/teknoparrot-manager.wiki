@@ -4,6 +4,24 @@ Get TeknoParrot Manager running in a few minutes. For full details on any topic,
 
 ---
 
+## New to TeknoParrot?
+
+[TeknoParrot](https://www.teknoparrot.com/) is a free Windows frontend/loader for arcade games that originally ran on PC-based arcade hardware (Sega Lindbergh, Sega RingEdge, Taito Type X, Raw Thrills, and others). It handles per-game configuration, control mapping, and emulation compatibility so these games run on a normal PC. **This script (TeknoParrot Manager) is not TeknoParrot itself** — it's a separate automation layer that bulk-configures TeknoParrot's per-game profiles for you instead of doing it one game at a time in TeknoParrotUI.
+
+**Quick glossary for newcomers:**
+
+| Term | Meaning |
+|---|---|
+| **TeknoParrotUi.exe** | TeknoParrot's own GUI, where you launch games and configure them manually. This script edits the same profile files TeknoParrotUi.exe reads/writes. |
+| **Dat file integration** | TeknoParrot Manager reads a community-maintained "dat" file (Eggman/RomVault) to identify games without an obvious matching `.exe`, so they can still be auto-registered. |
+| **Control propagation** | Once you've manually bound controls for one game of a given type in TeknoParrotUI, this script copies those bindings to every other game of that type. |
+| **BepInEx** | A plugin/modding framework some TeknoParrot games use. This script can check for and update an already-installed BepInEx, but never installs it fresh. |
+| **FFB (Force Feedback)** | Controller/wheel force feedback support. TeknoParrot offers a native option (FFB Blaster, requires a paid membership) and there is a free third-party plugin alternative — this script can configure either. |
+
+For terms specific to this script's own file/profile model, see the [Glossary in README.md](README.md#glossary).
+
+---
+
 ## Requirements
 
 - Windows 10 or 11
@@ -53,6 +71,46 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 12 | Exit | |
 
 After each mode completes you return to this menu.
+
+<details>
+<summary>What the menu looks like in the console</summary>
+
+```
+--------------------------------------------
+ Mode
+--------------------------------------------
+  1) AutoSync        -- Extract ZIPs (NAS or local) to a local
+                        folder, then register the games.
+  2) Register only   -- Games are already extracted; just register.
+  3) Crosshair setup -- Pick and deploy custom crosshairs to all
+                        registered lightgun games.
+  4) ReShade setup   -- Add visual enhancements (sharper image, better
+                        colours, scanlines, borders). Optional.
+  5) dgVoodoo2 setup -- Fix old DX8, DirectDraw, and Glide games that
+                        crash or show black screens. Optional.
+  6) GPU fix setup   -- Auto-detect your GPU (AMD / NVIDIA / Intel) and
+                        apply the matching compatibility fix to every
+                        registered game that has one. Optional.
+  7) Force feedback (FFB) setup -- Wheel/stick rumble and force feedback.
+                        Covers TeknoParrot's built-in FFB Blaster (needs a
+                        paid membership) and a free third-party plugin.
+  8) BepInEx update check -- Checks games with BepInEx already installed
+                        against the latest stable release and offers to
+                        update (64-bit only). Never installs it fresh.
+  9) Restore backup  -- Roll UserProfiles back to a previous backup.
+  10) Library health check -- Read-only: registered/broken/unregistered
+                        counts plus GPU fix / FFB Blaster / dgVoodoo2
+                        coverage. No network access -- just a status check.
+  11) Postgres setup -- Installs/configures the local PostgreSQL
+                        database that some Incredible Technologies
+                        games need (Golden Tee Live, Power Putt Live,
+                        Silver Strike Bowling Live, Target Toss Pro).
+  12) Exit
+
+Enter 1-12:
+```
+
+</details>
 
 **5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Not sure yet? Answer Y to "Run in PREVIEW mode first?" to see what would happen with zero files written, then Y to "Apply these changes for real now?" to commit them immediately -- see [[AutoSync#preview--dry-run-mode]]. Then choose what to extract:
 

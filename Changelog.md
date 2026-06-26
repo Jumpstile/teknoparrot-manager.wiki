@@ -4,6 +4,12 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.32 BETA (2026-06-26)
+
+- **Docs:** added a "New to TeknoParrot?" primer section to the Quick Start page — plain-English explanation of TeknoParrot, what this script does vs what TeknoParrot does, and a glossary of key terms (UserProfile, GameProfile, dat file, control propagation, archetype, FFB, BepInEx). For users new to TeknoParrot who find the docs assume prior knowledge. (#32)
+- **Docs:** added a collapsible "What the menu looks like in the console" block to the Quick Start page, showing the exact menu text a new user will see when running the script. (#31)
+- **Fix:** `$ScriptVersion` internal variable was mistakenly left at `"0.99.30"` after the v0.99.31 release; corrected to `"0.99.32"`.
+
 ## v0.99.31 BETA (2026-06-26)
 
 - **New:** register mode now shows a live progress bar (`Scanning game library X/Y`) so large libraries don't look frozen. (#21)

@@ -4,6 +4,13 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.31 BETA (2026-06-26)
+
+- **New:** register mode now shows a live progress bar (`Scanning game library X/Y`) so large libraries don't look frozen. (#21)
+- **New:** `subFolderMap` override in `overrides.json` — for games (e.g. CrediarDolphin / Tatsunoko vs. Capcom) whose executable must live in a specific subfolder of the TeknoParrot root rather than the staging folder. (#11)
+- **Docs:** added Uninstalling / Removing the Manager section. (#35)
+- **Docs:** expanded Troubleshooting with common error messages (access denied, path too long, network timeouts, Postgres password, LaunchBox open, frozen-looking scan). (#33)
+
 ## v0.99.30 BETA (2026-06-25)
 
 - **Fix:** control propagation now detects directional/action slot mismatches on already-bound (REFERENCE) profiles and flags them in the ACTION REQUIRED output and controls-status file, so you know which buttons to rebind manually in TeknoParrot's UI without needing a manual XML dump. No bindings are ever rewritten. (#17 follow-up)

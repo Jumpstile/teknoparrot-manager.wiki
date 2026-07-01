@@ -1,6 +1,6 @@
-# FFB Setup (Mode 7)
+# FFB Setup (Mode 8)
 
-Force feedback makes a wheel or stick push back / rumble to match what's happening on screen -- road vibration, recoil, collisions. Mode 7 covers two completely independent mechanisms. Neither requires the other, and both can be set up at once -- they cover different games.
+Force feedback makes a wheel or stick push back / rumble to match what's happening on screen -- road vibration, recoil, collisions. Mode 8 covers two completely independent mechanisms. Neither requires the other, and both can be set up at once -- they cover different games.
 
 ---
 

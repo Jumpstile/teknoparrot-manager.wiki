@@ -1,4 +1,4 @@
-# Crosshairs (Mode 3)
+# Crosshairs (Mode 4)
 
 Deploys custom P1/P2 crosshair cursor images to all registered lightgun games. 321 designs are included in the `Crosshairs\` folder next to the script.
 

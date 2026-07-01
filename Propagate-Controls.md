@@ -1,4 +1,4 @@
-# Propagate Controls (Mode 13)
+# Propagate Controls (Mode 3)
 
 This copies your current TeknoParrot control bindings from configured reference games to other compatible games. No games will be registered or extracted.
 

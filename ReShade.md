@@ -1,6 +1,6 @@
-# ReShade (Mode 4)
+# ReShade (Mode 5)
 
-ReShade is a free post-processing tool that adds visual effects to games -- sharpening, CRT scanlines, colour boost, borders -- without modifying any game files. Mode 4 installs it into your game folders automatically.
+ReShade is a free post-processing tool that adds visual effects to games -- sharpening, CRT scanlines, colour boost, borders -- without modifying any game files. Mode 5 installs it into your game folders automatically.
 
 Your games work perfectly **without** ReShade. It is entirely optional and can be removed at any time.
 

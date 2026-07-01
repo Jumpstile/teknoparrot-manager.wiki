@@ -1,6 +1,6 @@
-# Restore Backup (Mode 9)
+# Restore Backup (Mode 11)
 
-TeknoParrot Manager backs up your entire `UserProfiles` folder automatically at the start of every run, backs up LaunchBox's own library files before every direct write (since v0.98), and backs up your Postgres databases before every [[Postgres Setup]] run (since v0.99). Mode 9 lets you restore any of these from inside the script -- no File Explorer needed.
+TeknoParrot Manager backs up your entire `UserProfiles` folder automatically at the start of every run, backs up LaunchBox's own library files before every direct write (since v0.98), and backs up your Postgres databases before every [[Postgres Setup]] run (since v0.99). Mode 11 lets you restore any of these from inside the script -- no File Explorer needed.
 
 When you choose mode 9, you're first asked which backup to restore:
 

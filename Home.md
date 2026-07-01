@@ -2,7 +2,7 @@
 
 ![TeknoParrot Manager](banner.png)
 
-**v0.99.41 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v0.99.42 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
@@ -79,16 +79,16 @@ You may not need it if you only manage a handful of games manually.
 - [[Setup]] -- Requirements, first run, path auto-detection, configuration
 - [[AutoSync]] -- Mode 1: extract ZIPs from NAS/local source, game selection
 - [[Register]] -- Mode 2: registration, fuzzy matching, dat integration, controls, frontends
-- [[Crosshairs]] -- Mode 3: custom crosshair images for lightgun games
-- [[ReShade]] -- Mode 4: visual enhancements (sharpening, CRT, colour)
-- [[dgVoodoo2]] -- Mode 5: legacy DirectX 8 / DirectDraw / Glide compatibility
-- [[GPU Fix]] -- Mode 6: GPU vendor fix flags (AMD / NVIDIA / Intel)
-- [[FFB Setup]] -- Mode 7: native FFB Blaster (membership) and free third-party plugin
-- [[BepInEx]] -- Mode 8: update an existing BepInEx install to the latest stable 64-bit release
-- [[Restore Backup]] -- Mode 9: roll back UserProfiles, LaunchBox files, or Postgres databases to a previous backup
-- [[Postgres Setup]] -- Mode 11: install/configure PostgreSQL for Incredible Technologies games (Golden Tee Live, Power Putt Live, etc.)
-- [[Check for Updates]] -- Mode 12: manual, backup-first check against the latest GitHub release
-- [[Propagate Controls]] -- Mode 13: re-copy control bindings from reference games without going through AutoSync/Register first
+- [[Propagate Controls]] -- Mode 3: re-copy control bindings from reference games without going through AutoSync/Register first
+- [[Crosshairs]] -- Mode 4: custom crosshair images for lightgun games
+- [[ReShade]] -- Mode 5: visual enhancements (sharpening, CRT, colour)
+- [[dgVoodoo2]] -- Mode 6: legacy DirectX 8 / DirectDraw / Glide compatibility
+- [[GPU Fix]] -- Mode 7: GPU vendor fix flags (AMD / NVIDIA / Intel)
+- [[FFB Setup]] -- Mode 8: native FFB Blaster (membership) and free third-party plugin
+- [[BepInEx]] -- Mode 9: update an existing BepInEx install to the latest stable 64-bit release
+- [[Restore Backup]] -- Mode 11: roll back UserProfiles, LaunchBox files, or Postgres databases to a previous backup
+- [[Postgres Setup]] -- Mode 12: install/configure PostgreSQL for Incredible Technologies games (Golden Tee Live, Power Putt Live, etc.)
+- [[Check for Updates]] -- Mode 13: manual, backup-first check against the latest GitHub release
 - [[Troubleshooting]] -- Common problems and fixes
 - [[Changelog]] -- Version history
 

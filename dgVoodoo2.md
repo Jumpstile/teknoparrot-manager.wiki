@@ -1,4 +1,4 @@
-# dgVoodoo2 (Mode 5)
+# dgVoodoo2 (Mode 6)
 
 dgVoodoo2 (by Dege) is a free compatibility layer that translates old DirectX 8, DirectDraw, and 3dfx Glide API calls into modern DirectX 11/12. It works by placing one or more small DLL files in a game's folder. Your original game files are never modified.
 

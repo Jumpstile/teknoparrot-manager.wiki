@@ -1,6 +1,6 @@
-# GPU Fix (Mode 6)
+# GPU Fix (Mode 7)
 
-Many TeknoParrot games include optional per-vendor fix settings (AMD, NVIDIA, Intel) in their GameProfiles. Mode 6 auto-detects your GPU vendor via WMI and applies the correct fix flag to every registered game that has one.
+Many TeknoParrot games include optional per-vendor fix settings (AMD, NVIDIA, Intel) in their GameProfiles. Mode 7 auto-detects your GPU vendor via WMI and applies the correct fix flag to every registered game that has one.
 
 ---
 

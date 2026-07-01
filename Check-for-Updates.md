@@ -1,4 +1,4 @@
-# Check for Updates (Mode 12)
+# Check for Updates (Mode 13)
 
 Manual, backup-first check against the latest GitHub release. Nothing is downloaded or changed without your explicit confirmation.
 

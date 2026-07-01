@@ -1,8 +1,8 @@
-# Postgres Setup (Mode 11)
+# Postgres Setup (Mode 12)
 
 Several Incredible Technologies games need a small local **PostgreSQL 8.3** database to store game data: Golden Tee Live (2006–2019), Power Putt Live (2012/2013), Silver Strike Bowling Live, Target Toss Pro (Bags / Lawn Darts), and Orange County Choppers Pinball.
 
-Mode 11 detects which of your registered games need this **automatically** — no hardcoded list to keep up to date, so a newly added game is covered the moment you register it. If none of your registered games need it, mode 11 says so and exits immediately without installing anything.
+Mode 12 detects which of your registered games need this **automatically** — no hardcoded list to keep up to date, so a newly added game is covered the moment you register it. If none of your registered games need it, mode 12 says so and exits immediately without installing anything.
 
 ---
 

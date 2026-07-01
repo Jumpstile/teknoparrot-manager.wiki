@@ -6,19 +6,25 @@
 - [[Quick Start]]
 - [[Setup]]
 
-**Modes**
+**Library Management**
 - [[AutoSync]] (1)
 - [[Register]] (2)
-- [[Crosshairs]] (3)
-- [[ReShade]] (4)
-- [[dgVoodoo2]] (5)
-- [[GPU Fix]] (6)
-- [[FFB Setup]] (7)
-- [[BepInEx]] (8)
-- [[Restore Backup]] (9)
-- [[Postgres Setup]] (11)
-- [[Check for Updates]] (12)
-- [[Propagate Controls]] (13)
+- [[Propagate Controls]] (3)
+
+**Game Enhancements**
+- [[Crosshairs]] (4)
+- [[ReShade]] (5)
+- [[dgVoodoo2]] (6)
+- [[GPU Fix]] (7)
+- [[FFB Setup]] (8)
+- [[BepInEx]] (9)
+
+**Maintenance and Recovery**
+- [[Restore Backup]] (11)
+- [[Postgres Setup]] (12)
+
+**Application**
+- [[Check for Updates]] (13)
 
 **Reference**
 - [[Troubleshooting]]

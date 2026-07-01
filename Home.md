@@ -2,7 +2,7 @@
 
 ![TeknoParrot Manager](banner.png)
 
-**v0.99.32 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v0.99.41 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
@@ -32,6 +32,8 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | Unattended mode | `-Unattended` switch for Windows Task Scheduler overnight runs |
 | Preview / dry-run mode | See exactly what AutoSync/Register would do, with zero files written, then apply for real immediately if it looks right |
 | Library health check | Read-only registered/broken/empty status plus GPU fix / FFB Blaster / dgVoodoo2 / Postgres coverage and ReShade/BepInEx install counts -- no network access, safe any time |
+| Check for Updates | Manual, backup-first check against the latest GitHub release. Nothing is downloaded or changed without your explicit confirmation |
+| Propagate Controls | Re-copy control bindings from reference games to other compatible games, without going through AutoSync/Register first |
 
 ---
 
@@ -85,6 +87,8 @@ You may not need it if you only manage a handful of games manually.
 - [[BepInEx]] -- Mode 8: update an existing BepInEx install to the latest stable 64-bit release
 - [[Restore Backup]] -- Mode 9: roll back UserProfiles, LaunchBox files, or Postgres databases to a previous backup
 - [[Postgres Setup]] -- Mode 11: install/configure PostgreSQL for Incredible Technologies games (Golden Tee Live, Power Putt Live, etc.)
+- [[Check for Updates]] -- Mode 12: manual, backup-first check against the latest GitHub release
+- [[Propagate Controls]] -- Mode 13: re-copy control bindings from reference games without going through AutoSync/Register first
 - [[Troubleshooting]] -- Common problems and fixes
 - [[Changelog]] -- Version history
 

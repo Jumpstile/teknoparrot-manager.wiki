@@ -2,7 +2,13 @@
 
 Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, included in every release ZIP and in the [repository](https://github.com/Jumpstile/teknoparrot-manager/blob/main/TeknoParrot-Manager-CHANGELOG.txt).
 
+**Note:** this wiki page has a gap between v0.99.32 and v0.99.41 -- see the linked `TeknoParrot-Manager-CHANGELOG.txt` for the full, authoritative history in the meantime.
+
 ---
+
+## v0.99.41 BETA (2026-07-01)
+
+- **New:** [[Propagate Controls]] menu option (mode 13, Exit moved to 14). Runs the same control-propagation step offered at the end of AutoSync/Register, without going through extraction/registration first. (#59)
 
 ## v0.99.32 BETA (2026-06-26)
 

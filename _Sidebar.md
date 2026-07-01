@@ -17,6 +17,8 @@
 - [[BepInEx]] (8)
 - [[Restore Backup]] (9)
 - [[Postgres Setup]] (11)
+- [[Check for Updates]] (12)
+- [[Propagate Controls]] (13)
 
 **Reference**
 - [[Troubleshooting]]

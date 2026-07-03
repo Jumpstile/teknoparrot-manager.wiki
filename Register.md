@@ -177,7 +177,7 @@ Your choice is remembered for next time. Choosing "Both" creates two separate ga
 
 New games have no box art or metadata yet. In LaunchBox, right-click a newly added game and use **Edit... -> Search** to fetch it, the same way you would for any manually-imported game.
 
-**If anything looks wrong afterward:** use mode 9 ([[Restore Backup]]) and choose "LaunchBox library backup" to restore the exact files the script changed.
+**If anything looks wrong afterward:** use mode 11 ([[Restore Backup]]) and choose "LaunchBox library backup" to restore the exact files the script changed.
 
 **Prefer the manual import wizard instead?** Answer N to the direct-integration question, then Y to the follow-up, to get a reference file (`TeknoParrot-LaunchBox-Import.xml`) and step-by-step wizard instructions instead -- useful if you'd rather not let the script touch LaunchBox's files directly:
 
@@ -221,6 +221,7 @@ At the end of every run the script prints -- and saves to a text file -- everyth
 | File version mismatch | Specific games needing an OLDER pinned version of a particular file (BlazBlue-series/`iDmacDrv32.dll`, Tekken Tag Tournament 2/`EBOOT.BIN`) -- shows the file name, current/required CRC32, and where to get it. Checked automatically every run. |
 | GPU incompatibility | Specific registered games confirmed not to work on your detected GPU vendor (AMD or Intel). Informational only -- no fix exists. Checked automatically every run; silently skipped if the vendor can't be auto-detected. |
 | Setup notes | Registered games with special setup notes in the community compatibility database ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) -- shows the expected executable name and the full notes text, word-wrapped and separated game-by-game. Informational only; skipped silently if the live fetch fails. |
+| Missing pcsx2x6 BIOS/firmware (v0.99.45+) | Registered pcsx2x6 games missing their required emulator BIOS/firmware files -- flagged here, before you discover it at launch. Read-only, existence-check only: TPM never provides, downloads, links, or redistributes these files, and never modifies your installation. Informational only; does not block or change registration. |
 
 ---
 

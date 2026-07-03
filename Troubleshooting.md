@@ -50,7 +50,7 @@ The `.extracting` sentinel was not cleaned up (this should be rare -- the script
 Either no reference game for that control type has been bound yet (see "Set up controls" in ACTION REQUIRED), the game is in the `noPropagate` list in `overrides.json`, or the game already has five or more bound controls and is treated as a reference game itself.
 
 **A game's controls are wrong after propagation.**
-Use mode 9 (Restore backup) to roll back to the backup made at the start of that run, or delete the affected game's `.xml` from `UserProfiles` and re-run propagation after correcting the reference game's bindings in TeknoParrotUI.
+Use mode 11 (Restore backup) to roll back to the backup made at the start of that run, or delete the affected game's `.xml` from `UserProfiles` and re-run propagation after correcting the reference game's bindings in TeknoParrotUI.
 
 **A game's control family is wrong (e.g. a trackball game treated as a lightgun).**
 Add a `familyOverride` entry in `overrides.json`:

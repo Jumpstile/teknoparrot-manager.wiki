@@ -6,7 +6,7 @@ Mode 12 detects which of your registered games need this **automatically** — n
 
 ---
 
-## What mode 11 does
+## What mode 12 does
 
 **If PostgreSQL isn't installed yet**, the script downloads and installs PostgreSQL 8.3 silently. This is the **only** feature in this script that requires running as Administrator, since it creates a real Windows service and a local `postgres` Windows user account. You'll be asked for two passwords:
 
@@ -22,7 +22,7 @@ For each Postgres-needing game:
 - If the game's profile already has TeknoParrot's own "Automatically create Database" feature (Golden Tee Live 2018 and newer), the script only fills in the connection fields (address, port, username) — TeknoParrot creates the database itself and asks for the backup location on first launch.
 - For older profiles that predate that feature, the script creates the database and restores that game's own bundled backup itself — found automatically inside that game's `pg_backup` folder (the newest dated subfolder, or the highest-numbered file, matching how the game ships its own backups).
 
-Every time mode 11 runs, it backs up every existing Postgres database first, before touching anything. Restore them via [[Restore Backup]] if anything looks wrong.
+Every time mode 12 runs, it backs up every existing Postgres database first, before touching anything. Restore them via [[Restore Backup]] if anything looks wrong.
 
 ---
 

@@ -20,6 +20,7 @@
 - [[BepInEx]] (9)
 
 **Maintenance and Recovery**
+- [[Health Check]] (10)
 - [[Restore Backup]] (11)
 - [[Postgres Setup]] (12)
 

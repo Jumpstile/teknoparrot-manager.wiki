@@ -59,16 +59,18 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 |---|---|---|
 | 1 | AutoSync | Games are ZIPs on a NAS or local drive |
 | 2 | Register only | Games are already extracted |
-| 3 | Crosshair setup | You want custom cursors on lightgun games |
-| 4 | ReShade setup | You want visual enhancements |
-| 5 | dgVoodoo2 setup | Games crash or show black screens |
-| 6 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
-| 7 | FFB setup | Wheel/stick rumble and force feedback |
-| 8 | BepInEx update check | A game with BepInEx installed may be outdated |
-| 9 | Restore backup | You want to roll back UserProfiles, LaunchBox files, or Postgres databases |
+| 3 | Propagate Controls | Re-copy control bindings without going through AutoSync/Register first |
+| 4 | Crosshair setup | You want custom cursors on lightgun games |
+| 5 | ReShade setup | You want visual enhancements |
+| 6 | dgVoodoo2 setup | Games crash or show black screens |
+| 7 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
+| 8 | FFB setup | Wheel/stick rumble and force feedback |
+| 9 | BepInEx update check | A game with BepInEx installed may be outdated |
 | 10 | Library health check | Quick read-only status check, safe any time |
-| 11 | Postgres setup | A registered game needs PostgreSQL (Golden Tee Live, etc.) |
-| 12 | Exit | |
+| 11 | Restore backup | You want to roll back UserProfiles, LaunchBox files, or Postgres databases |
+| 12 | Postgres setup | A registered game needs PostgreSQL (Golden Tee Live, etc.) |
+| 13 | Check for Updates | Manual, backup-first check against the latest GitHub release |
+| 14 | Exit | |
 
 After each mode completes you return to this menu.
 
@@ -79,35 +81,51 @@ After each mode completes you return to this menu.
 --------------------------------------------
  Mode
 --------------------------------------------
+  LIBRARY MANAGEMENT
+  ------------------
   1) AutoSync        -- Extract ZIPs (NAS or local) to a local
                         folder, then register the games.
   2) Register only   -- Games are already extracted; just register.
-  3) Crosshair setup -- Pick and deploy custom crosshairs to all
+  3) Propagate Controls -- Re-copy control bindings from reference
+                        games to other compatible games, without going
+                        through AutoSync/Register first.
+
+  GAME ENHANCEMENTS (all optional -- games work without these)
+  --------------------------------------------------------------
+  4) Crosshair setup -- Pick and deploy custom crosshairs to all
                         registered lightgun games.
-  4) ReShade setup   -- Add visual enhancements (sharper image, better
+  5) ReShade setup   -- Add visual enhancements (sharper image, better
                         colours, scanlines, borders). Optional.
-  5) dgVoodoo2 setup -- Fix old DX8, DirectDraw, and Glide games that
+  6) dgVoodoo2 setup -- Fix old DX8, DirectDraw, and Glide games that
                         crash or show black screens. Optional.
-  6) GPU fix setup   -- Auto-detect your GPU (AMD / NVIDIA / Intel) and
+  7) GPU fix setup   -- Auto-detect your GPU (AMD / NVIDIA / Intel) and
                         apply the matching compatibility fix to every
                         registered game that has one. Optional.
-  7) Force feedback (FFB) setup -- Wheel/stick rumble and force feedback.
+  8) Force feedback (FFB) setup -- Wheel/stick rumble and force feedback.
                         Covers TeknoParrot's built-in FFB Blaster (needs a
                         paid membership) and a free third-party plugin.
-  8) BepInEx update check -- Checks games with BepInEx already installed
+  9) BepInEx update check -- Checks games with BepInEx already installed
                         against the latest stable release and offers to
                         update (64-bit only). Never installs it fresh.
-  9) Restore backup  -- Roll UserProfiles back to a previous backup.
+
+  MAINTENANCE AND RECOVERY
+  ------------------------
   10) Library health check -- Read-only: registered/broken/unregistered
                         counts plus GPU fix / FFB Blaster / dgVoodoo2
                         coverage. No network access -- just a status check.
-  11) Postgres setup -- Installs/configures the local PostgreSQL
+  11) Restore backup -- Roll UserProfiles back to a previous backup.
+  12) Postgres setup -- Installs/configures the local PostgreSQL
                         database that some Incredible Technologies
                         games need (Golden Tee Live, Power Putt Live,
                         Silver Strike Bowling Live, Target Toss Pro).
-  12) Exit
 
-Enter 1-12:
+  APPLICATION
+  -----------
+  13) Check for Updates -- Manual, backup-first check against the
+                        latest GitHub release.
+  14) Exit
+
+Enter 1-14:
 ```
 
 </details>
@@ -141,13 +159,13 @@ Enter 1-12:
 
 ## Optional features (run any time from the menu)
 
-- **[[Crosshairs]] (mode 3)** — 321 crosshair designs included; pick by number from an HTML preview.
-- **[[ReShade]] (mode 4)** — sharpening, CRT scanlines, colour. Already bundled in the ZIP release.
-- **[[dgVoodoo2]] (mode 5)** — only needed for games that crash or show black screens.
-- **[[GPU Fix]] (mode 6)** — safe to run any time; re-run after changing GPU or drivers.
-- **[[FFB Setup]] (mode 7)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.
-- **[[BepInEx]] (mode 8)** — updates an existing BepInEx install to the latest stable 64-bit release; never installs it fresh.
-- **[[Postgres Setup]] (mode 11)** — installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, etc.). Requires Administrator only if PostgreSQL isn't installed yet.
+- **[[Crosshairs]] (mode 4)** — 321 crosshair designs included; pick by number from an HTML preview.
+- **[[ReShade]] (mode 5)** — sharpening, CRT scanlines, colour. Already bundled in the ZIP release.
+- **[[dgVoodoo2]] (mode 6)** — only needed for games that crash or show black screens.
+- **[[GPU Fix]] (mode 7)** — safe to run any time; re-run after changing GPU or drivers.
+- **[[FFB Setup]] (mode 8)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.
+- **[[BepInEx]] (mode 9)** — updates an existing BepInEx install to the latest stable 64-bit release; never installs it fresh.
+- **[[Postgres Setup]] (mode 12)** — installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, etc.). Requires Administrator only if PostgreSQL isn't installed yet.
 
 ---
 
@@ -159,6 +177,6 @@ Profiles are backed up automatically at the start of every run to:
 <TeknoParrotRoot>\UserProfiles\FullBackup\<date_time>\
 ```
 
-To restore: choose **mode 9 — Restore backup** from the main menu.
+To restore: choose **mode 11 — Restore backup** from the main menu.
 
 See [[Troubleshooting]] for common problems.

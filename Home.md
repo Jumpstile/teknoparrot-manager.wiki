@@ -2,7 +2,7 @@
 
 ![TeknoParrot Manager](banner.png)
 
-**v0.99.42 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v0.99.45 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
@@ -86,6 +86,7 @@ You may not need it if you only manage a handful of games manually.
 - [[GPU Fix]] -- Mode 7: GPU vendor fix flags (AMD / NVIDIA / Intel)
 - [[FFB Setup]] -- Mode 8: native FFB Blaster (membership) and free third-party plugin
 - [[BepInEx]] -- Mode 9: update an existing BepInEx install to the latest stable 64-bit release
+- [[Health Check]] -- Mode 10: read-only library status check (registered/broken/empty, optional-feature coverage)
 - [[Restore Backup]] -- Mode 11: roll back UserProfiles, LaunchBox files, or Postgres databases to a previous backup
 - [[Postgres Setup]] -- Mode 12: install/configure PostgreSQL for Incredible Technologies games (Golden Tee Live, Power Putt Live, etc.)
 - [[Check for Updates]] -- Mode 13: manual, backup-first check against the latest GitHub release

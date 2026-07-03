@@ -6,7 +6,7 @@ Many TeknoParrot games include optional per-vendor fix settings (AMD, NVIDIA, In
 
 ## When to use it
 
-Run mode 6 once after initial setup, and again any time you change or update your GPU. It is safe to re-run as many times as needed.
+Run mode 7 once after initial setup, and again any time you change or update your GPU. It is safe to re-run as many times as needed.
 
 ---
 
@@ -25,7 +25,7 @@ Because GameProfiles are scanned at runtime, newly added games are always covere
 
 ## Running it
 
-Choose **mode 6** from the main menu, or answer Y when prompted at the end of any normal registration run.
+Choose **mode 7** from the main menu, or answer Y when prompted at the end of any normal registration run.
 
 ---
 

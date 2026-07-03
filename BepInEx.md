@@ -6,7 +6,7 @@ Mode 9 shows a **live-fetched** example list each time you open it (checked agai
 
 ---
 
-## What mode 8 does (and does not do)
+## What mode 9 does (and does not do)
 
 **This mode ONLY checks and updates games that already have BepInEx installed.** It never installs BepInEx into a game that doesn't have it — that initial install is still a manual step (see the [official BepInEx docs](https://docs.bepinex.dev)).
 

@@ -6,6 +6,22 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v0.99.45 BETA (2026-07-03)
+
+- **Fix:** pcsx2x6 crosshair deployment now writes `P1.png`/`P2.png` to the official upstream location, `pcsx2x6\TeknoParrot\crosshairs\`, instead of the emulator folder root. Files already deployed at the old location are left in place, not deleted. (#79)
+- **Fix:** Check for Updates could report "Update installed successfully" without actually replacing the script if the destination file was briefly locked (for example by antivirus) at the moment of replacement. It now correctly reports failure and leaves the original script and its backup untouched. (#86)
+- **New:** TPM now detects missing pcsx2x6 emulator firmware/BIOS files for registered games and reports it under ACTION REQUIRED, before you discover it at launch. Read-only, existence-check only -- TPM never provides, downloads, links, or redistributes these files. Informational only; does not block or change registration. (#85, tier 1)
+
+## v0.99.44 BETA (2026-07-02)
+
+- **Hardening:** live file downloads (Eggman/RomVault DAT, PostgreSQL guide bundle, FFBArcadePlugin DLLs, BepInEx release ZIP, TPM update package, TeknoParrotUI thumbnails) now share a single hardened download pipeline with readable progress and validated, atomic writes. Also fixed AutoSync/extraction duplicate-prompt false positives and an auto-detect return-value regression, with expanded regression test coverage.
+
+## v0.99.43 BETA (2026-07-01)
+
+- **New:** standalone "Propagate Controls" menu option (mode 3). Re-copies control bindings from reference games to other compatible games without going through AutoSync/Register first. (#59)
+- **Changed:** the main menu is permanently reorganized into four logical groups -- Library Management, Game Enhancements, Maintenance and Recovery, Application.
+- **Fixed:** the standalone Propagate Controls option could continue past an incomplete UserProfiles backup; any backup-copy error is now unconditionally fatal for this mode.
+
 ## v0.99.42 BETA (2026-07-01)
 
 - **Changed:** the main menu is reorganized into four logical groups -- Library Management (1-3), Game Enhancements (4-9), Maintenance and Recovery (10-12), Application (13-14). Every wiki page's "(Mode N)" heading updated to match. See [[Home]] for the current full list, or `ARCHITECTURE.md` in the repository for the complete old-to-new mode number mapping.

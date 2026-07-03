@@ -15,7 +15,7 @@ If the target script is marked read-only, the update is refused with a clear err
 
 ## Automatic check at startup
 
-The script also quietly checks for updates once, right when it launches (`CheckForUpdatesOnStartup` in `TeknoParrot-Manager.config.json`, default `true`). If you're current, nothing is shown. If a newer version exists, you'll see the version and a brief release summary, then the same Y (update now) / N (remind me later) / V (view full release notes) choice. Set `CheckForUpdatesOnStartup` to `false` to disable this and only check manually via mode 12. Never runs in `-Unattended` mode.
+The script also quietly checks for updates once, right when it launches (`CheckForUpdatesOnStartup` in `TeknoParrot-Manager.config.json`, default `true`). If you're current, nothing is shown. If a newer version exists, you'll see the version and a brief release summary, then the same Y (update now) / N (remind me later) / V (view full release notes) choice. Set `CheckForUpdatesOnStartup` to `false` to disable this and only check manually via mode 13. Never runs in `-Unattended` mode.
 
 ## Standalone helper
 

@@ -2,11 +2,11 @@
 
 ![TeknoParrot Manager](banner.png)
 
-**v0.99.45 BETA** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v1.0 RC1** — PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
-> **Beta:** Test one game after each run before trusting the rest.
+> **Release Candidate:** Test one game after each run before trusting the rest.
 
 ---
 

@@ -6,7 +6,9 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
-## v0.99.45 BETA (2026-07-03)
+## v1.0 RC1 (2026-07-03)
+
+Promoted to Release Candidate 1 for the upcoming 1.0 release. No new functional changes beyond what's listed below -- this entry was originally written as v0.99.45 BETA; the content is unchanged, only the version identity was promoted following Documentation Certification, a Human Trust Audit, and full Behavioral/Recovery Certification.
 
 - **Fix:** pcsx2x6 crosshair deployment now writes `P1.png`/`P2.png` to the official upstream location, `pcsx2x6\TeknoParrot\crosshairs\`, instead of the emulator folder root. Files already deployed at the old location are left in place, not deleted. (#79)
 - **Fix:** Check for Updates could report "Update installed successfully" without actually replacing the script if the destination file was briefly locked (for example by antivirus) at the moment of replacement. It now correctly reports failure and leaves the original script and its backup untouched. (#86)

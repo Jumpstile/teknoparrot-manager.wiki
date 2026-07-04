@@ -38,20 +38,18 @@ The script looks for ReShade DLLs in the `ReShade\` folder next to the script:
 
 | File | Used for |
 |---|---|
-| `ReShade64.dll` | 64-bit games (required for mode 4 to work) |
+| `ReShade64.dll` | 64-bit games (required for mode 5 to work) |
 | `ReShade32.dll` | 32-bit games (optional; 32-bit games are skipped if absent) |
 
-**If you downloaded the ZIP release:** the DLLs are already included. Go straight to step 4.
-
-**If you cloned from GitHub or the `ReShade\` folder is empty:**
+**ReShade DLLs are not bundled in the ZIP release or source repository.** Download them from reshade.me and place them in `ReShade\` next to the script:
 
 1. Go to [reshade.me](https://reshade.me) and download the free installer (standard version).
 2. Run the installer. When it asks for a game executable, point it at any 64-bit TeknoParrot game `.exe`. Let the installation complete.
 3. Copy the generated DLL into the `ReShade\` folder next to the script and rename it to `ReShade64.dll`. For 32-bit games, repeat with a 32-bit game `.exe` and rename to `ReShade32.dll`.
-4. Run TeknoParrot Manager and choose mode 4, or answer Y when prompted at the end of a normal run.
+4. Run TeknoParrot Manager and choose mode 5, or answer Y when prompted at the end of a normal run.
 
 The wizard will:
-- Show the bundled DLL version and check [reshade.me](https://reshade.me) for updates
+- Show the local ReShade DLL version and check [reshade.me](https://reshade.me) for updates
 - Check the Authenticode signature on the DLL(s) -- ReShade's own installer is code-signed, and that signature survives extracting/renaming the DLL. An invalid or missing signature is shown as a warning (plain-English reason plus the raw status) but does not block setup, since you supplied the file yourself
 - Ask whether to use a preset file (ready-made effects) or install bare and configure in-game
 - Let you pick which games to install on (all, or a selection from a list)
@@ -88,12 +86,12 @@ Common effects for arcade games:
 
 ## Updating ReShade
 
-The script checks reshade.me for a newer version each time mode 4 runs. To update:
+The script checks reshade.me for a newer version each time mode 5 runs. To update:
 
 1. Download the new installer from reshade.me.
 2. Run it on any game exe (or extract the DLL manually with 7-Zip).
 3. Copy the new DLL to `ReShade\ReShade64.dll`, replacing the old one. Update `ReShade32.dll` too if you use it.
-4. Re-run mode 4 to redeploy the updated DLLs.
+4. Re-run mode 5 to redeploy the updated DLLs.
 
 ---
 
@@ -107,7 +105,7 @@ The script checks reshade.me for a newer version each time mode 4 runs. To updat
 
 ## Attribution
 
-ReShade is developed by crosire, distributed under the BSD 3-Clause licence. The bundled DLLs are unmodified binaries of the official release. Source code and latest version: [reshade.me](https://reshade.me) / [github.com/crosire/reshade](https://github.com/crosire/reshade).
+ReShade is developed by crosire, distributed under the BSD 3-Clause licence. TPM does not redistribute ReShade DLLs; users provide them from the official release. Source code and latest version: [reshade.me](https://reshade.me) / [github.com/crosire/reshade](https://github.com/crosire/reshade).
 
 ---
 

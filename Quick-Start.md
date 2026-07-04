@@ -160,7 +160,7 @@ Enter 1-14:
 ## Optional features (run any time from the menu)
 
 - **[[Crosshairs]] (mode 4)** — 321 crosshair designs included; pick by number from an HTML preview.
-- **[[ReShade]] (mode 5)** — sharpening, CRT scanlines, colour. Already bundled in the ZIP release.
+- **[[ReShade]] (mode 5)** -- sharpening, CRT scanlines, colour. ReShade DLLs are not bundled; download them from reshade.me and place them in the `ReShade\` folder.
 - **[[dgVoodoo2]] (mode 6)** — only needed for games that crash or show black screens.
 - **[[GPU Fix]] (mode 7)** — safe to run any time; re-run after changing GPU or drivers.
 - **[[FFB Setup]] (mode 8)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.

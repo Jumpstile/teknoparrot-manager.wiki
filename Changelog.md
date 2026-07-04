@@ -6,6 +6,14 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v1.0 RC2 (2026-07-04)
+
+Release-candidate package identity correction.
+
+- **Fix:** the first RC2 package was structurally valid but still displayed the runtime banner `TeknoParrot Manager v1.0 RC1`. The runtime banner/header now display `TeknoParrot Manager v1.0 RC2`.
+- **Validation:** release package validation now checks the packaged `TeknoParrot-Manager.ps1` version/header/banner, so a stale release identity cannot pass ZIP validation again.
+- **Gate:** Release Integrity Audit is now mandatory before every public release, alongside Certification.
+
 ## v1.0 RC1 (2026-07-03)
 
 Promoted to Release Candidate 1 for the upcoming 1.0 release. No new functional changes beyond what's listed below -- this entry was originally written as v0.99.45 BETA; the content is unchanged, only the version identity was promoted following Documentation Certification, a Human Trust Audit, and full Behavioral/Recovery Certification.

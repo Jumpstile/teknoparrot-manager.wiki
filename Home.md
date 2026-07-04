@@ -34,6 +34,7 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | Library health check | Read-only registered/broken/empty status plus GPU fix / FFB Blaster / dgVoodoo2 / Postgres coverage and ReShade/BepInEx install counts -- no network access, safe any time |
 | Check for Updates | Manual, backup-first check against the latest GitHub release. Nothing is downloaded or changed without your explicit confirmation |
 | Propagate Controls | Re-copy control bindings from reference games to other compatible games, without going through AutoSync/Register first |
+| Adaptive main menu | Shows full descriptions on roomy consoles, compact labels when space is tight, and `?` for full descriptions on demand |
 
 ---
 

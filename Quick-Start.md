@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 13 | Check for Updates | Manual, backup-first check against the latest GitHub release |
 | 14 | Exit | |
 
-After each mode completes you return to this menu.
+After each mode completes you return to this menu. On smaller console windows the menu automatically switches to a compact layout; type `?` at the prompt to show full descriptions.
 
 <details>
 <summary>What the menu looks like in the console</summary>

@@ -100,3 +100,5 @@ You may not need it if you only manage a handful of games manually.
 
 - [Releases](https://github.com/Jumpstile/teknoparrot-manager/releases) -- download the latest ZIP
 - [Issues](https://github.com/Jumpstile/teknoparrot-manager/issues) -- bug reports
+- [Engineering Governance](https://github.com/Jumpstile/teknoparrot-manager/blob/main/ENGINEERING_GOVERNANCE.md) -- how issues are labeled and tracked, for contributors and maintainers
+- [Contributing](https://github.com/Jumpstile/teknoparrot-manager/blob/main/CONTRIBUTING.md) -- filing issues and submitting changes

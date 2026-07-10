@@ -6,6 +6,16 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v1.0 RC2.1 (2026-07-10)
+
+Release-hardening pass on top of RC2: thumbnail downloads, update-check version display, certification-suite reliability, and menu polish.
+
+- **Fix (issue #132):** thumbnail downloads no longer leave a stale "Downloading Thumbnails" progress overlay stuck on screen after a failure -- most visible when every thumbnail in a batch came back with no online icon available. Reworded thumbnail messaging into plain language and stopped implying a missing icon means the game is unsupported.
+- **Fix (issue #134):** the update checker's "Current version" and "Latest version" now share one canonical display format instead of showing the same release two different ways.
+- **Fix (issue #136):** the internal Certification Suite (not something end users run) could hang indefinitely during its regression test phase with no diagnostics. It now shows live heartbeat progress and enforces a timeout so a hang fails cleanly with a clear reason.
+- **Usability:** the Overrides summary line (advanced settings, shown only when configured) explains what it means and what action to take in plain language. The Preview/Dry Run "apply for real" prompt explains it performs a fresh scan, not a replay of the preview.
+- **Visual polish:** the Professional/Ultra menu banner renders as a responsive FIGlet/ANSI-Shadow wordmark that scales with console width.
+
 ## v1.0 RC2 (2026-07-04)
 
 - **Fix:** the first RC2 package was structurally valid but still displayed the runtime banner TeknoParrot Manager v1.0 RC1. The runtime banner/header now display TeknoParrot Manager v1.0 RC2.

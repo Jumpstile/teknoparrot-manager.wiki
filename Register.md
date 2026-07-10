@@ -141,7 +141,8 @@ After registration the script offers to download missing game icons:
 - Connects to the [TeknoParrotUIThumbnails](https://github.com/teknogods/TeknoParrotUIThumbnails) repository
 - Downloads `<ProfileCode>.png` for every registered game without an icon in `<TeknoParrotRoot>\Icons\`
 - Never overwrites existing icons
-- Reports: fetched / already present / not in repo / failed
+- Reports: downloaded / already had one / no icon in the online pack / failed
+- A missing icon does not mean the game is unsupported -- it just means the online icon pack doesn't have artwork for it yet
 
 **Custom thumbnails:** create a `CustomThumbnails\` folder next to the script, add `ProfileCode.png` files, and they are copied to the Icons folder automatically on the next thumbnail step. Files already in Icons are never overwritten. Filenames not matching any registered profile are warned and skipped.
 

@@ -61,7 +61,7 @@ Answer **Y** to see exactly which games would extract (and why -- new, changed o
 
 To always preview without being asked, pass `-DryRun` on the command line. Combine with `-Unattended` to preview a scheduled run with no prompts at all.
 
-When the preview finishes, the script asks **"Apply these changes for real now?"** -- answer **Y** to immediately re-run the same mode for real (no menu, no preview prompt shown again), or **N** to return to the menu without changing anything.
+When the preview finishes, the script confirms nothing was changed and asks whether you'd like to perform the operation for real -- answer **Y** to immediately re-run the same mode for real (a fresh scan, not a replay of the preview, since anything could have changed since it ran; no menu, no preview prompt shown again), or **N** to return to the menu without changing anything.
 
 ---
 

@@ -130,7 +130,7 @@ Enter 1-14:
 
 </details>
 
-**5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Not sure yet? Answer Y to "Run in PREVIEW mode first?" to see what would happen with zero files written, then Y to "Apply these changes for real now?" to commit them immediately -- see [[AutoSync#preview--dry-run-mode]]. Then choose what to extract:
+**5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Not sure yet? Answer Y to "Run in PREVIEW mode first?" to see what would happen with zero files written, then Y when asked whether to perform the operation for real to commit them immediately -- see [[AutoSync#preview--dry-run-mode]]. Then choose what to extract:
 
 | Key | Action |
 |---|---|

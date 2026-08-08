@@ -18,11 +18,17 @@ TeknoParrot supports custom cursor images placed as `P1.png` and `P2.png` in the
 |---|---|
 | Standard games | `P1.png` + `P2.png` in the folder containing the game's `.exe` |
 | ElfLdr2 games | Shared pair in the ElfLdr2 loader folder |
-| Pcsx2x6 games | Shared pair in `pcsx2x6\TeknoParrot\crosshairs\` (v0.99.45+: the official upstream location -- see below); `inis\PCSX2.ini` is also updated with `cursor_path` for each USB guncon2 port (v0.78+: `PCSX2.ini` is backed up to `.bak_<timestamp>` first) |
+| Pcsx2x6 games | Shared pair in the contract-resolved DataRoot `pcsx2x6\TeknoParrot\crosshairs\`; emulator-owned `cursor_path` settings are verify-only and are never written by TPM |
 
 ---
 
 (v0.99.45+) Pcsx2x6 crosshair deployment writes to the official upstream location, `pcsx2x6\TeknoParrot\crosshairs\`, instead of the emulator folder root used previously. Files already deployed at the old location are left in place, not deleted. See [[Register]]'s ACTION REQUIRED section for the related pcsx2x6 BIOS/firmware detection check TPM also performs.
+
+## pcsx2x6 first-run and ownership behavior (issue #173)
+
+For a stock, never-initialized pcsx2x6 install, TPM verifies the emulator's own first-run initialization path before deploying crosshair assets. It resolves the destination through the registered emulator contract's DataRoot rather than reconstructing a local path.
+
+The cursor_path settings in PCSX2.ini are emulator-owned. TPM verifies their state for reporting, but never writes them. Unknown or unavailable contract state fails closed: TPM reports the unresolved prerequisite and performs no crosshair asset or cursor-path write.
 
 ## Using the crosshair picker
 

@@ -6,6 +6,12 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## Unreleased -- v1.0 RC3
+
+- Fixed (issue #173): pcsx2x6 crosshair setup verifies first-run initialization and the contract-resolved DataRoot before deploying assets. Emulator-owned cursor_path settings remain verify-only; TPM never writes them.
+
+---
+
 ## v1.0 RC2.1 (2026-07-10)
 
 Release-hardening pass on top of RC2: thumbnail downloads, update-check version display, certification-suite reliability, and menu polish.

@@ -2,11 +2,11 @@
 
 ![TeknoParrot Manager](banner.png)
 
-**v1.0 RC3** — published, hardware-certified PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows.
+**v1.0 RC4** — release candidate PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows. The previous release, v1.0 RC3, remains available on GitHub Releases until RC4 is published.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
-> **Published Release Candidate v1.0 RC3:** Test one game after each run before trusting the rest.
+> **Release Candidate v1.0 RC4:** Test one game after each run before trusting the rest.
 
 ---
 

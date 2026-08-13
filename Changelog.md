@@ -6,6 +6,13 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v1.0 RC4 (2026-08-13) -- beginner clarity, Centipede Chaos coverage
+
+- **Improvement (issue #222):** the Eggman dat, supplementary dat, and thumbnail download prompts now explain what the file is and confirm it never downloads game data, before asking whether to proceed. Added a "What TPM just did" recap to the end-of-run summary (ZIPs extracted, games registered, dat file action taken, thumbnail action, anything still needing manual attention). Added a first-run welcome screen (new installs only) framing that TPM organizes/extracts/registers/exports games but does not provide games or guarantee boot/fullscreen behavior.
+- **Fix (issue #130/#79):** TPM's internal GameProfile schema-drift diagnostic had a stale baseline flagging long-standing, widely-used profile fields as "unknown." Re-captured against the live upstream catalog. Also confirms Centipede Chaos is fully supported through TPM's existing generic profile-parsing, matching, and export logic.
+
+---
+
 ## v1.0 RC3 (2026-08-08) -- published hardware-certified release
 
 - Fixed (issue #173): pcsx2x6 crosshair setup verifies first-run initialization and the contract-resolved DataRoot before deploying assets. Emulator-owned cursor_path settings remain verify-only; TPM never writes them.

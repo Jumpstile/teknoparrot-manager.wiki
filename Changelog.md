@@ -6,6 +6,29 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 ---
 
+## v1.0 RC7 (2026-08-22) -- published release candidate
+
+- Publication: v1.0 RC7 is published. Release archive:
+  https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC7
+- Asset filename: GitHub serves the immutable asset as
+  `TeknoParrot.Manager.v1.0.RC7.zip` after filename normalization. The
+  verified SHA-256 is
+  `45D14469CF750AC14B0F4113FB4117E2DA1C80F612C335D66B61C6E3FE5ABF84` and
+  the size is 4,862,794 bytes.
+- Release visibility: RC7 is a release candidate by product/version naming,
+  but it is not hidden from GitHub's front-page Releases panel. The GitHub
+  prerelease flag is not used when it would prevent RC visibility; RC7 is the
+  repository's latest surfaced release. Final Version 1.0 remains unpublished.
+- Readiness: RC7 carries the read-only controls-readiness handoff and
+  contract-backed missing-component warnings. When controls are Missing, Not
+  verified, Unsupported, or Unknown, ACTION REQUIRED directs the user to open
+  TeknoParrot controls configuration and map/test controls before treating the
+  game as ready. Registration, launch observation, wizard state, and controls
+  readiness remain separate.
+- Previous published release: v1.0 RC6 (historical).
+
+---
+
 ## v1.0 RC4 (2026-08-13) -- beginner clarity, Centipede Chaos coverage
 
 - **Improvement (issue #222):** the Eggman dat, supplementary dat, and thumbnail download prompts now explain what the file is and confirm it never downloads game data, before asking whether to proceed. Added a "What TPM just did" recap to the end-of-run summary (ZIPs extracted, games registered, dat file action taken, thumbnail action, anything still needing manual attention). Added a first-run welcome screen (new installs only) framing that TPM organizes/extracts/registers/exports games but does not provide games or guarantee boot/fullscreen behavior.

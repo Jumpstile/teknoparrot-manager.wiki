@@ -2,6 +2,19 @@
 
 AutoSync extracts game ZIPs from a source folder (NAS or local drive) into a local staging folder, then registers the extracted games with TeknoParrot.
 
+## Extracted-folder detection (RC7)
+
+AutoSync uses the shared `Resolve-ExtractedGameFolder` resolver before showing
+a game as available to extract. Match order is:
+
+1. Exact and normalized folder name.
+2. RetroBat suffix-aware matches: `.teknoparrot`, `.parrot`, `.game`.
+3. DAT/profile-code identity when available.
+4. Known short-name aliases for Raw Thrills and path-length-sensitive games.
+5. Already registered profile paths.
+6. Date/version/region-normalized exact matching using the same normalized-key
+   mechanism, not a separate fuzzy-similarity tier.
+
 ---
 
 ## When to use it
@@ -43,6 +56,12 @@ The script enforces these rules to keep your library healthy:
 - Must **not** be inside the TeknoParrot folder
 - Must **not** overlap the ZIP source folder
 - Must have enough free space -- the script warns if the drive has less than ~1.5x the total ZIP size and asks before continuing
+- On first setup, TPM derives a safe staging-folder default from the configured
+  TeknoParrot location. Press Enter to accept it, or B to browse for another
+  path.
+- Typed and browsed recovery choices use the same containment check before the
+  path is saved or used. TPM creates a missing staging directory only after a
+  real AutoSync run is selected; Preview/Dry Run does not create it.
 
 Example: `D:\TeknoParrotGames`
 
@@ -138,3 +157,16 @@ To switch an existing library to RetroBat naming:
 4. Re-run -- games are re-extracted with `.teknoparrot` folder names.
 
 Old folders are never deleted automatically.
+
+## Readiness handoff (RC7)
+
+The ACTION REQUIRED summary reports controls readiness separately from
+registration, launch observation, and TeknoParrot wizard state. A registered
+or successfully launched game can still be **Missing**, **Not verified**,
+**Unsupported**, or **Unknown** for controls. When that happens, open
+TeknoParrot controls configuration and map/test controls before treating the
+game as ready. TPM does not turn registration, launch success, wizard
+completion, bound counts, or stored device references into verified controls.
+
+The controls status file is a propagation inventory, not verification evidence.
+TPM does not write mappings as part of this readiness handoff.

@@ -1,5 +1,9 @@
 # Quick Start
 
+Current public release: v1.0 RC7. RC8 is remediation/review work only and is
+not published. Final v1.0 is unpublished. RC4 is historical and superseded.
+Test one game after each run.
+
 Get TeknoParrot Manager running in a few minutes. For full details on any topic, see the relevant page linked throughout.
 
 ---
@@ -21,6 +25,25 @@ Get TeknoParrot Manager running in a few minutes. For full details on any topic,
 For terms specific to this script's own file/profile model, see the [Glossary in README.md](README.md#glossary).
 
 ---
+
+## Scope and safety boundaries
+
+TPM is an automation layer around TeknoParrot, not TeknoParrot itself. It
+organizes and extracts user-provided games, registers profiles, and can copy
+controls from a reference game. LaunchBox and HyperSpin 2 own their frontend
+libraries. Windows owns drivers, permissions, services, display behavior, and
+devices. PostgreSQL owns its service and databases. Dolphin/Triforce and
+pcsx2x6 own their runtimes, firmware, and BIOS. BepInEx owns its plugin
+runtime. Eggman/RomVault owns its community DAT content. TPM does not provide
+or redistribute game files, firmware, BIOS, or emulator runtime files.
+
+The model is backup first, preview/dry-run first, explicit approval, fail-closed
+validation, and restore/rollback when recovery is needed. Registration, launch
+observation, controls readiness, and verification are separate states. A
+registered profile or observed launch does not prove that controls are ready;
+map and test them in TeknoParrot and complete ACTION REQUIRED.
+
+Post-1.0 roadmap items are future planning only, not current RC7 features.
 
 ## Requirements
 
@@ -154,6 +177,11 @@ Enter 1-14:
 2. Re-run the script. After registration it runs propagation automatically, copying those controls to every other game of the same type.
 
 3. Launch **one** updated game and test it before trusting the rest.
+
+Readiness reminder: registration means the profile/path was created or matched;
+launch observation means a user saw a test launch; controls readiness requires
+mapping and testing in TeknoParrot; verification means checking the evidence
+and ACTION REQUIRED report. None silently proves the others.
 
 ---
 

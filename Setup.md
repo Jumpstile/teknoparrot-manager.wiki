@@ -1,5 +1,29 @@
 # Setup
 
+Current public release: v1.0 RC7. RC8 is remediation/review work only and is
+not published. Final v1.0 is unpublished. RC4 is historical and superseded.
+The first-time flow below applies to the published RC7 release.
+
+## Ownership boundaries
+
+TPM is an automation layer around TeknoParrot. TeknoParrot/TeknoParrotUI owns
+the emulator UI, GameProfiles, launch configuration, and launch behavior.
+LaunchBox and HyperSpin 2 own their frontend libraries. Windows owns drivers,
+permissions, services, display behavior, and devices. PostgreSQL owns its
+service and databases. Dolphin/Triforce and pcsx2x6 own their runtimes,
+firmware, and BIOS. BepInEx owns its plugin runtime. Eggman/RomVault owns its
+community DAT content. TPM does not provide game files, firmware, BIOS, or
+emulator runtimes.
+
+The setup model is backup first, preview/dry-run where offered, explicit
+approval, fail-closed validation, and restore/rollback when recovery is needed.
+Registration, launch observation, controls readiness, and verification remain
+separate.
+
+If something goes wrong on a first run, stop and keep the backup. Open
+[[Troubleshooting]] before retrying or changing files.
+
+---
 ## Requirements
 
 - Windows 10 or 11

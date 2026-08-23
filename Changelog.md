@@ -4,6 +4,10 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 **Note:** this wiki page has a gap between v0.99.32 and v0.99.41 -- see the linked `TeknoParrot-Manager-CHANGELOG.txt` for the full, authoritative history in the meantime.
 
+Current release state: v1.0 RC7 is the latest public release candidate.
+RC8 is remediation/review work only and is not published. Final v1.0 is
+unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
+
 ---
 
 ## v1.0 RC7 (2026-08-22) -- published release candidate
@@ -23,13 +27,29 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
   contract-backed missing-component warnings. When controls are Missing, Not
   verified, Unsupported, or Unknown, ACTION REQUIRED directs the user to open
   TeknoParrot controls configuration and map/test controls before treating the
-  game as ready. Registration, launch observation, wizard state, and controls
-  readiness remain separate.
+  game as ready. Registration, launch observation, controls readiness, and verification
+  remain separate.
 - Previous published release: v1.0 RC6 (historical).
+- RC8 is remediation/review work only and is not published. Final v1.0 remains
+  unpublished.
 
 ---
 
-## v1.0 RC4 (2026-08-13) -- beginner clarity, Centipede Chaos coverage
+## v1.0 RC6 (2026-08-15) -- historical; superseded by RC7
+
+RC6 remains in the version history only. See the repository changelog for its
+feature and security details.
+
+---
+
+## v1.0 RC5 (2026-08-14) -- historical; RC4 packaging correction
+
+RC5 corrected the RC4 package dependency omission. RC4 is historical and
+superseded by later candidates.
+
+---
+
+## v1.0 RC4 (2026-08-13) -- beginner clarity, Centipede Chaos coverage (historical; superseded by later candidates)
 
 - **Improvement (issue #222):** the Eggman dat, supplementary dat, and thumbnail download prompts now explain what the file is and confirm it never downloads game data, before asking whether to proceed. Added a "What TPM just did" recap to the end-of-run summary (ZIPs extracted, games registered, dat file action taken, thumbnail action, anything still needing manual attention). Added a first-run welcome screen (new installs only) framing that TPM organizes/extracts/registers/exports games but does not provide games or guarantee boot/fullscreen behavior.
 - **Fix (issue #130/#79):** TPM's internal GameProfile schema-drift diagnostic had a stale baseline flagging long-standing, widely-used profile fields as "unknown." Re-captured against the live upstream catalog. Also confirms Centipede Chaos is fully supported through TPM's existing generic profile-parsing, matching, and export logic.

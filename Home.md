@@ -2,12 +2,14 @@
 
 ![TeknoParrot Manager](banner.png)
 
-**v1.0 RC4** — release candidate PowerShell 5.1 script for managing a TeknoParrot arcade game library on Windows. The previous release, v1.0 RC3, remains available on GitHub Releases until RC4 is published.
+Current public release: v1.0 RC7. Download the published RC7 release:
+https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC7.
+RC8 is remediation/review work only and is not published. Final v1.0 is
+unpublished. RC4 is historical and superseded.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
-> **Release Candidate v1.0 RC4:** Test one game after each run before trusting the rest.
-
+> Release Candidate v1.0 RC7: Test one game after each run before trusting the rest.
 ---
 
 ## What it does
@@ -74,6 +76,29 @@ You may not need it if you only manage a handful of games manually.
 
 ---
 
+## Ownership and Readiness Boundaries
+
+TPM is a separate automation layer for TeknoParrot. It organizes and extracts
+the games you provide, registers profiles, and can copy controls from a
+reference game. TeknoParrot/TeknoParrotUI owns its emulator UI, GameProfiles,
+launch configuration, and launch behavior. LaunchBox, HyperSpin 2, RetroBat,
+and Batocera own their frontend libraries. Windows owns drivers, permissions,
+services, display behavior, and input devices.
+
+PostgreSQL owns its service and database contents. Dolphin/Triforce and pcsx2x6
+own their emulator runtimes, firmware, and BIOS. BepInEx owns its plugin
+runtime. Eggman/RomVault owns its community DAT content. TPM does not provide
+or redistribute game files, firmware, BIOS, or emulator runtime files.
+
+TPM uses a backup-first, preview/dry-run, explicit-approval, fail-closed model
+with restore/rollback paths where supported. Registration, launch observation,
+controls readiness, and verification are separate states. A registered profile
+or observed launch is not proof that controls are ready; map and test them in
+TeknoParrot and complete ACTION REQUIRED.
+
+Post-1.0 roadmap items are future planning only, not current RC7 features.
+
+---
 ## Pages
 
 - [[Quick Start]] -- Get up and running in minutes
@@ -98,7 +123,7 @@ You may not need it if you only manage a handful of games manually.
 
 ## Quick links
 
-- [Releases](https://github.com/Jumpstile/teknoparrot-manager/releases) -- download the latest ZIP
+- [v1.0 RC7 release](https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC7) -- download the published ZIP
 - [Issues](https://github.com/Jumpstile/teknoparrot-manager/issues) -- bug reports
 - [Engineering Governance](https://github.com/Jumpstile/teknoparrot-manager/blob/main/ENGINEERING_GOVERNANCE.md) -- how issues are labeled and tracked, for contributors and maintainers
 - [Contributing](https://github.com/Jumpstile/teknoparrot-manager/blob/main/CONTRIBUTING.md) -- filing issues and submitting changes

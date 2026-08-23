@@ -1,5 +1,9 @@
 # Check for Updates (Mode 13)
 
+Current public release: v1.0 RC7. The updater checks the latest published
+GitHub release. RC8 is remediation/review work only and is not published;
+final v1.0 is unpublished.
+
 Manual, backup-first check against the latest GitHub release. Nothing is downloaded or changed without your explicit confirmation.
 
 ## What it does

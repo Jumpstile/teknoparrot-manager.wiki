@@ -1,5 +1,9 @@
 # Troubleshooting
 
+Release state: v1.0 RC7 is the latest public release candidate. RC8 is
+remediation/review work only and is not published. Final v1.0 is unpublished.
+RC4 is historical and superseded.
+
 ---
 
 ## Known issues being investigated
@@ -61,6 +65,15 @@ Valid values: `button`, `driving`, `lightgun`, `trackball`, `analog`, `spinner`.
 
 ---
 
+## Controls readiness is separate
+
+Registration, launch observation, controls readiness, and verification are
+separate. If a profile exists or a test launch was observed, still open
+TeknoParrot controls configuration, map and test the controls, and resolve
+ACTION REQUIRED. TPM does not guarantee working controls, full-screen behavior,
+firmware/BIOS availability, or a successful launch.
+
+---
 ## Logging
 
 **The console shows `[UNLOGGED]` entries.**

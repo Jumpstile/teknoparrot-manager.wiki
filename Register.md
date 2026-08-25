@@ -88,6 +88,19 @@ During [[Setup]], the script offers to download or configure the Eggman/RomVault
 
 The dat is read directly from inside the ZIP -- no extraction needed. The `datFile` key in `overrides.json` takes precedence over the setup-configured path.
 
+## Eggman DAT update destinations
+
+The current Eggman DAT can be read from its existing location, but TPM never
+overwrites a DAT stored under the protected TeknoParrot root. During an explicit
+update, TPM may offer the configured primary ZIP/source folder, including a
+reachable mapped or NAS folder, when it is canonical, non-reparse, reachable,
+and outside protected roots. The supplementary source is never selected as the
+primary destination.
+
+If no safe external destination is available, TPM explains how to configure one
+and retry. It does not start the release query, download, or write before a
+safe destination is selected.
+
 ---
 
 ## Control propagation

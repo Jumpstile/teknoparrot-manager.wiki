@@ -24,6 +24,19 @@ For each Postgres-needing game:
 
 Every time mode 12 runs, it backs up every existing Postgres database first, before touching anything. Restore them via [[Restore Backup]] if anything looks wrong.
 
+## If mode 12 needs Administrator
+
+If PostgreSQL is not installed, installation needs Administrator privileges. If
+PostgreSQL is already installed but the saved password is unusable, automatic
+recovery also needs Administrator privileges. Close TPM, right-click
+`TeknoParrot-Manager.bat` (or the PowerShell script), choose **Run as
+administrator**, and select mode 12 again.
+
+The blocked non-admin step does not change PostgreSQL data or profiles. Recovery
+changes only the PostgreSQL role password after verified recovery backups;
+TPM does not edit `pg_hba.conf`, wipe a database, or claim recovery succeeded
+unless the reset and authentication checks pass.
+
 ---
 
 ## Password storage

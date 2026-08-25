@@ -2,7 +2,7 @@
 
 AutoSync extracts game ZIPs from a source folder (NAS or local drive) into a local staging folder, then registers the extracted games with TeknoParrot.
 
-## Extracted-folder detection (RC7)
+## Extracted-folder detection (current behavior)
 
 AutoSync uses the shared `Resolve-ExtractedGameFolder` resolver before showing
 a game as available to extract. Match order is:
@@ -158,7 +158,7 @@ To switch an existing library to RetroBat naming:
 
 Old folders are never deleted automatically.
 
-## Readiness handoff (RC7)
+## Readiness handoff
 
 The ACTION REQUIRED summary reports controls readiness separately from
 registration, launch observation, and TeknoParrot wizard state. A registered

@@ -18,6 +18,15 @@ For every game with an existing install, the script compares it against the late
 
 If anything is outdated, the script lists every affected game once and asks a single question: update all of them? Answering Y backs up the existing `BepInEx` folder and related files (to `BepInEx_Backup_<timestamp>` inside that game's own folder) before overwriting anything.
 
+## Unsafe game-root refusal
+
+Mode 9 fails closed before release discovery, download, backup, or writes when
+a game's configured root is outside the approved games root, contains a
+junction or symlink, or cannot be verified safely. TPM explains the reason and
+the corrective action: review the game profile path, move the game under the
+configured games root, or remove the reparse point. No BepInEx download or
+write is attempted for that game. Run mode 9 again after correcting the root.
+
 ---
 
 ## Troubleshooting and manual reset

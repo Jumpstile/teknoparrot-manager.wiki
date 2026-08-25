@@ -1,6 +1,6 @@
 # Quick Start
 
-Current public release: v1.0 RC7. RC8 is remediation/review work only and is
+Current published release: v1.0 RC7. RC8 is the candidate under review and is
 not published. Final v1.0 is unpublished. RC4 is historical and superseded.
 Test one game after each run.
 
@@ -43,7 +43,8 @@ observation, controls readiness, and verification are separate states. A
 registered profile or observed launch does not prove that controls are ready;
 map and test them in TeknoParrot and complete ACTION REQUIRED.
 
-Post-1.0 roadmap items are future planning only, not current RC7 features.
+Post-1.0 roadmap items are future planning only, not current RC8 candidate
+features. RC7 remains the current published release.
 
 ## Requirements
 
@@ -208,3 +209,19 @@ Profiles are backed up automatically at the start of every run to:
 To restore: choose **mode 11 — Restore backup** from the main menu.
 
 See [[Troubleshooting]] for common problems.
+
+## RC8 candidate recovery notes
+
+- If an Eggman DAT is under the TeknoParrot root, TPM keeps it readable but
+  refuses to overwrite it. It can offer a safe configured primary ZIP/source
+  folder, such as a reachable NAS folder, or explain how to choose one.
+- If PostgreSQL automatic recovery needs elevation, close TPM, right-click
+  `TeknoParrot-Manager.bat` (or the PowerShell script), choose **Run as
+  administrator**, and select mode 12 again. The blocked step does not change
+  PostgreSQL data or profiles.
+- If mode 9 refuses an unsafe BepInEx game root, review the affected profile
+  path, move the game under the configured games root, or remove the junction or
+  symlink. No BepInEx download or write is attempted for that game.
+
+RC8 remains unpublished; use the RC7 release link above for the current public
+download.

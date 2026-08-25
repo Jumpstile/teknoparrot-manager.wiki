@@ -3,12 +3,24 @@
 Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, included in every release ZIP and in the [repository](https://github.com/Jumpstile/teknoparrot-manager/blob/main/TeknoParrot-Manager-CHANGELOG.txt).
 
 **Note:** this wiki page has a gap between v0.99.32 and v0.99.41 -- see the linked `TeknoParrot-Manager-CHANGELOG.txt` for the full, authoritative history in the meantime.
-
-Current release state: v1.0 RC7 is the latest public release candidate.
-RC8 is remediation/review work only and is not published. Final v1.0 is
+Current release state: v1.0 RC7 is the current published release.
+RC8 is the candidate under review and is not published. Final v1.0 is
 unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
 
 ---
+
+## v1.0 RC8 (candidate, not published) -- runtime recovery and release-integrity preparation
+
+- RC7 remains the current published release; RC8 has no public tag or release
+  asset, and final Version 1.0 remains unpublished.
+- Eggman updates protect a DAT under the TeknoParrot root and can offer a safe
+  configured primary ZIP/source folder as the explicit destination.
+- PostgreSQL non-admin recovery and BepInEx unsafe-root refusals provide
+  beginner-readable corrective actions without weakening fail-closed behavior.
+- Certification captures and guards exact branch, commit, upstream, ref, and
+  reflog identity through publication/finalization.
+- Release packaging requires exact source/package identity and a completed #290
+  repository and live-wiki freshness audit.
 
 ## v1.0 RC7 (2026-08-22) -- published release candidate
 
@@ -30,7 +42,7 @@ unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
   game as ready. Registration, launch observation, controls readiness, and verification
   remain separate.
 - Previous published release: v1.0 RC6 (historical).
-- RC8 is remediation/review work only and is not published. Final v1.0 remains
+- RC8 is the candidate under review and is not published. Final v1.0 remains
   unpublished.
 
 ---

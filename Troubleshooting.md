@@ -1,8 +1,8 @@
 # Troubleshooting
 
-Release state: v1.0 RC7 is the latest public release candidate. RC8 is
-remediation/review work only and is not published. Final v1.0 is unpublished.
-RC4 is historical and superseded.
+Release state: v1.0 RC7 is the current published release. RC8 is the
+candidate under review and is not published. Final v1.0 is unpublished. RC4 is
+historical and superseded.
 
 ---
 
@@ -37,6 +37,26 @@ Re-run and the correct profile is used.
 Two UserProfile files exist for the same game (registered manually and then again by the script). Delete one of the duplicate `.xml` files from `UserProfiles`. Keep the one with the correct GamePath and any manual bindings.
 
 ---
+
+## RC8 candidate recovery problems
+
+**Eggman update says the current DAT is protected.**
+TPM will not overwrite a DAT under the TeknoParrot root. Configure or select a
+reachable primary ZIP/source folder outside protected roots, then retry the
+update. The supplementary source is not an automatic destination. If no safe
+folder exists, TPM keeps the current DAT and explains the correction; no
+download or unsafe write is performed.
+
+**PostgreSQL recovery says Administrator is required.**
+Close TPM, right-click `TeknoParrot-Manager.bat` (or the PowerShell script),
+choose **Run as administrator**, and select mode 12 again. The blocked step does
+not change PostgreSQL data or profiles.
+
+**BepInEx update says the game root is unsafe.**
+Review the affected game's profile path and confirm the game is inside the
+configured games root. Remove any junction or symlink, or correct the profile
+path, then run mode 9 again. No BepInEx download or write is attempted while
+the root is unsafe.
 
 ## Extraction
 

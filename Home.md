@@ -2,9 +2,9 @@
 
 ![TeknoParrot Manager](banner.png)
 
-Current public release: v1.0 RC7. Download the published RC7 release:
+Current published release: v1.0 RC7. Download the published RC7 release:
 https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC7.
-RC8 is remediation/review work only and is not published. Final v1.0 is
+RC8 is the candidate under review and is not published. Final v1.0 is
 unpublished. RC4 is historical and superseded.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
@@ -74,6 +74,14 @@ You may not need it if you only manage a handful of games manually.
 - Existing icons are never overwritten
 - Restore mode available from the main menu at any time
 
+- **Eggman DAT safety:** a current DAT under the TeknoParrot root is never
+  overwritten. When the configured primary ZIP/source folder is safe, TPM can
+  offer it as the update destination; otherwise it explains how to correct the
+  destination.
+- **Fail-closed recovery:** PostgreSQL elevation failures and unsafe BepInEx
+  roots show a concrete next action and do not claim that data, profiles, or
+  game files were changed.
+
 ---
 
 ## Ownership and Readiness Boundaries
@@ -96,7 +104,8 @@ controls readiness, and verification are separate states. A registered profile
 or observed launch is not proof that controls are ready; map and test them in
 TeknoParrot and complete ACTION REQUIRED.
 
-Post-1.0 roadmap items are future planning only, not current RC7 features.
+Post-1.0 roadmap items are future planning only, not current RC8 candidate
+features. RC7 remains the current published release.
 
 ---
 ## Pages

@@ -1,8 +1,9 @@
 # Setup
 
-Current public release: v1.0 RC7. RC8 is remediation/review work only and is
+Current published release: v1.0 RC7. RC8 is the candidate under review and is
 not published. Final v1.0 is unpublished. RC4 is historical and superseded.
-The first-time flow below applies to the published RC7 release.
+The first-time flow below applies to the published RC7 release; the recovery
+notes also describe the RC8 candidate behavior under review.
 
 ## Ownership boundaries
 
@@ -86,6 +87,33 @@ On first run you are prompted for:
 | dgVoodoo2 folder | Optional -- folder containing dgVoodoo2 DLLs (see [[dgVoodoo2]]) |
 
 Settings are saved to `TeknoParrot-Manager.config.json` next to the script. On later runs press Y to reuse them.
+
+## Recovery and safe-destination guidance
+
+### Eggman DAT updates
+
+The current Eggman DAT remains readable when it is stored under the TeknoParrot
+root, but TPM will not overwrite that protected location. During an explicit
+update, TPM can offer the configured primary ZIP/source folder as a destination
+when it is reachable, canonical, non-reparse, and outside protected roots.
+The supplementary source is not selected automatically. If no safe destination
+exists, TPM tells you to configure a safe external folder and retry; it does
+not silently download or write.
+
+### PostgreSQL elevation
+
+If the saved PostgreSQL password is unusable and automatic recovery needs
+Administrator privileges, close TPM, right-click `TeknoParrot-Manager.bat` (or
+the PowerShell script), choose **Run as administrator**, and select mode 12
+again. The blocked step does not change PostgreSQL data or profiles.
+
+### BepInEx unsafe roots
+
+Mode 9 refuses a game whose configured root is outside the approved games root,
+contains a junction or symlink, or cannot be verified safely. Review the game
+profile path, move the game under the configured games root, or remove the
+reparse point, then run mode 9 again. No BepInEx download or write is attempted
+for the refused game.
 
 ---
 

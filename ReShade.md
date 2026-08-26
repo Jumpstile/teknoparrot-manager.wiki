@@ -38,24 +38,38 @@ The script looks for ReShade DLLs in the `ReShade\` folder next to the script:
 
 | File | Used for |
 |---|---|
-| `ReShade64.dll` | 64-bit games (required for mode 5 to work) |
+| `ReShade64.dll` | 64-bit games (required for 64-bit deployment) |
 | `ReShade32.dll` | 32-bit games (optional; 32-bit games are skipped if absent) |
 
-**ReShade DLLs are not bundled in the ZIP release or source repository.** Download them from reshade.me and place them in `ReShade\` next to the script:
+**ReShade DLLs are not bundled in the ZIP release or source repository.** TPM
+can fetch the official installer from [reshade.me](https://reshade.me), or an
+advanced user can provide validated DLLs from that official installer.
 
-1. Go to [reshade.me](https://reshade.me) and download the free installer (standard version).
-2. Run the installer. When it asks for a game executable, point it at any 64-bit TeknoParrot game `.exe`. Let the installation complete.
-3. Copy the generated DLL into the `ReShade\` folder next to the script and rename it to `ReShade64.dll`. For 32-bit games, repeat with a 32-bit game `.exe` and rename to `ReShade32.dll`.
-4. Run TeknoParrot Manager and choose mode 5, or answer Y when prompted at the end of a normal run.
+**Automatic (recommended):** run ReShade setup from the main menu and choose D.
+TPM downloads the official installer, verifies its Authenticode status and
+pinned signer thumbprint, extracts `ReShade32.dll`/`ReShade64.dll`, and deploys
+only after validation. The log records the source, filename/version,
+SHA-256, transfer metrics, signer, status, thumbprint, and trust result. The
+SHA-256 is an audit hash; the trust gate is the pinned signer and accepted
+status, not a published ReShade digest.
+
+**Advanced fallback:** if the automatic source is unavailable, obtain the
+official installer separately, extract the required DLL, and place it in
+`ReShade\` next to the script as `ReShade64.dll` or `ReShade32.dll`. TPM still
+validates the supplied DLL before deployment.
 
 The wizard will:
-- Show the local ReShade DLL version and check [reshade.me](https://reshade.me) for updates
-- Check the Authenticode signature on the DLL(s) -- ReShade's own installer is code-signed, and that signature survives extracting/renaming the DLL. An invalid or missing signature is shown as a warning (plain-English reason plus the raw status) but does not block setup, since you supplied the file yourself
 - Ask whether to use a preset file (ready-made effects) or install bare and configure in-game
 - Let you pick which games to install on (all, or a selection from a list)
 - Copy the correct DLL into each selected game folder
 
----
+The installer signature is checked before deployment. A missing or invalid
+signature on a manually supplied DLL is shown as a warning with a
+plain-English reason, but TPM does not substitute an unverified download.
+
+**In-game:** press **Home** to open the ReShade overlay. Toggle effects with a
+tickbox and adjust settings with sliders. Settings are saved to `ReShade.ini`
+in the game folder automatically.
 
 ## Per-game presets
 

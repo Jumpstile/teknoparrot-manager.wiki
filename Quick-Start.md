@@ -19,7 +19,7 @@ Get TeknoParrot Manager running in a few minutes. For full details on any topic,
 | **TeknoParrotUi.exe** | TeknoParrot's own GUI, where you launch games and configure them manually. This script edits the same profile files TeknoParrotUi.exe reads/writes. |
 | **Dat file integration** | TeknoParrot Manager reads a community-maintained "dat" file (Eggman/RomVault) to identify games without an obvious matching `.exe`, so they can still be auto-registered. |
 | **Control propagation** | Once you've manually bound controls for one game of a given type in TeknoParrotUI, this script copies those bindings to every other game of that type. |
-| **BepInEx** | A plugin/modding framework some TeknoParrot games use. This script can check for and update an already-installed BepInEx, but never installs it fresh. |
+| **BepInEx** | A plugin/modding framework some TeknoParrot games use. Mode 9 offers user-approved install, update, or repair-reset with a stable x64/x86 package matched to the validated game executable. |
 | **FFB (Force Feedback)** | Controller/wheel force feedback support. TeknoParrot offers a native option (FFB Blaster, requires a paid membership) and there is a free third-party plugin alternative — this script can configure either. |
 
 For terms specific to this script's own file/profile model, see the [Glossary in README.md](README.md#glossary).
@@ -89,7 +89,7 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 6 | dgVoodoo2 setup | Games crash or show black screens |
 | 7 | GPU fix setup | Apply AMD/NVIDIA/Intel fix flags |
 | 8 | FFB setup | Wheel/stick rumble and force feedback |
-| 9 | BepInEx update check | A game with BepInEx installed may be outdated |
+| 9 | BepInEx setup | Install, update, or repair-reset BepInEx for selected games |
 | 10 | Library health check | Quick read-only status check, safe any time |
 | 11 | Restore backup | You want to roll back UserProfiles, LaunchBox files, or Postgres databases |
 | 12 | Postgres setup | A registered game needs PostgreSQL (Golden Tee Live, etc.) |
@@ -128,9 +128,9 @@ After each mode completes you return to this menu. On smaller console windows th
   8) Force feedback (FFB) setup -- Wheel/stick rumble and force feedback.
                         Covers TeknoParrot's built-in FFB Blaster (needs a
                         paid membership) and a free third-party plugin.
-  9) BepInEx update check -- Checks games with BepInEx already installed
-                        against the latest stable release and offers to
-                        update (64-bit only). Never installs it fresh.
+  9) BepInEx setup -- Offers user-approved install, update, or repair-reset
+                        using the stable x64/x86 package matching each
+                        validated game executable.
 
   MAINTENANCE AND RECOVERY
   ------------------------
@@ -193,8 +193,8 @@ and ACTION REQUIRED report. None silently proves the others.
 - **[[dgVoodoo2]] (mode 6)** — only needed for games that crash or show black screens.
 - **[[GPU Fix]] (mode 7)** — safe to run any time; re-run after changing GPU or drivers.
 - **[[FFB Setup]] (mode 8)** — native FFB Blaster (needs a paid membership) and/or a free third-party plugin.
-- **[[BepInEx]] (mode 9)** — updates an existing BepInEx install to the latest stable 64-bit release; never installs it fresh.
-- **[[Postgres Setup]] (mode 12)** — installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, etc.). Requires Administrator only if PostgreSQL isn't installed yet.
+- **[[BepInEx]] (mode 9)** -- user-approved install, update, or repair-reset with the stable x64/x86 package matched to the validated game executable.
+- **[[Postgres Setup]] (mode 12)** -- installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, Silver Strike Bowling Live, Target Toss Pro, etc.). Administrator privileges may also be required for automatic recovery when the saved database password is unusable.
 
 ---
 

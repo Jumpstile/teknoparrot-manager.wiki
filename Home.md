@@ -26,7 +26,7 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | dgVoodoo2 | Fixes older games that use DirectX 8, DirectDraw, or Glide |
 | GPU fix | Applies the correct AMD/NVIDIA/Intel fix flag to every registered game that supports one |
 | Force feedback (FFB) | Native FFB Blaster (paid membership) and/or a free third-party plugin, fetched live |
-| BepInEx update check | Updates an existing BepInEx install to the latest stable 64-bit release |
+| BepInEx setup | User-approved install, update, or repair-reset using the stable x64/x86 package matching the validated game executable |
 | Postgres setup | Installs/configures the local PostgreSQL database some Incredible Technologies games need (Golden Tee Live, Power Putt Live, Silver Strike Bowling Live, Target Toss Pro). Never reinstalls Postgres or recreates an existing database |
 | Automatic compatibility warnings | Install-path-length limits, pinned-file-version requirements, and known GPU-vendor incompatibilities for specific known games, flagged every run |
 | Frontend integration | Writes games directly into LaunchBox's own library (or a manual-import file), and/or exports to HyperSpin 2's game list |
@@ -120,7 +120,7 @@ features. RC7 remains the current published release.
 - [[dgVoodoo2]] -- Mode 6: legacy DirectX 8 / DirectDraw / Glide compatibility
 - [[GPU Fix]] -- Mode 7: GPU vendor fix flags (AMD / NVIDIA / Intel)
 - [[FFB Setup]] -- Mode 8: native FFB Blaster (membership) and free third-party plugin
-- [[BepInEx]] -- Mode 9: update an existing BepInEx install to the latest stable 64-bit release
+- [[BepInEx]] -- Mode 9: user-approved install, update, or repair-reset using the stable x64/x86 package matching the validated game executable
 - [[Health Check]] -- Mode 10: read-only library status check (registered/broken/empty, optional-feature coverage)
 - [[Restore Backup]] -- Mode 11: roll back UserProfiles, LaunchBox files, or Postgres databases to a previous backup
 - [[Postgres Setup]] -- Mode 12: install/configure PostgreSQL for Incredible Technologies games (Golden Tee Live, Power Putt Live, etc.)

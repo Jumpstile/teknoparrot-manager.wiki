@@ -19,18 +19,29 @@ dgVoodoo2 (by Dege) is a free compatibility layer that translates old DirectX 8,
 
 ## Setup
 
-### Method A -- Bundled folder (recommended)
+DLLs are never bundled in the release ZIP. TPM can fetch them from the official
+source, or an advanced user can provide a folder already obtained from that
+source.
 
-1. Download the latest dgVoodoo2 ZIP from [dege.freeweb.hu/dgVoodoo2](https://dege.freeweb.hu/dgVoodoo2/dgVoodoo2/).
-2. Create a `dgVoodoo2\` folder next to the script and copy in:
+**Automatic (recommended):** run dgVoodoo2 setup from the main menu and choose
+D. TPM downloads the latest release directly from the official
+dege-diosg/dgVoodoo2 GitHub Releases channel, verifies the ZIP SHA-256 against
+the GitHub asset digest when available, and extracts only the files TPM needs.
+The log records the source, filename/version, computed SHA-256, and transfer
+metrics. A digest mismatch is logged and fails closed.
+
+**Advanced fallback:** if the automatic source is unavailable, obtain the
+official ZIP separately and enter its folder when prompted. TPM still validates
+the folder layout before deployment.
+
+**Manual folder setup:**
+
+1. Create a `dgVoodoo2\` folder next to the script and copy in:
    - From `MS\x86\`: `D3D8.dll`, `DDraw.dll`, `D3DImm.dll`
    - From `3Dfx\x86\`: `Glide2x.dll`, `Glide3x.dll`
    - From the root of the ZIP: `dgVoodoo.conf`
-3. Run TeknoParrot Manager and choose mode 5, or answer Y at the end of any run.
-
-### Method B -- Custom folder
-
-Keep your dgVoodoo2 DLLs anywhere and enter the path when prompted. The path is saved to configuration so you only need to do this once.
+2. Run TeknoParrot Manager and choose **mode 6**, or answer Y when prompted
+   after a normal run.
 
 ---
 

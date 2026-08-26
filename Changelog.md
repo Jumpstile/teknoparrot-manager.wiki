@@ -15,8 +15,17 @@ unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
   asset, and final Version 1.0 remains unpublished.
 - Eggman updates protect a DAT under the TeknoParrot root and can offer a safe
   configured primary ZIP/source folder as the explicit destination.
-- PostgreSQL non-admin recovery and BepInEx unsafe-root refusals provide
-  beginner-readable corrective actions without weakening fail-closed behavior.
+- Mode 9 offers user-approved BepInEx install, update, or repair-reset for
+  selected games, using a stable x64/x86 package matched to the validated game
+  executable, with backup and rollback protection.
+- ReShade and dgVoodoo2 support official automatic downloads plus validated
+  advanced fallback paths; trust, digest, extraction, and promotion failures
+  remain fail-closed.
+- PostgreSQL recovery can request Administrator privileges when the saved
+  password is unusable and changes only the role password after verified
+  recovery backups and authentication checks.
+- TPM STATUS reports structured workflow steps and uses safe cursor or
+  append-only fallbacks without changing redirected runs.
 - Certification captures and guards exact branch, commit, upstream, ref, and
   reflog identity through publication/finalization.
 - Release packaging requires exact source/package identity and a completed #290

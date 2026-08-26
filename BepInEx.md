@@ -1,6 +1,6 @@
-# BepInEx Update Check (Mode 9)
+# BepInEx Setup and Update (Mode 9)
 
-[BepInEx](https://docs.bepinex.dev) is a third-party Unity plugin/modding framework — not part of TeknoParrot itself. A handful of TeknoParrot games need a community plugin running on top of BepInEx to get controls or fixes working.
+[BepInEx](https://docs.bepinex.dev) is a third-party Unity plugin/modding framework -- not part of TeknoParrot itself. A handful of TeknoParrot games need a community plugin running on top of BepInEx to get controls or fixes working.
 
 Mode 9 shows a **live-fetched** example list each time you open it (checked against the eggmansworld.github.io compatibility data), so it keeps tracking new games as they're added upstream instead of going stale. As of this writing the list includes Family Guy Bowling, Mars Sortie, NERF Arcade, Rainbow BomberGirl, Super Bikes 3, and TMNT, but check the menu itself for the current list.
 
@@ -8,15 +8,17 @@ Mode 9 shows a **live-fetched** example list each time you open it (checked agai
 
 ## What mode 9 does (and does not do)
 
-**This mode ONLY checks and updates games that already have BepInEx installed.** It never installs BepInEx into a game that doesn't have it — that initial install is still a manual step (see the [official BepInEx docs](https://docs.bepinex.dev)).
+Mode 9 offers a **user-approved install, update, or repair-reset** for selected games. It does not silently install BepInEx into every game.
 
-For every game with an existing install, the script compares it against the latest **stable** release on GitHub:
+For each selected game, TPM validates the game executable and chooses the matching stable package:
 
-- Only the **64-bit ("x64")** build is ever used — never 32-bit.
-- Only **stable** releases are ever used — never a pre-release/beta build.
-- If a game's existing install is 32-bit, it's left alone and reported separately. Update those manually.
+- **x64** package for a validated 64-bit executable
+- **x86** package for a validated 32-bit executable
+- stable releases only -- never a pre-release or beta build
 
-If anything is outdated, the script lists every affected game once and asks a single question: update all of them? Answering Y backs up the existing `BepInEx` folder and related files (to `BepInEx_Backup_<timestamp>` inside that game's own folder) before overwriting anything.
+If BepInEx is not installed, you can approve a fresh install. If an existing tree is incomplete, broken, or the wrong architecture, TPM can offer a repair/reset. A healthy existing install can be updated when a newer stable release is available.
+
+Every approved change validates the download, backs up the fixed BepInEx tree, and rolls back a failed promotion. If validation, backup, extraction, promotion, or rollback cannot be completed, TPM reports the failure truthfully and does not claim that the game was repaired.
 
 ## Unsafe game-root refusal
 

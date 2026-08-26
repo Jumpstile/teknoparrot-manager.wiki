@@ -8,12 +8,12 @@ Mode 12 detects which of your registered games need this **automatically** — n
 
 ## What mode 12 does
 
-**If PostgreSQL isn't installed yet**, the script downloads and installs PostgreSQL 8.3 silently. This is the **only** feature in this script that requires running as Administrator, since it creates a real Windows service and a local `postgres` Windows user account. You'll be asked for two passwords:
+**If PostgreSQL isn't installed yet**, the script downloads and installs PostgreSQL 8.3 silently. This requires running as Administrator because it creates a real Windows service and a local `postgres` Windows user account. You'll be asked for two passwords:
 
-1. A **SERVICE ACCOUNT** password — for the Windows account that runs PostgreSQL in the background. You'll almost never need it again.
-2. A **DATABASE** password — the important one. It's saved (encrypted) so every Postgres game can be configured automatically, and you'll need it again if you ever connect with pgAdmin yourself.
+1. A **SERVICE ACCOUNT** password -- for the Windows account that runs PostgreSQL in the background. You'll almost never need it again.
+2. A **DATABASE** password -- the important one. It's saved (encrypted) so every Postgres game can be configured automatically, and you'll need it again if you ever connect with pgAdmin yourself.
 
-**If PostgreSQL is already installed, it is never reinstalled or modified** — the script just uses it as-is.
+**If PostgreSQL is already installed**, TPM does not reinstall it. It normally uses the existing service as-is. If the saved database password is unusable, an approved recovery can require Administrator privileges; recovery changes only the PostgreSQL role password after verified recovery backups and authentication checks.
 
 For each Postgres-needing game:
 

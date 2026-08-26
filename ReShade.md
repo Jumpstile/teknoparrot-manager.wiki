@@ -56,7 +56,7 @@ status, not a published ReShade digest.
 **Advanced fallback:** if the automatic source is unavailable, obtain the
 official installer separately, extract the required DLL, and place it in
 `ReShade\` next to the script as `ReShade64.dll` or `ReShade32.dll`. TPM still
-validates the supplied DLL before deployment.
+checks the supplied DLL's signature before deployment.
 
 The wizard will:
 - Ask whether to use a preset file (ready-made effects) or install bare and configure in-game

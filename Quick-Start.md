@@ -156,21 +156,6 @@ Enter 1-15:
 ```
 </details>
 
-## Send a support package
-
-If something goes wrong, choose **14) Create Support Package**. TPM saves one
-ZIP under `SupportPackages\` beside the script. It gathers only selected TPM,
-TeknoParrot, and game text diagnostics plus plugin metadata, and removes common
-passwords, tokens, and user-profile paths from included text.
-
-The package does not include ROMs, game files, executables, DLL payloads,
-archives, profiles, credentials, or recovery-state files. Missing optional
-diagnostics are listed in the manifest. If collection or cleanup cannot finish
-safely, TPM reports a partial result instead of saying the package is ready to
-send.
-
-
-
 **5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Not sure yet? Answer Y to "Run in PREVIEW mode first?" to see what would happen with zero files written, then Y when asked whether to perform the operation for real to commit them immediately -- see [[AutoSync#preview--dry-run-mode]]. Then choose what to extract:
 
 | Key | Action |
@@ -183,6 +168,21 @@ send.
 **6.** Launch `TeknoParrotUi.exe` — your games now appear.
 
 ---
+
+## Send a support package
+
+If something goes wrong, choose **14) Create Support Package**. The support
+submenu lets you create a package or choose **Open TPM Logs and Reports**.
+Choose Create Support Package to save one ZIP under `SupportPackages\` beside
+the script. It gathers only selected TPM, TeknoParrot, and game text
+diagnostics plus plugin metadata, and removes common passwords, tokens, and
+user-profile paths from included text.
+
+The package does not include ROMs, game files, executables, DLL payloads,
+archives, profiles, credentials, or recovery-state files. Missing optional
+diagnostics are listed in the manifest. If collection or cleanup cannot finish
+safely, TPM reports a partial result instead of saying the package is ready to
+send.
 
 ## Copy your controls (recommended)
 

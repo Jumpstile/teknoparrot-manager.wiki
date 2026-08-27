@@ -26,6 +26,7 @@
 
 **Application**
 - [[Check for Updates]] (13)
+- [[Quick Start#Send a support package]] (14)
 
 **Reference**
 - [[Troubleshooting]]

@@ -35,6 +35,7 @@ Registers your extracted games with TeknoParrot, copies controls between games o
 | Preview / dry-run mode | See exactly what AutoSync/Register would do, with zero files written, then apply for real immediately if it looks right |
 | Library health check | Read-only registered/broken/empty status plus GPU fix / FFB Blaster / dgVoodoo2 / Postgres coverage and ReShade/BepInEx install counts -- no network access, safe any time |
 | Check for Updates | Manual, backup-first check against the latest GitHub release. Nothing is downloaded or changed without your explicit confirmation |
+| Create Support Package | Gathers selected safe diagnostics into a redacted ZIP to send when asking for help; never includes game payloads or credentials |
 | Propagate Controls | Re-copy control bindings from reference games to other compatible games, without going through AutoSync/Register first |
 | Adaptive main menu | Shows full descriptions on roomy consoles, compact labels when space is tight, and `?` for full descriptions on demand |
 
@@ -125,6 +126,7 @@ features. RC7 remains the current published release.
 - [[Restore Backup]] -- Mode 11: roll back UserProfiles, LaunchBox files, or Postgres databases to a previous backup
 - [[Postgres Setup]] -- Mode 12: install/configure PostgreSQL for Incredible Technologies games (Golden Tee Live, Power Putt Live, etc.)
 - [[Check for Updates]] -- Mode 13: manual, backup-first check against the latest GitHub release
+- [[Quick Start#Send a support package]] -- Mode 14: create a safe support ZIP
 - [[Troubleshooting]] -- Common problems and fixes
 - [[Changelog]] -- Version history
 

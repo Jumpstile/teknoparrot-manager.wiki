@@ -24,6 +24,10 @@ unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
 - PostgreSQL recovery can request Administrator privileges when the saved
   password is unusable and changes only the role password after verified
   recovery backups and authentication checks.
+- Create Support Package gathers selected TPM, TeknoParrot, and game
+  diagnostics into a redacted ZIP. It excludes game payloads, credentials,
+  profiles, and arbitrary folders; missing or unsafe diagnostics are recorded
+  instead of silently included.
 - TPM STATUS reports structured workflow steps and uses safe cursor or
   append-only fallbacks without changing redirected runs.
 - Certification captures and guards exact branch, commit, upstream, ref, and

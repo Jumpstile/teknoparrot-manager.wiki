@@ -94,7 +94,8 @@ powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
 | 11 | Restore backup | You want to roll back UserProfiles, LaunchBox files, or Postgres databases |
 | 12 | Postgres setup | A registered game needs PostgreSQL (Golden Tee Live, etc.) |
 | 13 | Check for Updates | Manual, backup-first check against the latest GitHub release |
-| 14 | Exit | |
+| 14 | Create Support Package | Gather safe diagnostics into one redacted ZIP to send when asking for help |
+| 15 | Exit | |
 
 After each mode completes you return to this menu. On smaller console windows the menu automatically switches to a compact layout; type `?` at the prompt to show full descriptions.
 
@@ -147,12 +148,28 @@ After each mode completes you return to this menu. On smaller console windows th
   -----------
   13) Check for Updates -- Manual, backup-first check against the
                         latest GitHub release.
-  14) Exit
+  14) Create Support Package -- Gather safe logs and reports into one
+                        redacted ZIP to send when asking for help.
+  15) Exit
 
-Enter 1-14:
+Enter 1-15:
 ```
-
 </details>
+
+## Send a support package
+
+If something goes wrong, choose **14) Create Support Package**. TPM saves one
+ZIP under `SupportPackages\` beside the script. It gathers only selected TPM,
+TeknoParrot, and game text diagnostics plus plugin metadata, and removes common
+passwords, tokens, and user-profile paths from included text.
+
+The package does not include ROMs, game files, executables, DLL payloads,
+archives, profiles, credentials, or recovery-state files. Missing optional
+diagnostics are listed in the manifest. If collection or cleanup cannot finish
+safely, TPM reports a partial result instead of saying the package is ready to
+send.
+
+
 
 **5.** For **AutoSync**, choose a LOCAL staging folder with free space, outside both TeknoParrot and your ZIP source. Not sure yet? Answer Y to "Run in PREVIEW mode first?" to see what would happen with zero files written, then Y when asked whether to perform the operation for real to commit them immediately -- see [[AutoSync#preview--dry-run-mode]]. Then choose what to extract:
 

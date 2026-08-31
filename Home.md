@@ -4,12 +4,12 @@
 
 Current published release: v1.0 RC7. Download the published RC7 release:
 https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC7.
-RC9 is the candidate under review and is not published. Final v1.0 is
+RC8 is the candidate under review and is not published. Final v1.0 is
 unpublished. RC4 is historical and superseded.
 
 Registers your extracted games with TeknoParrot, copies controls between games of the same type, and keeps your library organised. Profiles are backed up automatically before every run.
 
-> Release Candidate v1.0 RC9: Test one game after each run before trusting the rest.
+> Release Candidate v1.0 RC7: Test one game after each run before trusting the rest.
 ---
 
 ## What it does
@@ -105,7 +105,7 @@ controls readiness, and verification are separate states. A registered profile
 or observed launch is not proof that controls are ready; map and test them in
 TeknoParrot and complete ACTION REQUIRED.
 
-Post-1.0 roadmap items are future planning only, not current RC9 candidate
+Post-1.0 roadmap items are future planning only, not current RC8 candidate
 features. RC7 remains the current published release.
 
 ---

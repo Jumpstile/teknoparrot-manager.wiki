@@ -79,23 +79,6 @@ A per-game file always overrides the global choice for that one game only; every
 
 Same convention as [[Register]]'s CustomThumbnails -- a filename that doesn't match any registered profile code is reported as `WRONG NAME` and ignored, not silently skipped.
 
-## Profile catalog and evidence status (RC9)
-
-Mode 5 provides five bounded profile choices: Original, Clean & Sharp,
-Vivid Arcade, Classic Arcade CRT, and Enhanced Arcade. The generated preset
-uses only approved catalog effects with pinned revisions, required files, and
-SHA-256 values. Profile and effect metadata is advisory and unmeasured:
-`ADVISORY_UNMEASURED` is not a recommendation or a `VALIDATED_SINGLE`
-compatibility claim. Hashes prove catalog integrity only; they do not prove
-visual compatibility on a particular game or display.
-
-ReShade suitability can use read-only, caller-supplied display and resolution
-evidence. TPM does not query or change Windows display settings. There is no
-separate `EXTENDED` classification and no live Windows display-topology
-acquisition in this eligibility path. Duplicate display IDs are ambiguous, so
-TPM does not select one monitor.
-
-
 ---
 
 ## Using ReShade in-game

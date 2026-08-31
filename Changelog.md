@@ -4,34 +4,15 @@ Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, inclu
 
 **Note:** this wiki page has a gap between v0.99.32 and v0.99.41 -- see the linked `TeknoParrot-Manager-CHANGELOG.txt` for the full, authoritative history in the meantime.
 Current release state: v1.0 RC7 is the current published release.
-RC9 is the candidate under review and is not published. Final v1.0 is
+RC8 is the candidate under review and is not published. Final v1.0 is
 unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
-
-## v1.0 RC9 (candidate, not published) -- evidence-boundary and report hardening
-
-- RC7 remains the current published release; RC9 has no public tag or release
-  asset, and final Version 1.0 remains unpublished.
-- Duplicate display identities no longer select the first matching monitor;
-  duplicate target evidence remains ambiguous and advisory.
-- The read-only display/ReShade regression guard traverses reachable local
-  helper functions and rejects display-setting or filesystem mutation APIs.
-- Curated ReShade profiles and effects no longer claim recommendations or
-  `VALIDATED_SINGLE` compatibility without measured evidence. Their metadata is
-  `ADVISORY_UNMEASURED`; pinned hashes remain catalog-integrity evidence only.
-- Imported setup notes are sanitized into the separate
-  `TeknoParrot-Manager-game-notes.txt` report, including notes-only runs.
-  ACTION REQUIRED contains authored guidance only, and external `TPM` values in
-  paths, contract fields, and game identifiers are preserved.
-- RC9 does not add a separate `EXTENDED` topology classification or live
-  Windows display-topology acquisition. Those remain unresolved under the
-  feature freeze and are not certification claims.
 
 ---
 
-## v1.0 RC8 (previous candidate, not published) -- runtime recovery and release-integrity preparation
+## v1.0 RC8 (candidate, not published) -- runtime recovery and release-integrity preparation
 
-- RC7 remained the current published release; RC8 had no public tag or release
-  asset, and final Version 1.0 remained unpublished.
+- RC7 remains the current published release; RC8 has no public tag or release
+  asset, and final Version 1.0 remains unpublished.
 - Eggman updates protect a DAT under the TeknoParrot root and can offer a safe
   configured primary ZIP/source folder as the explicit destination.
 - Mode 9 offers user-approved BepInEx install, update, or repair-reset for
@@ -74,7 +55,7 @@ unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
   game as ready. Registration, launch observation, controls readiness, and verification
   remain separate.
 - Previous published release: v1.0 RC6 (historical).
-- RC9 is the candidate under review and is not published. Final v1.0 remains
+- RC8 is the candidate under review and is not published. Final v1.0 remains
   unpublished.
 
 ---

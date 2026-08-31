@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Release state: v1.0 RC7 is the current published release. RC8 is the
+Release state: v1.0 RC7 is the current published release. RC9 is the
 candidate under review and is not published. Final v1.0 is unpublished. RC4 is
 historical and superseded.
 
@@ -38,7 +38,7 @@ Two UserProfile files exist for the same game (registered manually and then agai
 
 ---
 
-## RC8 candidate recovery problems
+## RC9 candidate recovery problems
 
 **Eggman update says the current DAT is protected.**
 TPM will not overwrite a DAT under the TeknoParrot root. Configure or select a

@@ -1,9 +1,9 @@
 # Setup
 
-Current published release: v1.0 RC7. RC8 is the candidate under review and is
+Current published release: v1.0 RC7. RC9 is the candidate under review and is
 not published. Final v1.0 is unpublished. RC4 is historical and superseded.
 The first-time flow below applies to the published RC7 release; the recovery
-notes also describe the RC8 candidate behavior under review.
+notes also describe the RC9 candidate behavior under review.
 
 ## Ownership boundaries
 

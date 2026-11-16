@@ -1,128 +1,136 @@
-# ReShade (Mode 5)
+# ReShade
 
-ReShade is a free post-processing tool that adds visual effects to games -- sharpening, CRT scanlines, colour boost, borders -- without modifying any game files. Mode 5 installs it into your game folders automatically.
+ReShade adds visual filters on top of a game: CRT-style scanlines, a soft glow, deeper blacks and brighter whites. It is optional. Your games run fine without it. It is main menu item 5, **ReShade setup**.
 
-Your games work perfectly **without** ReShade. It is entirely optional and can be removed at any time.
-
----
-
-## What ReShade can do for arcade games
-
-| Effect | What it fixes |
-|---|---|
-| Sharpening | Many TeknoParrot games run at a fixed resolution and look blurry when stretched to a modern HD screen |
-| CRT scanlines | Reproduces the horizontal scanline look of real arcade CRT monitors |
-| Colour boost | Restores vivid colours on older engines that look flat on modern monitors |
-| Borders / bezels | Fills black bars on widescreen with decorative arcade cabinet artwork |
+ReShade works with **64-bit games only**. 32-bit games are skipped and nothing in their folder changes.
 
 ---
 
-## How it is installed
+## Quick steps
 
-ReShade works by placing one DLL in the same folder as a game's executable. The script auto-detects the correct DLL name from each game's executable:
+1. Start TeknoParrot Manager. At `Enter 1-17:` type `5` and press Enter.
+2. Press `S` (or just Enter) to set up ReShade.
+3. Pick a look by typing its number at `Choice`. A preview window may open. It only shows an approximation of the look, not the real filter.
+4. Type `U` to use the look you picked. Then press `Y` at `Use the selected ReShade profile?` Nothing changes until you confirm.
+5. Choose your games: `A` for all registered games, or `L` to pick from a list (type numbers, then `D` when you are done).
+6. If you picked more than one game, press `Y` (or Enter) at `Apply ... ?`
+7. Start a game. Press the **Home** key to turn the effect on or off.
 
-| DLL name | Used for |
-|---|---|
-| `d3d9.dll` | DirectX 9 games |
-| `dxgi.dll` | DirectX 10 / 11 games |
-| `d3d12.dll` | DirectX 12 games |
-| `opengl32.dll` | OpenGL games and BudgieLoader games |
+Other keys at the `Choice` prompt: `N` skips ReShade, `B` cancels, `R` reopens the preview window, `D` shows details about each look.
 
-For OpenParrot games, the DLL is placed in an `openparrot\` subfolder rather than the game root.
-
----
-
-## Setup
-
-The script looks for ReShade DLLs in the `ReShade\` folder next to the script:
-
-| File | Used for |
-|---|---|
-| `ReShade64.dll` | 64-bit games (required for 64-bit deployment) |
-| `ReShade32.dll` | 32-bit games (optional; 32-bit games are skipped if absent) |
-
-**ReShade DLLs are not bundled in the ZIP release or source repository.** TPM
-can fetch the official installer from [reshade.me](https://reshade.me), or an
-advanced user can provide validated DLLs from that official installer.
-
-**Automatic (recommended):** run ReShade setup from the main menu and choose D.
-TPM downloads the official installer, verifies its Authenticode status and
-pinned signer thumbprint, extracts `ReShade32.dll`/`ReShade64.dll`, and deploys
-only after validation. The log records the source, filename/version,
-SHA-256, transfer metrics, signer, status, thumbprint, and trust result. The
-SHA-256 is an audit hash; the trust gate is the pinned signer and accepted
-status, not a published ReShade digest.
-
-**Advanced fallback:** if the automatic source is unavailable, obtain the
-official installer separately, extract the required DLL, and place it in
-`ReShade\` next to the script as `ReShade64.dll` or `ReShade32.dll`. TPM still
-checks the supplied DLL's signature before deployment.
-
-The wizard will:
-- Ask whether to use a preset file (ready-made effects) or install bare and configure in-game
-- Let you pick which games to install on (all, or a selection from a list)
-- Copy the correct DLL into each selected game folder
-
-The installer signature is checked before deployment. A missing or invalid
-signature on a manually supplied DLL is shown as a warning with a
-plain-English reason, but TPM does not substitute an unverified download.
-
-**In-game:** press **Home** to open the ReShade overlay. Toggle effects with a
-tickbox and adjust settings with sliders. Settings are saved to `ReShade.ini`
-in the game folder automatically.
-
-## Per-game presets
-
-The preset chosen above applies to every selected game. To give one specific game a different preset (or a preset while every other game stays on "no preset"), create a `ReShadePresets\` folder next to the script and drop a file named `ProfileCode.ini` in it -- for example `ReShadePresets\Daytona3.ini`.
-
-A per-game file always overrides the global choice for that one game only; every other selected game still gets whatever was chosen in the wizard. Find a game's profile code in `TeknoParrot-Manager-controls.txt`.
-
-Same convention as [[Register]]'s CustomThumbnails -- a filename that doesn't match any registered profile code is reported as `WRONG NAME` and ignored, not silently skipped.
+If ReShade is not on your PC yet, TeknoParrot Manager asks first. Press `D` there to download it from reshade.me. See "Where the files come from" below.
 
 ---
 
-## Using ReShade in-game
+## The looks
 
-Once installed, launch any game and press the **Home** key. The ReShade overlay appears with a list of effects. Toggle effects with a tickbox and adjust settings with sliders. Settings are saved to `ReShade.ini` in the game folder automatically.
+There are 17 looks: **Original** (no change), 11 CRT looks and 5 other looks. Each one has a short description and a rough cost (light, medium or heavy). The cost is an estimate, not a measurement.
 
-Common effects for arcade games:
+<details>
+<summary>Details: the full list</summary>
 
-| Effect | Purpose |
-|---|---|
-| LumaSharpen or CAS | Sharpening |
-| CRT_Royale or CRT_Lottes | CRT scanlines and curvature |
-| Levels or Vibrance | Colour and contrast |
-| Border | Bezel artwork (requires a border image file) |
+CRT looks:
 
-**Key conflict:** if a game uses the Home key for another function, change ReShade's key by editing `KeyOverlay=` in the game's `ReShade.ini`.
+- Curved Arcade Monitor [CRT-Geom], medium
+- Classic Arcade CRT [CRT Lottes], heavy
+- Sharp Aperture Grille [CRT-Aperture], medium
+- Balanced Flat CRT [CRT-Easymode], medium
+- Sharp Phosphor CRT [CRT-Hyllian], medium
+- Arcade CRT Glow [CRT Lottes + ArcaneBloom], heavy
+- Detailed Arcade CRT [CRT-Royale], heavy
+- Fast CRT [CRT-ZFast], light
+- Lightweight CRT [CRT-Pi], light
+- Scanline Glow [CRT-Pi + ArcaneBloom], medium
+- Bright Scanlines [Levels + CRT-Pi], light
 
----
+Other looks:
 
-## Updating ReShade
+- Arcade Glow [ArcaneBloom], medium
+- Crisp 3D [SMAA + Curves + Levels], medium
+- Crisp 3D Glow [SMAA + Levels + ArcaneBloom], medium
+- Balanced Contrast [Curves], medium
+- Black/White Point Adjustment [Levels], light
 
-The script checks reshade.me for a newer version each time mode 5 runs. To update:
+The preview shows approximations drawn from one sample picture. It does not run your game or the real filter. The edge smoothing (SMAA) part of the Crisp 3D looks cannot show on a still picture.
 
-1. Download the new installer from reshade.me.
-2. Run it on any game exe (or extract the DLL manually with 7-Zip).
-3. Copy the new DLL to `ReShade\ReShade64.dll`, replacing the old one. Update `ReShade32.dll` too if you use it.
-4. Re-run mode 5 to redeploy the updated DLLs.
+A look you saved earlier that is no longer in the list is reported as retired. TeknoParrot Manager never swaps it for another look and leaves its installed files alone.
 
----
-
-## Removing ReShade
-
-**From one game:** delete the DLL (`d3d9.dll`, `dxgi.dll`, `d3d12.dll`, or `opengl32.dll`) from that game's folder. Delete `ReShade.ini` too if you copied a preset.
-
-**From all games:** delete the named DLL from every game folder where it was installed. The `ReShade\` folder next to the script can also be deleted -- it does not affect game operation.
-
----
-
-## Attribution
-
-ReShade is developed by crosire, distributed under the BSD 3-Clause licence. TPM does not redistribute ReShade DLLs; users provide them from the official release. Source code and latest version: [reshade.me](https://reshade.me) / [github.com/crosire/reshade](https://github.com/crosire/reshade).
+</details>
 
 ---
 
-(v0.95+) Mode 10 (Library health check) reports, purely informationally, how many registered games have ReShade installed -- not flagged as something to fix, since it's a per-game cosmetic choice rather than a clear right answer.
+## Where the files come from
 
-(v0.97+) Authenticode signature check before deployment, described above.
+TeknoParrot Manager does not ship ReShade in its ZIP. It needs one file, `ReShade64.dll`. The file is looked for in:
+
+- `<your TeknoParrot folder>\TeknoParrotManager\Assets\ReShade\`
+- the `ReShade\` folder next to the script (used if you declined the tidy-up)
+
+If the file is not found, you see `ReShade 64-bit DLL not found.` with three choices:
+
+- `D` -- download it automatically from reshade.me (recommended)
+- `B` -- browse for a file you already have
+- `N` -- skip
+
+The automatic download is checked before use: the installer must carry the trusted ReShade signature, or it is refused. A file you supply yourself is checked the same way. When a newer ReShade is out, setup offers to update it (`Y` or `N`).
+
+<details>
+<summary>Details: what goes into a game folder</summary>
+
+- One DLL, named for the graphics system the game uses: `d3d9.dll` (DirectX 9), `dxgi.dll` (DirectX 10 and 11, also used when it cannot tell), `d3d12.dll` (DirectX 12) or `opengl32.dll` (OpenGL and BudgieLoader games).
+- OpenParrot games get the DLL in their `openparrot\` subfolder.
+- A `ReShade.ini` with your look, plus the shader files it needs.
+- That `ReShade.ini` marks ReShade's first-run tutorial as done and turns the clock, FPS, frame time and message overlays off. So no welcome window or counters appear when a game starts. The key that opens ReShade is not changed.
+- If you already use ReShade in a game, setup leaves it alone (see "Games that were left alone").
+
+</details>
+
+---
+
+## Your own preset for one game
+
+To give one game its own ReShade preset, put a file named `ProfileCode.ini` in `<your TeknoParrot folder>\TeknoParrotManager\Assets\ReShadePresets\` (or a `ReShadePresets\` folder next to the script). Example: `Daytona3.ini`. That file wins for that game only. Find a game's profile code in `TeknoParrot-Manager-controls.txt`.
+
+A file whose name matches no registered game is reported as `WRONG NAME` and ignored. This is the same rule as [[Register]]'s CustomThumbnails.
+
+---
+
+## TeknoParrot's own CRT look
+
+Some games already use TeknoParrot's own CRT look. Stacked with a ReShade CRT look, the picture can look doubled. When this applies, you are asked once, after you pick your look and your games:
+
+- `K` -- keep TeknoParrot's CRT look (the default)
+- `T` -- turn it off for the games that get ReShade now. A saved copy of your game profiles is made first.
+- `D` -- details
+
+Removing ReShade later does not turn TeknoParrot's CRT look back on. To put it back, use **Undo ReShade changes** (below) or [[Restore Backup]].
+
+---
+
+## Games that were left alone
+
+After setup, the result screen says what changed and what was left alone. A game is left alone, for example, when:
+
+- it is a 32-bit game, or its type cannot be read
+- it already has a ReShade that TeknoParrot Manager did not install
+- its game file cannot be found (check its drive is connected, then run [[Health Check]])
+
+Press `D` on the result screen to see why for each game. If a game only has a leftover ReShade.ini or older ReShade files, press `A` to replace them. You are asked to confirm, and a copy of the old files is saved first so you can undo it.
+
+---
+
+## Change, undo or remove
+
+All of these start at menu 5.
+
+- **Change the look:** press `S` again, pick another look and games.
+- **Undo:** press `U` at the first screen. You see the games TeknoParrot Manager changed, newest first. Type a game's number, then `YES` to undo that game. Press `A`, then type `ALL`, to undo every game. Undo puts files back only while they are exactly as TeknoParrot Manager left them. If a game was changed after that, it is left as it is.
+- **Remove:** press `R` at the first screen and pick the games. You see a preview of what will be removed (`REMOVE`) and what is kept (`KEEP`). Type `REMOVE` to confirm; a backup is made first. Only files TeknoParrot Manager made are removed. A ReShade you installed yourself stays.
+
+[[Health Check]] shows how many registered games have ReShade installed. It does not treat that as a problem.
+
+---
+
+## Credit
+
+ReShade is made by crosire. Home page: [reshade.me](https://reshade.me).

@@ -1,172 +1,117 @@
-# AutoSync (Mode 1)
+# AutoSync (menu 1)
 
-AutoSync extracts game ZIPs from a source folder (NAS or local drive) into a local staging folder, then registers the extracted games with TeknoParrot.
+AutoSync unzips your game ZIP files into your games folder, then registers the games with TeknoParrot. Use it when your games are stored as ZIP files, for example on a NAS or a big drive.
 
-## Extracted-folder detection (current behavior)
-
-AutoSync uses the shared `Resolve-ExtractedGameFolder` resolver before showing
-a game as available to extract. Match order is:
-
-1. Exact and normalized folder name.
-2. RetroBat suffix-aware matches: `.teknoparrot`, `.parrot`, `.game`.
-3. DAT/profile-code identity when available.
-4. Known short-name aliases for Raw Thrills and path-length-sensitive games.
-5. Already registered profile paths.
-6. Date/version/region-normalized exact matching using the same normalized-key
-   mechanism, not a separate fuzzy-similarity tier.
+If your games are already unzipped, use [[Register]] (menu 2) instead.
 
 ---
 
-## When to use it
+## How to run it
 
-Use AutoSync when your games are stored as ZIP files -- for example, on a NAS running the TeknoParrot Collection. If your games are already extracted, use [[Register]] (mode 2) instead.
-
----
-
-## Supplementary games folder
-
-AutoSync supports a second, optional ZIP source called the **supplementary folder**. Use it for a separate library of extra or regional games that you keep apart from your main collection.
-
-On the first AutoSync run (or whenever no supplementary folder is configured), the script asks:
-
-```
-  Supplementary games folder (optional)
-  Point directly at the folder containing the Supplementary .zip files, not a parent folder.
-  Example: W:\ROMS\TeknoParrot Supplementary
-  Path (or press Enter to skip):
-```
-
-Press **Enter** to skip. If you enter a valid path the folder is saved to config and used on every subsequent AutoSync run. Both sources are then presented in a **single combined game picker** so you select from the entire library at once.
-
-The supplementary folder:
-- Extracts into the **same staging folder** as the main collection
-- Must not overlap the main ZIP source folder or the staging folder
-- Must not be inside the TeknoParrot folder
-- Is not prompted in Unattended mode -- set it interactively first
-
-To remove it later: press N at the "Use these settings?" prompt on the next run, which re-runs the config questions including the supplementary prompt.
-
----
-
-## Staging folder rules
-
-The script enforces these rules to keep your library healthy:
-
-- **Local drive recommended.** Network drives are allowed -- the script runs a write-speed benchmark and warns if throughput is too low for smooth extraction or gameplay. You can still proceed if you accept the risk.
-- Must **not** be inside the TeknoParrot folder
-- Must **not** overlap the ZIP source folder
-- Must have enough free space -- the script warns if the drive has less than ~1.5x the total ZIP size and asks before continuing
-- On first setup, TPM derives a safe staging-folder default from the configured
-  TeknoParrot location. Press Enter to accept it, or B to browse for another
-  path.
-- Typed and browsed recovery choices use the same containment check before the
-  path is saved or used. TPM creates a missing staging directory only after a
-  real AutoSync run is selected; Preview/Dry Run does not create it.
-
-Example: `D:\TeknoParrotGames`
+1. Start TeknoParrot Manager and type `1` at the main menu.
+2. Choose `P` (preview, the default), `R` (run now) or `B` (back). See "Preview / dry-run mode" below.
+3. If AutoSync does not know your game ZIP folder yet, it asks for it. Pick the folder that holds your `.zip` files directly, not a folder above it.
+4. Choose the games to unzip (see "Choosing games").
+5. AutoSync backs up your `UserProfiles` folder, unzips the games, then registers them. See [[Register]] for what happens next.
 
 ---
 
 ## Preview / dry-run mode
 
-After the folder prompts, the script asks:
+Every run starts with this choice:
 
 ```
-  Run in PREVIEW mode first? No changes will be written -- this just shows
-  what AutoSync/Register would do. (Y/N)
+  [P] Preview (default) -- show what would change; no game or profile changes
+  [R] Run now -- back up UserProfiles first, then make the changes
+  [B] Back
 ```
 
-Answer **Y** to see exactly which games would extract (and why -- new, changed on NAS, etc.) and which would register, with **zero files written**. No backup is created, and the follow-up offers (LaunchBox direct integration/HyperSpin export, thumbnail download, GPU fix) are skipped since there's nothing yet to act on.
+A preview shows which games would be unzipped and why (new, changed ZIP, and so on). It writes nothing: no backup, no folders, no profiles.
 
-To always preview without being asked, pass `-DryRun` on the command line. Combine with `-Unattended` to preview a scheduled run with no prompts at all.
-
-When the preview finishes, the script confirms nothing was changed and asks whether you'd like to perform the operation for real -- answer **Y** to immediately re-run the same mode for real (a fresh scan, not a replay of the preview, since anything could have changed since it ran; no menu, no preview prompt shown again), or **N** to return to the menu without changing anything.
+When the preview ends, you are asked if you want to make the changes for real. Answer `Y` and TeknoParrot Manager scans again first, so nothing is out of date. Answer `N` and nothing changes.
 
 ---
 
-## Game selection menu
+## What AutoSync does to games you already unzipped
 
-After entering your folders the script scans both sources, filters out games already extracted, and shows a **combined list**. When a supplementary library is configured, entries from it are marked `[+]` and the header shows per-source counts:
+- **ZIP did not change:** the game folder is left alone. Your saves and settings stay as they are. You see `Already extracted (ZIP unchanged)`.
+- **ZIP changed:** the game folder is replaced with the new one. Before that, every file in the old folder that is extra or different from the ZIP (saves, settings, ReShade files) is copied to `<your TeknoParrot folder>\TeknoParrotManager\Backups\AutoSyncReplaced\<game>_<date and time>\`.
+- **Those files cannot be saved, or no Backups folder is set up:** that game is not updated, and nothing is changed for it. You see `This game was not updated`. Other games continue. Fix the Backups folder or free some space, then run AutoSync again.
 
-```
-347 game(s) already extracted -- not shown.
-136 game(s) available to extract (104 collection, 32 supplementary [+]).
-```
+<details><summary>Details</summary>
 
-Then the selection menu:
+- A game is unzipped again if its ZIP changed, the folder is missing, or an earlier unzip was cut short (a `.extracting` marker file stays next to the folder until the unzip is finished).
+- Files whose names start with `!TeknoParrot Collection` (notes, changelog) are never unzipped.
+- A ZIP with unsafe file paths is refused before anything is written.
+- If two ZIPs in one run would write to the same game folder, only the first one is used.
+- The list of what was unzipped is kept in `TeknoParrot-Manager.syncstate.json` in your games folder.
+- In the overrides file (`TeknoParrot-Manager.overrides.json`, next to the script), `noSync` skips games and `onlySync` limits AutoSync to the games you list.
 
-| Key | Action |
+</details>
+
+---
+
+## Games folder rules
+
+Your games folder (also called the staging folder) must:
+
+- Be outside your TeknoParrot folder, outside the TeknoParrot Manager folder, and outside every ZIP folder.
+- Have enough free space. AutoSync warns you if the drive has less than about 1.5 times the size of your ZIPs, and asks before it goes on.
+
+A local drive is best, for example `D:\TeknoParrotGames`. A network drive is allowed. TeknoParrot Manager then measures its write speed, warns you if it is slow, and asks if you want to continue.
+
+On first setup TeknoParrot Manager suggests a safe folder. Press Enter to take it, or `B` to browse.
+
+---
+
+## Second ZIP folder (optional)
+
+If you keep some games apart from your main collection, you can add a second ZIP folder. AutoSync asks for it (`Path (or press Enter to skip)`) until you set one. Point it directly at the folder with the `.zip` files. Both folders are shown in one list, and games from the second one are marked `[+]`. A game that is in both folders is listed once.
+
+Both folders unzip into the same games folder. If the second folder overlaps the games folder, or is inside your TeknoParrot folder, AutoSync skips it and says why.
+
+To change or remove a folder, answer `N` to `Use these settings?` when TeknoParrot Manager starts, then run AutoSync again.
+
+---
+
+## Choosing games
+
+AutoSync hides games that are already unzipped and shows how many are left. Then it asks you to choose:
+
+| Key | What it does |
 |---|---|
-| A | All unextracted games -- extract everything not yet on disk |
-| L | Browse A-Z paginated list, pick by number |
-| S | Search by keyword, pick by number |
-| D | Done -- proceed with current selection |
+| `A` | All games that are not unzipped yet |
+| `L` | Browse the list (A to Z, 20 at a time) |
+| `S` | Search by part of a name |
+| `D` | Done -- go on with the games you picked |
+| `B` | Back -- cancel, nothing is changed |
 
-**A vs D with empty queue:** Pressing **A** extracts every unextracted game from both sources. Pressing **D** with nothing in the queue extracts **zero games** -- it skips that source entirely. If you select games from the main collection but nothing from supplementary, supplementary extraction is skipped. The header always shows how many games are queued.
-
-You can switch freely between Browse (L) and Search (S) to build up a queue across multiple selections before pressing D.
-
-### Browse (L)
-
-Shows unextracted games in alphabetical order, 20 at a time. Supplementary titles are marked `[+]`. Commands:
-
-| Key | Action |
-|---|---|
-| Numbers or ranges | `1,3,5-7` -- add games to the queue |
-| N | Next page |
-| P | Previous page |
-| B | Back to selection menu |
-| D | Done -- start extracting |
-
-Games already queued are marked with `*`.
-
-### Search (S)
-
-Type any part of a game name. Matching unextracted games are shown numbered (supplementary marked `[+]`). Type numbers or ranges to add them to the queue. Type `back` to return to the menu or `done` to finish.
+`D` with nothing picked does nothing (`No games are queued`). In the list, type numbers or ranges such as `1,3,5-7`; `N` and `P` change page. Picked games show a `*`.
 
 ---
 
-## Extraction behaviour
+## Progress and interrupted unzips
 
-A real-time progress bar shows file count and percentage during each game's extraction.
-
-
-
-- **Naming:** Extraction folders use the raw ZIP filename, matching the collection's naming convention. If a game was previously extracted under an older naming convention (spaces vs no spaces between bracket groups), the script recognises the existing folder and does not create a duplicate.
-
-- **Metadata ZIPs:** Files whose name starts with `!TeknoParrot Collection` (changelog, readme, game notes) are always skipped.
-
-- **Interrupted extractions:** If an extraction is cut short (Ctrl+C, power loss, disk error), a `.extracting` sentinel file is placed next to the game folder at the start and removed only on success. If the sentinel is found on the next run, the incomplete folder is detected and re-extracted from scratch automatically.
+A progress bar shows each game while it unzips. If a run stops in the middle (power loss, disk error, Ctrl+C), the next run notices and unzips that game again from the start.
 
 ---
 
-## After extraction
+## RetroBat / Batocera folder names
 
-AutoSync proceeds directly into registration. See [[Register]] for everything that happens during and after registration.
+During first setup you are asked `Use RetroBat folder naming? (Y/N, default N)`. With `Y`, new game folders are named `GameName.teknoparrot`. Folders you already have are recognized (including `.parrot` and `.game` endings) and are not unzipped a second time.
+
+<details><summary>Details</summary>
+
+To decide that a ZIP is already unzipped, AutoSync tries these in order: the exact or cleaned-up folder name, the RetroBat endings, the game code from the Eggman DAT list or an existing profile, known short names (Raw Thrills games and other games with path limits), and finally a match on name with date, version and region ignored. This only stops duplicate unzipping. It never deletes, renames or moves a folder.
+
+</details>
 
 ---
 
-## RetroBat / Batocera naming
+## After unzipping
 
-If RetroBat mode is enabled (set during [[Setup]]), games are extracted as `GameName.teknoparrot` instead of `GameName`. The script also recognises `.parrot` and `.game` suffixes for existing folders.
+AutoSync goes straight on to registration. See [[Register]].
 
-To switch an existing library to RetroBat naming:
-1. Press N at the "Use these settings?" prompt so the RetroBat question appears.
-2. Answer Y.
-3. Delete `TeknoParrot-Manager.syncstate.json` from your staging folder to force re-extraction.
-4. Re-run -- games are re-extracted with `.teknoparrot` folder names.
+When new games were unzipped, you are asked `Choice (N/A/B)`. `N` (the default) checks only the new games and skips the whole-library steps. `A` goes on to the repair, pictures and controls steps for all your games. `B` goes back to the menu.
 
-Old folders are never deleted automatically.
-
-## Readiness handoff
-
-The ACTION REQUIRED summary reports controls readiness separately from
-registration, launch observation, and TeknoParrot wizard state. A registered
-or successfully launched game can still be **Missing**, **Not verified**,
-**Unsupported**, or **Unknown** for controls. When that happens, open
-TeknoParrot controls configuration and map/test controls before treating the
-game as ready. TPM does not turn registration, launch success, wizard
-completion, bound counts, or stored device references into verified controls.
-
-The controls status file is a propagation inventory, not verification evidence.
-TPM does not write mappings as part of this readiness handoff.
+At the end, the ACTION REQUIRED list tells you if a game's controls are missing, not verified, unsupported or unknown. A game can be registered and still need its controls set up. Open TeknoParrot's controls screen, map the controls and test them before you call the game ready. TeknoParrot Manager does not write any control mappings in this step. See [[Propagate Controls]] to copy controls from a game you already set up.

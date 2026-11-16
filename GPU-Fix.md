@@ -1,38 +1,42 @@
-# GPU Fix (Mode 7)
+# GPU Fix
 
-Many TeknoParrot games include optional per-vendor fix settings (AMD, NVIDIA, Intel) in their GameProfiles. Mode 7 auto-detects your GPU vendor via WMI and applies the correct fix flag to every registered game that has one.
-
----
-
-## When to use it
-
-Run mode 7 once after initial setup, and again any time you change or update your GPU. It is safe to re-run as many times as needed.
+Some TeknoParrot games have a setting that fixes problems on one kind of graphics card (AMD, NVIDIA or Intel). GPU fix finds your graphics card and sets the right value in every registered game that has this setting. It is main menu item 7, **GPU fix setup**.
 
 ---
 
-## How it works
+## Quick steps
 
-1. Detects your GPU vendor (AMD / NVIDIA / Intel) via Windows WMI.
-2. Scans TeknoParrot's `GameProfiles` folder at runtime for fix-related fields:
-   - Boolean AMD fields: `EnableAmdFix`, `AMDCrashFix`, `AMDFix`
-   - Dropdown GPU fields: `GPU Fix`
-3. For each registered UserProfile that has a matching field, sets the correct value for your vendor and leaves the others at their default.
-4. Reports: Vendor detected / Updated / Unchanged / Errors.
+1. Start TeknoParrot Manager. At `Enter 1-17:` type `7` and press Enter.
+2. Wait. Setup finds your graphics card and updates the games that have the setting.
+3. Read the result. It says how many games were updated and how many already had the fix.
 
-Because GameProfiles are scanned at runtime, newly added games are always covered automatically -- no script update is needed when TeknoParrot adds new titles.
+If TeknoParrot Manager cannot tell which graphics card you have, it asks: `Which graphics card do you have? Type AMD, NVIDIA or Intel`. Press Enter to cancel. No game is changed if you cancel.
 
 ---
 
-## Running it
+## When to run it
 
-Choose **mode 7** from the main menu, or answer Y when prompted at the end of any normal registration run.
+Run it once after your first setup. Run it again whenever you change your graphics card. It is safe to run as often as you like. A game that already has the right value is left alone.
 
 ---
 
-## Notes
+## Good to know
 
-- Only UserProfiles (registered games) are updated -- GameProfile templates are never modified.
-- Games that do not have a GPU fix field in their profile are silently skipped.
-- If a game already has the correct value, it is counted as Unchanged and left alone.
-- (v0.77+) A full UserProfiles backup is taken to `FullBackup\GpuFix_<timestamp>` before any field is written, the same safety net used by Crosshair setup's cursor-hide option.
-- (v0.94+) Not sure if you're missing any? Mode 10 (Library health check) reports which registered games are eligible for a GPU fix but don't have it applied yet, read-only, without changing anything.
+- Only your registered games are changed. TeknoParrot's own game templates are never touched.
+- Games with no graphics card setting are left alone. The result says how many (`No GPU fix exists for ...`).
+- Before it writes anything, TeknoParrot Manager saves a copy of your UserProfiles in the `FullBackup` folder (a folder starting with `GpuFix_`). To undo, use [[Restore Backup]].
+- The fix only changes saved settings. It does not start the game, so it cannot prove the game now runs well. Start a game to try it.
+- New games TeknoParrot adds later are covered automatically.
+- If some games are skipped (for example their drive is not plugged in), the result screen says so. Press `D` for the reason, `H` to open [[Health Check]] and fix saved paths, or `R` to run it again.
+- [[Health Check]] shows which registered games could use the fix but do not have it yet. It changes nothing.
+
+<details>
+<summary>Details: how it works</summary>
+
+1. The graphics card is read from Windows (WMI). A name with AMD or Radeon is AMD, with NVIDIA, GeForce, RTX or GTX is NVIDIA, with Intel is Intel. With more than one card, the one with the most memory is used.
+2. TeknoParrot's `GameProfiles` folder is scanned each time for fix settings: the yes/no fields `EnableAmdFix`, `AMDCrashFix` and `AMDFix` (and similar AMD fields), and drop-down fields such as `GPU Fix` that offer AMD, NVIDIA or Intel choices.
+3. For each registered game with such a field, the value for your card is set.
+
+At the end of a normal run you may also be asked `Apply now?` for GPU fix. Answering yes does the same thing.
+
+</details>

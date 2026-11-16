@@ -18,15 +18,26 @@
 - [[GPU Fix]] (7)
 - [[FFB Setup]] (8)
 - [[BepInEx]] (9)
+- [[Region Setup]] (10)
+
+**Game Requirements**
+- [[Postgres Setup]] (11)
+- [[Required Game Patches]] (12)
+- [[Game Startup Files]]
 
 **Maintenance and Recovery**
-- [[Health Check]] (10)
-- [[Restore Backup]] (11)
-- [[Postgres Setup]] (12)
+- [[Health Check]] (13)
+- [[Restore Backup]] (14)
+- [[Reset and Restore]]
 
 **Application**
-- [[Check for Updates]] (13)
-- [[Quick Start#Send a support package]] (14)
+- [[Check for Updates]] (15)
+- [[Support Package]] (16)
+
+**More**
+- [[LaunchBox Integration]]
+- [[CPS3 First-Boot Files]]
+- [[Registration Ledger]]
 
 **Reference**
 - [[Troubleshooting]]

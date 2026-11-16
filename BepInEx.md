@@ -1,46 +1,47 @@
-# BepInEx Setup and Update (Mode 9)
+# BepInEx
 
-[BepInEx](https://docs.bepinex.dev) is a third-party Unity plugin/modding framework -- not part of TeknoParrot itself. A handful of TeknoParrot games need a community plugin running on top of BepInEx to get controls or fixes working.
+[BepInEx](https://docs.bepinex.dev) is an add-on framework that some games need before a community plugin can work (for example for controls or fixes). It is not part of TeknoParrot. Most games do not need it. It is main menu item 9, **BepInEx setup**.
 
-Mode 9 shows a **live-fetched** example list each time you open it (checked against the eggmansworld.github.io compatibility data), so it keeps tracking new games as they're added upstream instead of going stale. As of this writing the list includes Family Guy Bowling, Mars Sortie, NERF Arcade, Rainbow BomberGirl, Super Bikes 3, and TMNT, but check the menu itself for the current list.
-
----
-
-## What mode 9 does (and does not do)
-
-Mode 9 offers a **user-approved install, update, or repair-reset** for selected games. It does not silently install BepInEx into every game.
-
-For each selected game, TPM validates the game executable and chooses the matching stable package:
-
-- **x64** package for a validated 64-bit executable
-- **x86** package for a validated 32-bit executable
-- stable releases only -- never a pre-release or beta build
-
-If BepInEx is not installed, you can approve a fresh install. If an existing tree is incomplete, broken, or the wrong architecture, TPM can offer a repair/reset. A healthy existing install can be updated when a newer stable release is available.
-
-Every approved change validates the download, backs up the fixed BepInEx tree, and rolls back a failed promotion. If validation, backup, extraction, promotion, or rollback cannot be completed, TPM reports the failure truthfully and does not claim that the game was repaired.
-
-## Unsafe game-root refusal
-
-Mode 9 fails closed before release discovery, download, backup, or writes when
-a game's configured root is outside the approved games root, contains a
-junction or symlink, or cannot be verified safely. TPM explains the reason and
-the corrective action: review the game profile path, move the game under the
-configured games root, or remove the reparse point. No BepInEx download or
-write is attempted for that game. Run mode 9 again after correcting the root.
+TeknoParrot Manager installs or updates BepInEx only after you approve. It has no remove option.
 
 ---
 
-## Troubleshooting and manual reset
+## Quick steps
 
-Official troubleshooting guide: https://docs.bepinex.dev/articles/user_guide/troubleshooting.html
+1. Start TeknoParrot Manager. At `Enter 1-17:` type `9` and press Enter.
+2. The screen shows a few known examples of games that need BepInEx. The list comes from the TeknoParrot compatibility data (eggmansworld.github.io), so it stays current. Check the screen for the latest list.
+3. If some games have no BepInEx, you see `{n} game(s) do not have BepInEx. Only a few games need it, so they are left alone unless you pick them.` Pick a game from the list only if that game needs it. Press `B` when you are done picking.
+4. You see the games that need an install or update, one per line, like `Game Name: Not installed -> <version> (x64)`.
+5. At `[Y] Install/update  [B] Back  [N] Cancel`, press `Y` to go ahead. `B` (the default) goes back and `N` cancels. Nothing is changed until you press `Y`.
+6. Wait for the result. After a normal finish, press Enter to go back to the menu.
 
-To cleanly uninstall BepInEx from a game folder by hand (for example, to start fresh after a problem), delete these from the game's folder:
+---
 
-- `doorstop_config.ini`
-- `winhttp.dll`
-- `.doorstop_version`
-- `changelog.txt`
-- the `BepInEx` folder
+## What it does
 
-This fully reverts the game to vanilla — nothing else is touched.
+- It picks the matching **stable** BepInEx for each game: the 64-bit package for a 64-bit game, the 32-bit package for a 32-bit game. It never uses a beta or pre-release. A game whose type cannot be read is left alone.
+- A game with a damaged or incomplete BepInEx shows as `Broken (...)`. Pressing `Y` installs the stable package over it, with the same backup and rollback.
+- A healthy BepInEx is updated only if a newer stable release is out. Up to date games are left alone.
+- There is no repair-reset and no removal choice.
+- If a game's folder is outside your games folder, or contains a link (junction or symlink), that game is skipped before anything is downloaded or written. The screen tells you what to fix. Then run menu 9 again.
+
+If something goes wrong, the failure screen offers `R` to try again, `D` for details and `B` to go back. If it says the rollback could not be verified, do not retry. Keep the files it names and have the game folder checked first.
+
+<details>
+<summary>Details: backup and rollback</summary>
+
+Before it changes a game, TeknoParrot Manager copies that game's `BepInEx` folder, `doorstop_config.ini`, `winhttp.dll`, `.doorstop_version` and `changelog.txt` into a folder named `BepInEx_Backup_<id>` inside the game folder, and checks the copy. After the update is checked, the backup folder is removed. It stays only if the update failed or the cleanup could not finish.
+
+If the update fails, TeknoParrot Manager puts back only what it changed itself. Anything it cannot prove it made (for example a file you edited meanwhile) is left as it is.
+
+</details>
+
+---
+
+## Troubleshooting and manual removal
+
+The official guide: https://docs.bepinex.dev/articles/user_guide/troubleshooting.html
+
+If you remove BepInEx by hand, first copy the game's `BepInEx` folder somewhere safe, because it holds your plugins and settings. Then delete `doorstop_config.ini`, `winhttp.dll`, `.doorstop_version`, `changelog.txt` and the `BepInEx` folder from the game's folder.
+
+[[Health Check]] shows how many registered games have BepInEx installed.

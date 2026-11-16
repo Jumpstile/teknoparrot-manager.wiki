@@ -1,41 +1,228 @@
 # Changelog
 
-Full version history is maintained in `TeknoParrot-Manager-CHANGELOG.txt`, included in every release ZIP and in the [repository](https://github.com/Jumpstile/teknoparrot-manager/blob/main/TeknoParrot-Manager-CHANGELOG.txt).
+Full version history is kept in `TeknoParrot-Manager-CHANGELOG.txt`. It comes in every release ZIP and is in the [repository](https://github.com/Jumpstile/teknoparrot-manager/blob/main/TeknoParrot-Manager-CHANGELOG.txt).
 
-**Note:** this wiki page has a gap between v0.99.32 and v0.99.41 -- see the linked `TeknoParrot-Manager-CHANGELOG.txt` for the full, authoritative history in the meantime.
-Current release state: v1.0 RC7 is the current published release.
-RC8 is the candidate under review and is not published. Final v1.0 is
-unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
+RC8.1 is the latest published version: https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC8.1. RC8.1 is the interim build for testers and the first version that can update itself in place. RC8 was a tester build and was never published.
+The previous published release was v1.0 RC7. RC4, RC5 and RC6 are historical; RC4 is superseded. The final v1.0 RC9 comes later.
+
+**Note:** this page has a gap between v0.99.32 and v0.99.41. See `TeknoParrot-Manager-CHANGELOG.txt` for the full history.
 
 ---
 
-## v1.0 RC8 (candidate, not published) -- runtime recovery and release-integrity preparation
+## v1.0 RC8.1 (changes since RC7)
 
-- RC7 remains the current published release; RC8 has no public tag or release
-  asset, and final Version 1.0 remains unpublished.
-- Eggman updates protect a DAT under the TeknoParrot root and can offer a safe
-  configured primary ZIP/source folder as the explicit destination.
-- Mode 9 offers user-approved BepInEx install, update, or repair-reset for
-  selected games, using a stable x64/x86 package matched to the validated game
-  executable, with backup and rollback protection.
-- ReShade and dgVoodoo2 support official automatic downloads plus validated
-  advanced fallback paths; trust, digest, extraction, and promotion failures
-  remain fail-closed.
-- PostgreSQL recovery can request Administrator privileges when the saved
-  password is unusable and changes only the role password after verified
-  recovery backups and authentication checks.
-- Create Support Package gathers selected TPM, TeknoParrot, and game
-  diagnostics into a redacted ZIP. It excludes game payloads, credentials,
-  profiles, and arbitrary folders; missing or unsafe diagnostics are recorded
-  instead of silently included.
-- TPM STATUS reports structured workflow steps and uses safe cursor or
-  append-only fallbacks without changing redirected runs.
-- Certification captures and guards exact branch, commit, upstream, ref, and
-  reflog identity through publication/finalization.
-- Release packaging requires exact source/package identity and a completed #290
-  repository and live-wiki freshness audit.
+### Updates
+- Check for Updates installs the whole release (scripts, data and tools),
+  not only the main script. It downloads the update and checks it with
+  SHA-256, looks inside the ZIP first, backs up every file it replaces,
+  installs it and checks it. If anything goes wrong, every file is put
+  back. It says so when there is not enough free space. Your own files
+  and older files the release no longer has are never deleted. Then you
+  start TeknoParrot Manager again yourself.
+- Older builds cannot do this. Install RC8.1 by hand once: download the ZIP from the Releases page and extract it over
+  your old folder.
+- A ZIP without the script, or a CPS3 ZIP that cannot be read, is
+  refused. If the Eggman page has no DAT file, it says so.
+- The updater says the old version was put back only when it checked that
+  it was. Sync-And-Run says so when it could not check for updates. The
+  update check works from another folder with a relative script path.
 
-## v1.0 RC7 (2026-08-22) -- published release candidate
+### Screens and messages
+- The first question asks for your TeknoParrot folder. Type it, press B
+  to browse or press Q to quit. Closing the browse window without
+  choosing asks the question again. A folder without TeknoParrotUi.exe is
+  explained in plain words and asked again.
+- When TeknoParrot's own first-time setup is not finished, the Action
+  Required list says so once, with the path to TeknoParrotUi.exe and the
+  steps left: choose the DAT file, scan for games, set up controls.
+- Result screens are short and use plain words. File names, folders and
+  codes are under Details (press D) and in the log.
+- Progress bars look like bars, change color as they fill, show finished
+  counts and no longer wrap in a narrow window. A long quiet wait says
+  "still working". A step that failed ends red.
+- The console is not resized inside Windows Terminal. Start-up does not
+  wait for a key press about your custom rules. Q closes the program. The
+  main menu works in a very short window.
+- Saying N to "Tidy up now?" leaves your settings as they were and does
+  not block the next start. An older report beside the script is left
+  where it is when a newer one exists.
+- The guides were rewritten for a first-time user and match the real
+  screens. The two launcher files (.bat) say where the log file is. All
+  screens, guides and notes use American English spelling.
+- Folder prompts accept a path pasted with quotes and a whole drive such as
+  D:\. Canceling the staging-folder picker asks again. Back in Reset and
+  Restore returns to its menu.
+
+### Games and folders
+- AutoSync leaves a game folder alone when its ZIP did not change, so
+  saves and settings you made are not replaced. When a changed ZIP does
+  replace a folder, every file in it that is extra or different from the
+  ZIP is first copied to Backups\AutoSyncReplaced. If those files cannot
+  be saved, or no Backups folder is set up, that game is not updated and
+  nothing is changed for it.
+- AutoSync only extracts the ZIPs named in onlySync. The ZIP picker lists
+  and extracts a game once when both source folders hold it.
+- A familyOverride in the overrides file also applies to the games
+  controls are copied from, so a game set to "spinner" finds a reference
+  game instead of "no usable reference game".
+- Games in very long folder paths (over 259 characters) are found, read
+  and configured everywhere. Installing add-ons into one says the path is
+  too long and changes nothing.
+- A game whose 32-bit or 64-bit type cannot be read is not counted as
+  ready, and force feedback does not give it a 64-bit plugin.
+- ReShade works with 64-bit games only. 32-bit games are skipped and the
+  guides do not ask for a 32-bit ReShade file. ReShade does not show its
+  welcome window, counters or messages when a game starts.
+- Registering games and repairing paths keep a second executable path that
+  points at a file that exists. A manual path repair checks its safety
+  copy first and leaves a profile TeknoParrot changed meanwhile alone.
+  If saving a profile fails after Windows removed the old file, the new
+  file is kept and the message says where it is.
+- Region setup (main menu item 10) sets the region of your games. After
+  new games are registered you are also asked once which region to use.
+  Only regions the games really offer are listed. A game never gets a
+  region it does not have, and a region you chose before is kept unless
+  you change it in Region setup. You can pick all games or some, and go
+  back to the automatic region. A restore point is saved first.
+- Missing startup files (firmware for PCSX2x6 games, four files for
+  Chihiro games, PlayStation 3 firmware for RPCS3 games) are found before
+  you start, and the screen says which games will not start. Files from
+  your own collection are copied after a check against the Eggman DAT
+  list; the PlayStation 3 firmware is installed from the firmware file in
+  your collection. Nothing is downloaded or supplied. Optional CPS3
+  first-boot files are copied only when the whole set matches. Play!
+  games are checked for their own settings file.
+- Required game patches can be up to 512 MB, can be 7z or RAR files when
+  7-Zip is installed, and work on long paths. Free space is checked first.
+  You are asked only for the ZIP of the game version you have. AMD and
+  NVIDIA patches work with an extra Windows display adapter. With two real
+  graphics cards you are asked once which one the game uses. Undo works
+  with a trailing backslash and ignores the version you never installed.
+- Game notes (what each game needs: firmware, BepInEx, administrator,
+  setup program) and the LaunchBox import file are saved in the Reports
+  folder. If notes cannot be saved, you are told.
+- A saved DAT list is kept when an old DAT path is left in the overrides
+  file. A DAT file set only there is used and the start-up question is
+  skipped. Canceling the DAT save window downloads nothing. Two ZIP
+  folders, one inside the other, do not block the DAT download.
+- With two TeknoParrot folders on one PC, your settings are found and the
+  "copy from another TeknoParrot folder" step finds both.
+
+### ReShade, dgVoodoo2, force feedback and crosshairs
+- ReShade has 25 approved effects and 17 profiles for arcade play: Original,
+  11 CRT looks and 5 other looks. Each has a short description and a rough
+  light, medium or heavy cost. The preview shows approximations. Its
+  drop-down follows the numbered list, and a choice is only used when you
+  confirm it.
+- You can change the ReShade look at any time and undo it for one game or
+  all games. If a game also uses TeknoParrot's own CRT look, you are asked
+  whether to keep it (the default) or turn it off for that game.
+- The ReShade result names each game that is left alone, and why, under
+  Details. A game with only a leftover ReShade.ini can be replaced; the
+  old file is copied first so you can undo it. Removal says so when the
+  undo copy could not be finished.
+- dgVoodoo2 copies the dgVoodoo.conf from your dgVoodoo2 folder to each
+  game that has none. A game's own file stays, and a per-game preset wins.
+- Force feedback setup keeps a plugin it just installed and updates one
+  you installed earlier through TeknoParrot Manager. A file that is not
+  ours is never overwritten.
+- Crosshairs for ElfLdr2 go only into the real loader folder. Every
+  skipped game is named with the reason, and a skipped game does not make
+  a finished setup say "was not completed". The PCSX2 first-run question is
+  asked once. The force feedback count never goes over the number of games.
+- When GitHub answers but a download is missing, the screens say that and
+  do not blame your internet.
+
+### PostgreSQL setup and restore
+- When setup stops, it says what happened to your data: put back and
+  checked, or could not be checked. After a repair that stopped part way
+  it says some things may have changed and points to View Log. A failed
+  install says whether the Windows installer had already run. A rollback
+  removes only a database made in that run.
+- Password prompts can be left by pressing Enter.
+- Setup keeps a note about databases it is building. If the PC stops in
+  the middle, the next setup removes only the half-built database and
+  builds it again.
+- Every game database is made ready during setup and tested with the
+  game's own settings: it must connect and hold its tables. Nothing is
+  left for TeknoParrot to create when you first start a game. A game
+  with no starting database file (pg_backup) cannot be made ready: it
+  is left out and named, and every other game is still set up.
+- A game with several identical backup files gets its database from the
+  newest one, in setup and in the [I] rebuild. The confirm screen, Details
+  and the log say which file was used. If it does not restore, setup stops
+  and puts everything back. A backup with no ".backup" ending works, and
+  notes such as readme.txt are never used as a backup.
+- A backup that is cut short is never offered for restore. Five known
+  warnings at the end of a game backup do not undo setup; Details name
+  the links between tables that could not be made.
+- Setup names each game profile that needs a fix and never writes over a
+  profile saved while it ran. It asks before touching a game that points
+  at another server, port or user. Choosing K leaves that profile alone.
+- Before the Windows permission box, you are told to approve it with an
+  administrator account of this PC. If it fails twice, "Try again" stops
+  and says why.
+- PostgreSQL tools have time limits, so a stuck tool counts as failed. A
+  short password such as "1" works. A failed check does not reset the
+  password. Capital letters in database names work.
+- Two TeknoParrot Manager windows cannot change PostgreSQL at once, and a
+  database made by another window is not removed. A database just created
+  is not counted as "Already set up".
+- A restore keeps the database's text encoding when it is known. A backup
+  that is only locked says "could not be read, try again".
+
+### Backups and undo
+- Restore points are made at start-up. A Reset and Restore menu keeps
+  working after TeknoParrot is moved, and Restore all brings back
+  TeknoParrot Manager's own settings, even after the tidy-up moved them.
+- LaunchBox: games can be added directly. It asks first, waits for
+  LaunchBox to close (it never closes it) and saves a checked copy of each
+  file before writing. Restore lists UserProfiles, Postgres and LaunchBox
+  backups, and a backup from another folder needs its own confirmation.
+  Restore backup does not list the copies made when ReShade is removed.
+- PostgreSQL recovery files are private to your Windows account. Older
+  recovery folders move into TeknoParrotManager\Backups.
+- BepInEx installs and updates keep a verified backup and roll back only
+  what TeknoParrot Manager made. An update that could not remove its
+  temporary files is shown as finished, with a note. A finished game mod
+  update leaves no spare copy in the game folder.
+- If the registration record cannot be read, the file is left as it is and
+  you are told. AutoSync only calls its profile backup complete when it
+  matches your live profiles. A short registration list is saved in its
+  own file, and ACTION REQUIRED does not say a list was saved when none
+  was.
+
+### Library Health check
+- It says "Could not check" and asks for attention, instead of OK, when
+  it could not read the PostgreSQL service, the game profiles, the startup
+  files or a game, or did not look at an area. Games on a drive that is not
+  connected tell you to reconnect it. A game in a very long path counts as
+  not fully checked.
+- A damaged game profile is named as "could not be read" and gets no path
+  repair. It does not stop the LaunchBox preview or add for other games.
+  A path with characters Windows does not allow is named "not a valid
+  path". Paths with spaces around them are read correctly.
+- Choosing ReShade in the check starts ReShade setup.
+
+### Support package
+- Create Support Package makes one cleaned ZIP that leaves out game
+  programs and passwords. Folder names with spaces are hidden.
+- A package with missing information says "partial" and names what is
+  missing. An empty log file is not called a failure. It keeps the newest
+  part of a main log over 5 MB, lists each game's real controls and
+  counts a profile snapshot only if it is inside. A complete ZIP that
+  left a temporary folder behind says it is ready to send and names the
+  folder under Details.
+
+### Other
+- Missing startup files are not listed under ACTION REQUIRED after they
+  were copied. The run recap counts a DAT list you picked at start-up.
+- Release packages hold only the files users need. On a slow PC, a late
+  drive check does not show a wrong "could not tell" warning.
+
+---
+
+## v1.0 RC7 (2026-08-22) -- published
 
 - Publication: v1.0 RC7 is published. Release archive:
   https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC7
@@ -44,10 +231,9 @@ unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
   verified SHA-256 is
   `45D14469CF750AC14B0F4113FB4117E2DA1C80F612C335D66B61C6E3FE5ABF84` and
   the size is 4,862,794 bytes.
-- Release visibility: RC7 is a release candidate by product/version naming,
-  but it is not hidden from GitHub's front-page Releases panel. The GitHub
-  prerelease flag is not used when it would prevent RC visibility; RC7 is the
-  repository's latest surfaced release. Final Version 1.0 remains unpublished.
+- Release visibility: RC7 was not hidden from GitHub's front-page Releases
+  panel. The GitHub prerelease flag was not used when it would have
+  prevented that.
 - Readiness: RC7 carries the read-only controls-readiness handoff and
   contract-backed missing-component warnings. When controls are Missing, Not
   verified, Unsupported, or Unknown, ACTION REQUIRED directs the user to open
@@ -55,8 +241,6 @@ unpublished. RC4, RC5, and RC6 are historical; RC4 is superseded.
   game as ready. Registration, launch observation, controls readiness, and verification
   remain separate.
 - Previous published release: v1.0 RC6 (historical).
-- RC8 is the candidate under review and is not published. Final v1.0 remains
-  unpublished.
 
 ---
 
@@ -70,11 +254,11 @@ feature and security details.
 ## v1.0 RC5 (2026-08-14) -- historical; RC4 packaging correction
 
 RC5 corrected the RC4 package dependency omission. RC4 is historical and
-superseded by later candidates.
+superseded by later releases.
 
 ---
 
-## v1.0 RC4 (2026-08-13) -- beginner clarity, Centipede Chaos coverage (historical; superseded by later candidates)
+## v1.0 RC4 (2026-08-13) -- beginner clarity, Centipede Chaos coverage (historical; superseded by later releases)
 
 - **Improvement (issue #222):** the Eggman dat, supplementary dat, and thumbnail download prompts now explain what the file is and confirm it never downloads game data, before asking whether to proceed. Added a "What TPM just did" recap to the end-of-run summary (ZIPs extracted, games registered, dat file action taken, thumbnail action, anything still needing manual attention). Added a first-run welcome screen (new installs only) framing that TPM organizes/extracts/registers/exports games but does not provide games or guarantee boot/fullscreen behavior.
 - **Fix (issue #130/#79):** TPM's internal GameProfile schema-drift diagnostic had a stale baseline flagging long-standing, widely-used profile fields as "unknown." Re-captured against the live upstream catalog. Also confirms Centipede Chaos is fully supported through TPM's existing generic profile-parsing, matching, and export logic.
@@ -106,7 +290,7 @@ Release-hardening pass on top of RC2: thumbnail downloads, update-check version 
 
 ## v1.0 RC1 (2026-07-03)
 
-Promoted to Release Candidate 1 for the upcoming 1.0 release. No new functional changes beyond what's listed below -- this entry was originally written as v0.99.45 BETA; the content is unchanged, only the version identity was promoted following Documentation Certification, a Human Trust Audit, and full Behavioral/Recovery Certification.
+Promoted to RC1 for the upcoming 1.0 release. No new functional changes beyond what's listed below -- this entry was originally written as v0.99.45 BETA; the content is unchanged, only the version identity was promoted following Documentation Certification, a Human Trust Audit, and full Behavioral/Recovery Certification.
 
 - **Fix:** pcsx2x6 crosshair deployment now writes `P1.png`/`P2.png` to the official upstream location, `pcsx2x6\TeknoParrot\crosshairs\`, instead of the emulator folder root. Files already deployed at the old location are left in place, not deleted. (#79)
 - **Fix:** Check for Updates could report "Update installed successfully" without actually replacing the script if the destination file was briefly locked (for example by antivirus) at the moment of replacement. It now correctly reports failure and leaves the original script and its backup untouched. (#86)

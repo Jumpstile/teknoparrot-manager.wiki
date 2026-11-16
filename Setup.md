@@ -1,131 +1,75 @@
 # Setup
 
-Current published release: v1.0 RC7. RC8 is the candidate under review and is
-not published. Final v1.0 is unpublished. RC4 is historical and superseded.
-The first-time flow below applies to the published RC7 release; the recovery
-notes also describe the RC8 candidate behavior under review.
+How TeknoParrot Manager (TPM) is set up, where it keeps its files, and how to reset it. To run it the first time, start with [[Quick Start]].
 
-## Ownership boundaries
-
-TPM is an automation layer around TeknoParrot. TeknoParrot/TeknoParrotUI owns
-the emulator UI, GameProfiles, launch configuration, and launch behavior.
-LaunchBox and HyperSpin 2 own their frontend libraries. Windows owns drivers,
-permissions, services, display behavior, and devices. PostgreSQL owns its
-service and databases. Dolphin/Triforce and pcsx2x6 own their runtimes,
-firmware, and BIOS. BepInEx owns its plugin runtime. Eggman/RomVault owns its
-community DAT content. TPM does not provide game files, firmware, BIOS, or
-emulator runtimes.
-
-The setup model is backup first, preview/dry-run where offered, explicit
-approval, fail-closed validation, and restore/rollback when recovery is needed.
-Registration, launch observation, controls readiness, and verification remain
-separate.
-
-If something goes wrong on a first run, stop and keep the backup. Open
-[[Troubleshooting]] before retrying or changing files.
+If something goes wrong on a first run, stop and keep your backups. Read [[Troubleshooting]] before you try again.
 
 ---
-## Requirements
+
+## What you need
 
 - Windows 10 or 11
-- PowerShell 5.1 or later (built in to Windows -- no install needed)
-- TeknoParrot installed, with `TeknoParrotUi.exe` run at least once so it downloads its `GameProfiles` folder
-- Your games extracted into per-game subfolders, or as ZIP files for AutoSync to extract
+- PowerShell 5.1 or later (already part of Windows)
+- TeknoParrot installed, with `TeknoParrotUi.exe` opened at least once
+- Your games, as ZIP files for AutoSync to extract, or already extracted into one folder per game
+
+TPM does not install TeknoParrot and does not provide game files, firmware, or BIOS.
 
 ---
 
-## Running the script
+## First-time questions
 
-**Step 1.** Open PowerShell and navigate to the folder containing `TeknoParrot-Manager.ps1`:
+On the first run TPM asks a few things. Your answers are saved, so later runs only ask `Use these settings? (Y/N, D = show them)`.
 
-```
-cd "C:\path\to\TeknoParrot\Scripts"
-```
-
-**Step 2.** Run the script:
-
-```
-.\TeknoParrot-Manager.ps1
-```
-
-If blocked by execution policy, allow it for this session only:
-
-```
-powershell -ExecutionPolicy Bypass -File .\TeknoParrot-Manager.ps1
-```
-
-**Step 3.** The script auto-detects your TeknoParrot path (see below), then walks you through initial setup. On later runs, press Y to reuse saved settings.
-
----
-
-## Auto-detect TeknoParrot path
-
-On first run the script scans common install locations for `TeknoParrotUi.exe` before asking you to type a path:
-
-- Your LaunchBox Emulators folder under `%USERPROFILE%`
-- Drive roots: `C:\TeknoParrot`, `D:\TeknoParrot`, etc.
-- Drive roots with sub-paths: `\Games\TeknoParrot`, `\Emulators\TeknoParrot`
-- Program Files and Program Files (x86) on every mounted drive
-
-If exactly one install is found it is offered for confirmation. If multiple installs are found they are listed numbered so you can pick without typing. If nothing is found the manual prompt appears.
-
----
-
-## Initial configuration
-
-On first run you are prompted for:
-
-| Setting | Description |
+| Question | What it means |
 |---|---|
-| TeknoParrot root | Folder containing `TeknoParrotUi.exe` |
-| Mode | AutoSync (has ZIP source) or Register only (already extracted) |
-| ZIP source | (AutoSync only) Folder containing your game ZIPs (can be a NAS path) |
-| Staging folder | Local folder where games are extracted or already live |
-| RetroBat mode | Whether to use `.teknoparrot` folder naming for RetroBat/Batocera |
-| Dat file | Optional -- Eggman/RomVault dat for improved registration (see [[Register]]) |
-| ReShade DLL | Auto-detected from `ReShade\` subfolder next to the script |
-| dgVoodoo2 folder | Optional -- folder containing dgVoodoo2 DLLs (see [[dgVoodoo2]]) |
+| TeknoParrot folder | The folder that has `TeknoParrotUi.exe`. TPM looks for it and asks `Use this path? (Y/N)`. If it finds more than one, pick a number. If it finds none, it asks `Type the path of your TeknoParrot folder, the one with TeknoParrotUi.exe in it, or Q to quit (or type B to browse)`. Type the folder, type `B` to browse, or type `Q` to quit (nothing is changed). If you close the browse window without choosing, it asks again. If the folder does not exist, or has no `TeknoParrotUi.exe`, it tells you and asks again. |
+| Games folder (staging folder) | Where AutoSync puts extracted games, one folder per game. It must be outside TeknoParrot and outside your ZIP folder. |
+| Folder naming | `N` (default) names folders `GameName`. `Y` uses `GameName.teknoparrot` for RetroBat/Batocera. |
+| DAT list | Optional. A list of game names that helps TPM recognize games. Press `D` to download it, `B` to browse for one you have, or `N` to skip. |
+| Game ZIP folder | Asked when you first choose AutoSync. The folder that directly holds your `.zip` files. It can be a network folder. |
 
-Settings are saved to `TeknoParrot-Manager.config.json` next to the script. On later runs press Y to reuse them.
+<details>
+<summary>Details</summary>
 
-## Recovery and safe-destination guidance
+TPM looks for `TeknoParrotUi.exe` in common places: your LaunchBox Emulators folder, drive roots such as `C:\TeknoParrot`, folders such as `\Games\TeknoParrot` and `\Emulators\TeknoParrot`, and the Program Files folders on every drive.
 
-### Eggman DAT updates
-
-The current Eggman DAT remains readable when it is stored under the TeknoParrot
-root, but TPM will not overwrite that protected location. During an explicit
-update, TPM can offer the configured primary ZIP/source folder as a destination
-when it is reachable, canonical, non-reparse, and outside protected roots.
-The supplementary source is not selected automatically. If no safe destination
-exists, TPM tells you to configure a safe external folder and retry; it does
-not silently download or write.
-
-### PostgreSQL elevation
-
-If the saved PostgreSQL password is unusable and automatic recovery needs
-Administrator privileges, close TPM, right-click `TeknoParrot-Manager.bat` (or
-the PowerShell script), choose **Run as administrator**, and select mode 12
-again. The blocked step does not change PostgreSQL data or profiles.
-
-### BepInEx unsafe roots
-
-Mode 9 refuses a game whose configured root is outside the approved games root,
-contains a junction or symlink, or cannot be verified safely. Review the game
-profile path, move the game under the configured games root, or remove the
-reparse point, then run mode 9 again. No BepInEx download or write is attempted
-for the refused game.
+</details>
 
 ---
 
-## Configuration file
+## Where TPM keeps its files
 
-`TeknoParrot-Manager.config.json` stores your saved settings. You can edit it directly with any text editor. Delete it to be prompted for all settings again on the next run.
+TPM keeps its own files in a `TeknoParrotManager` folder inside your TeknoParrot folder:
+
+| Folder | What is in it |
+|---|---|
+| `TeknoParrotManager\State\` | Your saved settings: `TeknoParrot-Manager.config.json` |
+| `TeknoParrotManager\Logs\` | The log: `TeknoParrot-Manager.log` |
+| `TeknoParrotManager\Reports\` | Reports from each run, such as `TeknoParrot-Manager-controls.txt`, `TeknoParrot-Manager-ActionItems.txt`, and `TeknoParrot-LaunchBox-Import.xml` |
+| `TeknoParrotManager\SupportPackages\` | The ZIP files made by **16) Create Support Package**. See [[Support Package]]. |
+| `TeknoParrotManager\Backups\` | Safety copies, such as `AutoSyncReplaced` and the PostgreSQL backups |
+| `TeknoParrotManager\Assets\` | Your own add-on files (see below) |
+
+Your UserProfiles are backed up inside TeknoParrot, in `UserProfiles\FullBackup\`. See [[Restore Backup]].
+
+The AutoSync record `TeknoParrot-Manager.syncstate.json` is in your games (staging) folder. The overrides file `TeknoParrot-Manager.overrides.json` is next to the script.
+
+On start-up TPM can offer `Tidy up now?` to move older files from beside the script into the folders above. Answer `N` and nothing moves and your settings stay as they were.
+
+### Add-on files in Assets
+
+- `Assets\ReShade\`: your own ReShade DLLs. A `ReShade\` folder beside the script is still found if you skip the tidy-up. See [[ReShade]].
+- `Assets\dgVoodoo2\`: your dgVoodoo2 files. TPM saves its own download here too. A `dgVoodoo2\` folder beside the script is still found. See [[dgVoodoo2]].
+- `Assets\ReShadePresets\`, `Assets\dgVoodoo2Presets\`, and `Assets\CustomThumbnails\`: per-game presets and custom thumbnails.
+
+Crosshairs stay in the script folder.
 
 ---
 
 ## Overrides file
 
-`TeknoParrot-Manager.overrides.json` is created empty on first run. It lets you fine-tune individual games:
+`TeknoParrot-Manager.overrides.json` is created with empty values on the first run. Use it to fine-tune single games:
 
 ```json
 {
@@ -139,52 +83,32 @@ for the refused game.
 }
 ```
 
-| Key | Description |
+| Key | What it does |
 |---|---|
-| `noSync` | ZIP base names to always skip during extraction |
-| `onlySync` | Whitelist -- only extract these ZIPs (bypasses interactive picker) |
-| `noPropagate` | Profile codes to leave untouched during control propagation |
-| `forceArchetype` | Pin a game to copy controls from a specific reference game |
-| `familyOverride` | Override the auto-detected control family for a game |
-| `canonicalArchetype` | The one reference game per control family whose Input API is treated as correct -- every other reference game in that family gets its Input API corrected to match it |
-| `datFile` | Full path to a dat file -- overrides the setup-configured path |
+| `noSync` | ZIP names AutoSync always skips |
+| `onlySync` | AutoSync extracts only these ZIPs |
+| `noPropagate` | Games whose controls are never changed when copying controls |
+| `forceArchetype` | Copy controls to a game from one named reference game |
+| `familyOverride` | Set a game's control type. Values: `button`, `driving`, `lightgun`, `trackball`, `analog`, `spinner` |
+| `canonicalArchetype` | The one reference game per control type whose Input API counts as correct |
+| `datFile` | Full path to a DAT file |
 
-All keys are optional. Bad or missing entries are ignored safely.
+All keys are optional.
 
 ---
 
 ## Resetting
 
-| What to reset | How |
+| To reset | Do this |
 |---|---|
-| All saved settings | Delete `TeknoParrot-Manager.config.json` |
-| Re-extract all ZIPs | Delete `TeknoParrot-Manager.syncstate.json` from your staging folder |
-| Re-register one game | Delete that game's `.xml` from `UserProfiles\`, then re-run |
+| Your saved settings | At `Use these settings?` press `N`, or delete `TeknoParrotManager\State\TeknoParrot-Manager.config.json` |
+| AutoSync's record of extracted games | Delete `TeknoParrot-Manager.syncstate.json` from your games folder |
+| One game's profile | Back up its `.xml` from `UserProfiles\`, delete it, then register again |
+
+To put games back from a restore point, use [[Reset and Restore]] instead.
 
 ---
 
-## Unattended / scheduled mode
+## Unattended runs
 
-Run with `-Unattended` to skip all prompts:
-
-```
-.\TeknoParrot-Manager.ps1 -Unattended
-```
-
-Requires saved settings (run once interactively first). Designed for Windows Task Scheduler. See [[Register]] for scheduling instructions.
-
----
-
-## Files created by the script
-
-| File | Description |
-|---|---|
-| `TeknoParrot-Manager.config.json` | Saved settings |
-| `TeknoParrot-Manager.overrides.json` | Per-game overrides |
-| `TeknoParrot-Manager.log` | Log of every run; includes a download audit trail (source/filename/version/SHA256) for fetched binaries |
-| `TeknoParrot-Manager.syncstate.json` | Tracks extracted ZIPs (in staging folder) |
-| `TeknoParrot-Manager-controls.txt` | Controls state snapshot after every run |
-| `TeknoParrot-Manager-ActionItems.txt` | Outstanding action items from last registration run |
-| `TeknoParrot-LaunchBox-Import.xml` | LaunchBox manual-import reference XML (only if you skip direct integration) |
-| `LaunchBoxBackups\` | Timestamped backups of LaunchBox's own files, made before each direct write |
-| `PostgresBackups\` | Timestamped `pg_dump` backups of Postgres databases, made before each Postgres setup run |
+`-Unattended` runs without asking questions, for Windows Task Scheduler. The only unattended job is the read-only Library health check. To set it up, see [[Health Check]].

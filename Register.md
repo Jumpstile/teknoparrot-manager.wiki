@@ -1,274 +1,115 @@
-# Register (Mode 2)
+# Register (menu 2)
 
-Registration scans your games folder, matches each executable to the correct TeknoParrot profile, copies the profile template to `UserProfiles`, and sets the `GamePath`. TeknoParrot picks the games up on its next launch.
+Register looks at the games already in your games folder and matches each one to its TeknoParrot profile. It saves a copy of the profile in `UserProfiles` and sets the game path. TeknoParrot picks the games up the next time it opens.
 
-Use this mode when your games are already extracted. [[AutoSync]] (mode 1) runs registration automatically after extraction.
-
-Like AutoSync, this mode offers a preview/dry-run option first -- see [[AutoSync#preview--dry-run-mode]]. Answering Y shows exactly which games would register, with zero `UserProfiles` XML files written.
+Use it when your games are already unzipped. [[AutoSync]] (menu 1) runs the same registration right after it unzips your games.
 
 ---
 
-## Registration outcomes
+## How to run it
+
+1. Start TeknoParrot Manager and type `2` at the main menu.
+2. Choose `P` (preview, the default), `R` (run now) or `B` (back). A preview writes nothing -- see [[AutoSync#preview--dry-run-mode]].
+3. A real run backs up your `UserProfiles` folder first, then registers the games.
+
+Register only works on games that are already in your games folder. It does not create that folder. If it is missing, you can choose an existing one (`R`) or go back (`Q`).
+
+---
+
+## What you see
 
 | Result | Meaning |
 |---|---|
-| **Registered** | Profile matched and game now appears in TeknoParrot |
-| **Registered (fuzzy)** | Folder name matched a specific profile by similarity score -- shown in cyan, spot-check the match |
-| **Registered (dat/exact)** | Game folder name matched a dat entry exactly -- profile code taken from the dat |
-| **Registered (dat/fuzzy)** | Game folder name matched a dat entry by fuzzy similarity |
-| **Registered (code/fuzzy)** | Folder name matched a profile code by similarity -- used for games with empty ExecutableName |
-| **Already set** | A profile for this game already exists -- left exactly as-is |
-| **Register manually** | Executable is shared, folder name did not match confidently enough -- see ACTION REQUIRED |
-| **Register manually (duplicate)** | This folder's profile code was already claimed by another folder this run (e.g. multiple ROM revisions sharing one generic exe and one profile) -- see ACTION REQUIRED |
+| `Registered` | The profile was matched and the game now shows in TeknoParrot. |
+| `Registered (dat)` | The folder name matched the Eggman DAT list, so the profile code came from the list. |
+| `Registered (fuzzy ...)` | The folder name was close to a profile name. Shown in cyan with the folder name. Check that it is the right game. |
+| `Existing profile files: N` | These games already had a profile. They are left as they are. |
+| Games listed under ACTION REQUIRED | TeknoParrot Manager could not choose safely. You pick the profile yourself in TeknoParrotUI. |
 
-Existing UserProfiles are never overwritten.
+An existing profile is never overwritten by registration.
 
-**Resolving duplicate conflicts (v0.85+):** right after registration, if any "duplicate" conflicts were found, the script offers to resolve them on the spot -- for each one it shows which folder currently holds the profile and which folder is contesting it, then lets you choose **[K]eep** the current copy, **[S]witch** the profile to the other copy, or **[Q]uit** and leave the rest for manual handling in TeknoParrotUI. Anything not resolved this way still appears in ACTION REQUIRED.
+**Two folders want the same profile.** If one profile is claimed by two folders (for example two copies of one game), TeknoParrot Manager asks `Resolve them now by picking which folder keeps the profile? (Y/N)`. For each one, choose `K` to keep the current folder, `S` to switch to the other folder, or `Q` to stop. A profile left unresolved is listed under ACTION REQUIRED. A preview only reports these.
 
 ---
 
-## Fuzzy matching
+## Region question
 
-Many platforms share a single executable across all their titles (NESiCAxLive games all use `game.exe`). The script compares each game's **folder name** to every candidate profile code using a Sorensen-Dice bigram similarity score.
-
-**Thresholds:**
-
-| Score | Action |
-|---|---|
-| >= 0.72 | Auto-registered, shown in cyan -- spot-check |
-| >= 0.40 | Flagged in ACTION REQUIRED with best-guess profile shown |
-| < 0.40 | Flagged in ACTION REQUIRED with full candidate list only |
-
-**What is stripped before comparison:**
-- Square-bracket metadata: `[Sega NESiCAxLive][TP]`
-- Bare 4-digit years: `(2012)`
-- Full ISO date strings: `(2015-12-28)`
-- Decimal versions without prefix: `(2.10.00)`, `(1.00.48)`
-- Known region codes: `(JPN)`, `(USA)`, `(EUR)`, `(EXP)`, etc.
-- Version strings with prefix: `(ver 1.1)`, `(rev 2)`, `(v3)`
-- Parenthesised pure numbers: `(2)`, `(12)`
-
-Meaningful parenthesised names like `(Special Edition)` are kept -- they may be the only thing distinguishing two titles.
-
-**If a fuzzy match is wrong:** delete the game's `.xml` from `UserProfiles` and add a `forceArchetype` entry in `overrides.json` to pin the correct profile:
-```json
-{ "forceArchetype": { "WrongCode": "CorrectCode" } }
-```
-
----
-
-## Registration passes
-
-The script runs three passes to resolve every game:
-
-1. **Exe-index pass** -- matches each scanned executable filename against all GameProfile `<ExecutableName>` values. Handles `.exe`, `.elf`, `.iso`, `.gcm`, `.gcz`, `.bin`, `.e4`, `.zip`, `.xbe` (Sega Chihiro/cxbxr games such as Virtua Cop 3, OutRun 2, Ollie King), and `.dll` (Konami PC arcade games such as DanceDanceRevolution 2013, Steel Chronicle, Silent Scope Bone Eater, Metal Gear Arcade, Love Plus Arcade).
-
-2. **Dat pass** -- for folders that survived pass 1 without a match, normalises the folder name and looks it up in the Eggman dat. Handles ELF / pcsx2x6 games and shared executables not already resolved by fuzzy matching.
-
-3. **Profile code pass** -- for folders still unmatched after pass 2, Dice-compares the normalised folder name against every normalised GameProfile code. Resolves games whose profile has an empty `<ExecutableName>` (BladeStrangers, LuigisMansion, MaiMaiGreen, PokkenTournament, ProjectDiva, SonicDashExtreme, StreetFighterVTypeArcade, HydroThunder, and others).
-
----
-
-## Dat file integration
-
-During [[Setup]], the script offers to download or configure the Eggman/RomVault dat ZIP. When configured, the dat provides authoritative `<GameProfile>` codes that resolve three types of games that would otherwise require manual registration:
-
-1. **Shared-executable games** -- dat disambiguates instantly by folder name
-2. **ELF / pcsx2x6 games** -- a second pass looks up unmatched folders by normalised folder name
-3. **Misnamed folders** -- fuzzy scan of all dat entries as a final fallback
-
-**Dat setup options (prompted during Setup):**
-
-| Option | Description |
-|---|---|
-| D | Download from GitHub now (~145 MB) |
-| Z | I have the ZIP already -- enter path |
-| F | I have separate .dat files -- enter paths |
-| N | Skip |
-
-The dat is read directly from inside the ZIP -- no extraction needed. The `datFile` key in `overrides.json` takes precedence over the setup-configured path.
-
-## Eggman DAT update destinations
-
-The current Eggman DAT can be read from its existing location, but TPM never
-overwrites a DAT stored under the protected TeknoParrot root. During an explicit
-update, TPM may offer the configured primary ZIP/source folder, including a
-reachable mapped or NAS folder, when it is canonical, non-reparse, reachable,
-and outside protected roots. The supplementary source is never selected as the
-primary destination.
-
-If no safe external destination is available, TPM explains how to configure one
-and retry. It does not start the release query, download, or write before a
-safe destination is selected.
-
----
-
-## Control propagation
-
-Bind ONE game of each control type once; the script copies those controls to every other game of the same type.
-
-**How to use it:**
-
-1. In TeknoParrotUI, fully bind one game of each control type you use -- every button, axis, Test, Service, Coin, Start.
-
-   Good games to bind first:
-   - **Fighting/buttons:** Street Fighter III, BlazBlue, Tekken 7, Dead or Alive 5
-   - **Driving:** Daytona Championship USA, Initial D, OutRun 2 SP, F-Zero AX
-   - **Lightgun:** House of the Dead 4, Aliens Extermination, Point Blank
-   - **Trackball:** Golden Tee Live, Silver Strike Bowling, Target Toss Pro
-
-2. Re-run the script. After registration it runs propagation automatically.
-
-3. Launch **one** updated game and test it before trusting the rest.
-
-**What is safe:**
-- The reference games you bound are read only and never modified
-- Games already bound are detected and left unchanged
-- A timestamped backup is taken before any change
-
-**What stays manual:**
-- Game-specific controls that do not exist in the reference game
-- Games whose control type has no reference game bound yet -- listed in ACTION REQUIRED
-
-**Before you confirm propagation (v0.76+):** the script lists every reference game's carried aim-mode settings -- relative input, sensitivity, hide-cursor, "Use Keyboard/Button For Axis" -- since these copy to every other game of that type, not just the one you bound. Check them against your real hardware before answering Y.
-
-It also auto-flags known device-mismatch patterns with a red `WARNING`, since they usually mean the reference game was bound with a substitute device instead of its real hardware:
-- **Driving:** `Use Keyboard/Button For Axis` = True (wheel/pedal axes would be read as digital input, not analog -- wrong if you use a real wheel)
-- **Lightgun:** `Use Relative Input` = True (gun aim would be read as relative mouse movement, not absolute screen position -- wrong for most real lightguns)
-- **Any family:** a carried sensitivity value of 0 (silently disables aiming/axis response)
-
-A WARNING does not block propagation -- it is a prompt to fix the reference game in TeknoParrotUI before answering Y, then re-run.
-
----
-
-## Device survey
-
-On first run (or on request) the script asks which controls you have: Xbox pad, arcade stick, trackball, spinner, wheel, lightgun, keyboard. It then prints a binding plan -- which game to bind with which device. It reads nothing and changes nothing; it is guidance only.
-
----
-
-## Thumbnail download
-
-After registration the script offers to download missing game icons:
-
-- Connects to the [TeknoParrotUIThumbnails](https://github.com/teknogods/TeknoParrotUIThumbnails) repository
-- Downloads `<ProfileCode>.png` for every registered game without an icon in `<TeknoParrotRoot>\Icons\`
-- Never overwrites existing icons
-- Reports: downloaded / already had one / no icon in the online pack / failed
-- A missing icon does not mean the game is unsupported -- it just means the online icon pack doesn't have artwork for it yet
-
-**Custom thumbnails:** create a `CustomThumbnails\` folder next to the script, add `ProfileCode.png` files, and they are copied to the Icons folder automatically on the next thumbnail step. Files already in Icons are never overwritten. Filenames not matching any registered profile are warned and skipped.
-
-**Finding a profile code:** after any run, `TeknoParrot-Manager-controls.txt` lists every registered game with its exact profile code.
-
----
-
-## Frontend export
-
-### LaunchBox
-
-At the end of each run the script offers to add your registered games **directly into LaunchBox's own library** -- no import wizard needed (v0.98+):
+After new games are registered, you are asked once:
 
 ```
-Add your registered games to LaunchBox now? (Y/N)
+Which country do you want your games to start in?
 ```
 
-Before writing anything, the script:
+Type the number of a country to set it on the new games that offer it, or `0` to leave every game as it is. Only countries the games really offer are listed. A game never gets a region it does not have. A region you chose earlier is kept. Games with no automatic choice are not changed.
 
-- Checks LaunchBox and BigBox are both closed (refuses to write while either is running).
-- Backs up every file it's about to change into `Scripts\LaunchBoxBackups\<timestamp>\`. If the backup fails, nothing is written.
-- Creates the TeknoParrot emulator entry if one doesn't already exist, or reuses your existing one by name (never duplicates it on re-runs).
-- Skips any game that already has an entry in the target platform, so re-runs never duplicate games or touch favorites/play counts you've already set.
-
-The first time you use this, you're asked how TeknoParrot games should appear in LaunchBox:
-
-1. Mixed into your existing Arcade platform
-2. A separate "TeknoParrot" platform
-3. A separate platform with a name you choose
-4. Both -- mixed into Arcade AND a separate TeknoParrot platform
-
-Your choice is remembered for next time. Choosing "Both" creates two separate game records (one per platform) pointing at the same TeknoParrot profile, since LaunchBox has no concept of one game belonging to two platforms at once -- favorites and play counts are tracked separately between the two views.
-
-New games have no box art or metadata yet. In LaunchBox, right-click a newly added game and use **Edit... -> Search** to fetch it, the same way you would for any manually-imported game.
-
-**If anything looks wrong afterward:** use mode 11 ([[Restore Backup]]) and choose "LaunchBox library backup" to restore the exact files the script changed.
-
-**Prefer the manual import wizard instead?** Answer N to the direct-integration question, then Y to the follow-up, to get a reference file (`TeknoParrot-LaunchBox-Import.xml`) and step-by-step wizard instructions instead -- useful if you'd rather not let the script touch LaunchBox's files directly:
-
-1. If TeknoParrot is not yet in LaunchBox: Tools > Manage > Emulators > Add. Name: TeknoParrot. Path: `TeknoParrotUi.exe`. Command-line: `--profile=%romfile%.xml`.
-2. Tools > Import > Emulated Games.
-3. Wizard: Emulator = TeknoParrot, Import type = ROM files, Folder = your `UserProfiles` folder, File types = `*.xml` (import the profile files themselves, not the game executables -- TeknoParrot launches by profile, so the profile XML is what LaunchBox treats as the "rom").
-4. Click Next, review matches, click Import.
-
-Re-run the wizard any time you add more games -- LaunchBox skips games already in your library.
-
-### HyperSpin 2
-
-At the end of each run the script offers to merge registered games into HyperSpin 2's game list. TeknoParrot must already be set up as an emulator in HyperSpin 2 (title must contain "TeknoParrot"). Games are added with title only -- use HyperSpin 2's Scrape feature for art and metadata. HyperSpin 2 must not be running when you answer Y.
+The question is not asked in a preview, or when none of the new games offers a region. To set or change the region later, use [[Region Setup]] (menu 10).
 
 ---
 
-## Game repair
+## Special cases
 
-After registration the script offers to repair broken game paths (empty or pointing to a missing file):
-
-| Result | Meaning |
-|---|---|
-| Fixed | Path re-pointed to correct executable |
-| Not yet extracted | Game not in staging folder -- extract it, then re-run Repair |
-| Register manually | Executable shared by multiple games -- use TeknoParrotUI to point manually |
+- **Games with a second program.** A few games (for example the Initial D Arcade Stage series) start a second program next to the main one. Register fills in the second game path when that file sits in the same folder as the main one. A second path that already points at a file that exists is kept.
+- **Very long folder paths.** Games in folders longer than 259 characters are found and set up like any other game. Some games still cannot start from a long path. They are listed under ACTION REQUIRED with the short folder name to use.
+- **Startup files.** Some emulators need files before a game can start: PlayStation 3 firmware (RPCS3), PCSX2x6 firmware, Chihiro (CxbxR) firmware, and a settings file for each Play! game. A missing file shows up in ACTION REQUIRED. In a normal run, TeknoParrot Manager then offers to copy the files from your own game collection after checking them against the Eggman DAT list. It never downloads them. See [[Game Startup Files]].
 
 ---
 
-## ACTION REQUIRED summary
+## After registration
 
-At the end of every run the script prints -- and saves to a text file -- everything that needs attention. By default that's `TeknoParrot-Manager-ActionItems.txt` next to the script, but a Save dialog lets you pick a different location or file name (skipped automatically during unattended runs and preview/dry-run mode, which save to the default path with no prompt).
+Next, TeknoParrot Manager goes through these steps. Each one asks first:
+
+1. **Repair game paths.** `Check for and repair broken game paths now? (Y/N)` fixes games whose saved path points to a missing file.
+2. **Pictures.** `Download the missing game pictures? (Y/N, D = use your own pictures)` fetches small icons from the TeknoParrotUIThumbnails project on GitHub. It never downloads games, and never replaces an icon you already have. A missing icon does not mean the game is unsupported. To use your own pictures, put `ProfileCode.png` files in `<your TeknoParrot folder>\TeknoParrotManager\Assets\CustomThumbnails\`.
+3. **Controls.** `Copy controls from N games to your other games of the same type? (Y/N, D = details)` -- see [[Propagate Controls]].
+
+---
+
+## LaunchBox
+
+At the end of a normal run (not a preview), TeknoParrot Manager offers to add your games to LaunchBox. You can preview first (`P`), add the missing games after a backup (`A`), get an import file only (`F`), or skip (`B`). It never closes LaunchBox for you. See [[LaunchBox Integration]].
+
+---
+
+## ACTION REQUIRED list
+
+At the end, TeknoParrot Manager prints a list of what needs your attention and saves it as `TeknoParrot-Manager-ActionItems.txt` in `<your TeknoParrot folder>\TeknoParrotManager\Reports\`. A Save window lets you choose another place. A preview saves nothing.
+
+<details><summary>Details: the sections of the list</summary>
 
 | Section | Meaning |
 |---|---|
-| Not in TeknoParrot | Game folders with no matching profile -- informational, no action needed |
-| Register these games | Shared-exe games below auto-register threshold, or games whose one matching profile was already claimed by another folder this run -- pick manually in TeknoParrotUI |
-| Fix these game paths | Broken paths the script could not auto-fix |
-| Extract first | Games with broken paths because not yet extracted |
-| Set up controls | Control types with no reference game bound yet |
-| Path too long | Specific games (Raw Thrills titles, Yu-Gi-Oh! Duel Terminal 6) whose install path exceeds a hard-coded engine-specific limit -- shows the exact short folder name to use. Checked automatically every run. |
-| File version mismatch | Specific games needing an OLDER pinned version of a particular file (BlazBlue-series/`iDmacDrv32.dll`, Tekken Tag Tournament 2/`EBOOT.BIN`) -- shows the file name, current/required CRC32, and where to get it. Checked automatically every run. |
-| GPU incompatibility | Specific registered games confirmed not to work on your detected GPU vendor (AMD or Intel). Informational only -- no fix exists. Checked automatically every run; silently skipped if the vendor can't be auto-detected. |
-| Setup notes | Registered games with special setup notes in the community compatibility database ([eggmansworld.github.io/TeknoParrot](https://eggmansworld.github.io/TeknoParrot/)) -- shows the expected executable name and the full notes text, word-wrapped and separated game-by-game. Informational only; skipped silently if the live fetch fails. |
-| Missing pcsx2x6 BIOS/firmware (v0.99.45+) | Registered pcsx2x6 games missing their required emulator BIOS/firmware files -- flagged here, before you discover it at launch. Read-only, existence-check only: TPM never provides, downloads, links, or redistributes these files, and never modifies your installation. Informational only; does not block or change registration. |
+| Register these games in TeknoParrotUI | Games it could not pick a profile for, or whose only matching profile is used by another folder. Add each one yourself in TeknoParrotUI. |
+| Fix these game paths in TeknoParrotUI | Broken paths it could not fix. |
+| Extract these games first, then re-run repair | Profiles whose game is not unzipped yet. Use AutoSync, then run again. |
+| Controls skipped by design | Games whose control type has no usable example game yet. Set up one game of that type yourself, then copy controls. |
+| Game folders not recognized by TeknoParrot | Folders that match no profile. Update TeknoParrot, open TeknoParrotUI once, then run Register again. They may be games TeknoParrot does not support yet, or tools. |
+| Path too long -- these games may fail to launch | Raw Thrills games and Yu-Gi-Oh! Duel Terminal 6 have a short path limit. It shows the folder name to use. |
+| File version mismatch -- these games need a specific older file | BlazBlue games (`iDmacDrv32.dll`) and Tekken Tag Tournament 2 (`EBOOT.BIN`) need an older file. It shows the file name and the checksums. |
+| Known GPU incompatibility -- no fix available | Games known not to work on your AMD or Intel graphics card. For your information only. |
+| Additional informational game notes | Games with setup notes from the community list. The notes are saved in `Reports\TeknoParrot-Manager-game-notes.txt`. |
+| Startup files (firmware) | Games whose emulator is missing startup files. See above. |
+| Controls not ready | Games whose controls are missing, not verified, unsupported or unknown. Open TeknoParrot's controls screen and set them up and test them. |
+
+</details>
 
 ---
 
 ## Controls status file
 
-After every run the script writes `TeknoParrot-Manager-controls.txt` -- a snapshot of every registered game showing:
-- Control family (button, driving, lightgun, trackball, analog, spinner)
-- How many buttons are bound out of total
-- Status: REFERENCE, propagated, already bound, partial, no controls
-- Which reference game controls came from
-- Any buttons still requiring manual binding
-
-Open this file any time a game misbehaves -- it tells you the exact propagation state without re-running the script.
+After every real run, TeknoParrot Manager saves `TeknoParrot-Manager-controls.txt` in the same `Reports` folder. It lists every registered game with its profile code, control type, how many buttons are set, and where the controls came from. A preview leaves it alone. Open it when a game misbehaves.
 
 ---
 
-## Unattended / scheduled mode
+## How games are matched
 
-```
-.\TeknoParrot-Manager.ps1 -Unattended
-```
+<details><summary>Details</summary>
 
-What it does automatically: loads saved settings, extracts all new games, registers, repairs, propagates controls if references exist, downloads missing thumbnails, writes the controls file, logs everything.
+TeknoParrot Manager first matches the game's program file name to the profiles. For games that share a file name (for example `game.exe`), it then uses the Eggman DAT list, and last it compares the folder name with the profile names. The folder name is compared with the year, version and region parts removed.
 
-**To schedule with Windows Task Scheduler:**
+A close match (score 0.72 or higher, and clearly better than the next one) is registered and shown as `fuzzy`. Anything less sure goes to ACTION REQUIRED with its best guess.
 
-1. Run once interactively to save settings.
-2. Open Task Scheduler (`taskschd.msc`).
-3. Create Task (not Basic Task). General tab: name it, Run with highest privileges.
-4. Triggers: On a schedule -- set your preferred time.
-5. Actions: Start a program.
-   - Program: `powershell.exe`
-   - Arguments: `-ExecutionPolicy Bypass -NonInteractive -File "C:\path\to\TeknoParrot-Manager.ps1" -Unattended`
-6. Conditions: optionally require NAS network connection.
+If a match is wrong, open TeknoParrotUI and set the right profile and game file for that game. The `forceArchetype` setting in the overrides file only changes which game controls are copied from. It does not change registration.
 
-Check `TeknoParrot-Manager.log` after each scheduled run.
+The DAT list is set up at first start (see [[Setup]]). TeknoParrot Manager never saves it inside your TeknoParrot folder.
+
+</details>

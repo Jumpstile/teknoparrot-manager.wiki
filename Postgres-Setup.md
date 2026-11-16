@@ -1,58 +1,81 @@
-# Postgres Setup (Mode 12)
+# Postgres Setup
 
-Several Incredible Technologies games need a small local **PostgreSQL 8.3** database to store game data: Golden Tee Live (2006–2019), Power Putt Live (2012/2013), Silver Strike Bowling Live, Target Toss Pro (Bags / Lawn Darts), and Orange County Choppers Pinball.
+Some Incredible Technologies (IT) games need a small database on your PC. Postgres setup installs it and gets each game's database ready. It is main menu item 11, **Postgres setup**. It sits under "Game Requirements (only for some games)".
 
-Mode 12 detects which of your registered games need this **automatically** — no hardcoded list to keep up to date, so a newly added game is covered the moment you register it. If none of your registered games need it, mode 12 says so and exits immediately without installing anything.
+The database is **PostgreSQL 8.3**. These games need it: Golden Tee Live (including 2020), Power Putt Live, Silver Strike Bowling Live, Target Toss Pro and Orange County Choppers Pinball.
 
----
-
-## What mode 12 does
-
-**If PostgreSQL isn't installed yet**, the script downloads and installs PostgreSQL 8.3 silently. This requires running as Administrator because it creates a real Windows service and a local `postgres` Windows user account. You'll be asked for two passwords:
-
-1. A **SERVICE ACCOUNT** password -- for the Windows account that runs PostgreSQL in the background. You'll almost never need it again.
-2. A **DATABASE** password -- the important one. It's saved (encrypted) so every Postgres game can be configured automatically, and you'll need it again if you ever connect with pgAdmin yourself.
-
-**If PostgreSQL is already installed**, TPM does not reinstall it. It normally uses the existing service as-is. If the saved database password is unusable, an approved recovery can require Administrator privileges; recovery changes only the PostgreSQL role password after verified recovery backups and authentication checks.
-
-For each Postgres-needing game:
-
-- A database that already exists is **never** recreated or restored over.
-- A `Pass` field that's already filled in is **never** overwritten — you may have already configured it correctly, by hand or on an earlier run.
-- If the game's profile already has TeknoParrot's own "Automatically create Database" feature (Golden Tee Live 2018 and newer), the script only fills in the connection fields (address, port, username) — TeknoParrot creates the database itself and asks for the backup location on first launch.
-- For older profiles that predate that feature, the script creates the database and restores that game's own bundled backup itself — found automatically inside that game's `pg_backup` folder (the newest dated subfolder, or the highest-numbered file, matching how the game ships its own backups).
-
-Every time mode 12 runs, it backs up every existing Postgres database first, before touching anything. Restore them via [[Restore Backup]] if anything looks wrong.
-
-## If mode 12 needs Administrator
-
-If PostgreSQL is not installed, installation needs Administrator privileges. If
-PostgreSQL is already installed but the saved password is unusable, automatic
-recovery also needs Administrator privileges. Close TPM, right-click
-`TeknoParrot-Manager.bat` (or the PowerShell script), choose **Run as
-administrator**, and select mode 12 again.
-
-The blocked non-admin step does not change PostgreSQL data or profiles. Recovery
-changes only the PostgreSQL role password after verified recovery backups;
-TPM does not edit `pg_hba.conf`, wipe a database, or claim recovery succeeded
-unless the reset and authentication checks pass.
+Setup finds the games that need it by itself. If none of your registered games need it, it says so and installs nothing.
 
 ---
 
-## Password storage
+## Quick steps
 
-The database password is encrypted using **Windows DPAPI** (tied to your Windows account and this PC) before being saved to `TeknoParrot-Manager.config.json` — the first secret this script has ever needed to store. The service account password is never saved at all, encrypted or not; it's only needed once, during install.
+1. Start TeknoParrot Manager. At `Enter 1-17:` type `11` and press Enter.
+2. If PostgreSQL is not installed yet, Windows asks for permission. Click **Yes**. Use an administrator account of this PC. If your account is not an administrator, close TeknoParrot Manager and start it again with "Run as administrator".
+3. You are asked for two passwords (see below). Type each one twice.
+4. Wait. Setup installs PostgreSQL, makes each game's database from the game's own backup file, and tests it with the game's own settings.
+5. When you see `PostgreSQL setup finished.`, open TeknoParrot and start a game. Nothing else is needed on first start.
 
----
-
-## Where this comes from
-
-This automates the manual setup process documented at [Eggmansworld/tp-it-guides](https://github.com/Eggmansworld/tp-it-guides), including the real PostgreSQL 8.3 installer (bundled in that repo's release ZIP). If you'd rather not automate this, that guide covers doing it entirely by hand via pgAdmin III.
-
-**A note on trust:** the installer itself is not Authenticode-signed, so the script records SHA256/source audit information for every download but cannot independently verify publisher authenticity the way it does for ReShade (whose installer genuinely is signed). This is a limitation of the installer itself, not something a stronger check in this script could fix.
+At the end, press Enter to go back to the menu, or `D` for details. Everything on the screen is also in the log.
 
 ---
 
-## Health check coverage
+## The two passwords
 
-Mode 10 (Library health check) reports, read-only, whether the PostgreSQL service is installed/running and how many registered games still need a database password configured — without installing or changing anything.
+Only asked the first time, when PostgreSQL is installed.
+
+1. **SERVICE ACCOUNT** password -- for the Windows account that runs PostgreSQL in the background. You will almost never need it again. It is not saved.
+2. **DATABASE** password -- the important one. It is saved (encrypted) so every Postgres game can be set up automatically. You need it again if you ever open the database with a tool like pgAdmin.
+
+You can press Enter at a password prompt to go back. Then PostgreSQL is not installed and nothing is changed. A password cannot contain a double quote (`"`). The DATABASE password must be 1 to 100 characters: English letters, digits, spaces and US keyboard symbols.
+
+---
+
+## If PostgreSQL is already installed
+
+Setup does not reinstall it. Your data is kept.
+
+If the saved database password does not work, you are told. Choose `F` and type the password PostgreSQL already has. Setup checks it and saves it. If nobody knows the password, choose `X` (shown only after PostgreSQL really refused it). Nothing is changed by `X`. It explains why the password cannot be reset for you.
+
+---
+
+## What setup does to each game
+
+- A database that already exists is never recreated and never restored over.
+- A game profile that already has its own password, server, port or user is listed, and you are asked first. `K` keeps them as they are (the default). `R` replaces the password in them.
+- A game that has no starting database file (`pg_backup` folder) cannot get a database. It is left out and named, and every other game is still set up.
+- If a check fails, setup puts everything back the way it was and tells you which game and why.
+
+Before it changes anything, setup backs up your existing PostgreSQL databases. To get one back, use [[Restore Backup]], option 2 (PostgreSQL database backup).
+
+---
+
+## If setup stops
+
+- A stopped setup tells you what happened to your data: put back and checked, or could not be checked.
+- After a repair that stopped part way, setup does not claim that nothing changed. It says some things may have changed and points you to **View Log**.
+- If the install itself fails, open View Log, then choose Postgres setup again. If it then lists PostgreSQL items it found, read the warning on that screen before you delete anything. A PostgreSQL folder can hold game databases and saved scores.
+- Two TeknoParrot Manager windows cannot change PostgreSQL at once.
+
+---
+
+<details>
+<summary>Details: more about how it works</summary>
+
+**Games.** Any registered game whose profile has a Postgres settings section is picked up, so a newly added game is covered when you register it.
+
+**Passwords.** The database password is encrypted with Windows DPAPI (tied to your Windows account and this PC) and saved in `<your TeknoParrot folder>\TeknoParrotManager\State\TeknoParrot-Manager.config.json`.
+
+**Backup files.** The game's database is built from the game's own backup in its `pg_backup` folder. When there are several, the newest one is used. The confirm screen, Details and the log say which file was used.
+
+**Checked means connected.** A database counts as ready only when setup could connect with the settings saved in the game's profile and find its tables.
+
+**Time limits.** Each PostgreSQL tool has a time limit. A tool that runs too long is stopped and counted as failed, and setup is rolled back.
+
+**Administrator.** Installing PostgreSQL needs administrator access. TeknoParrot Manager asks for it itself through the Windows permission box and continues by itself after you approve. Approving alone does not mean setup worked, so read the result.
+
+**Where this comes from.** This automates the manual steps in [Eggmansworld/tp-it-guides](https://github.com/Eggmansworld/tp-it-guides), which also explains how to do it by hand.
+
+</details>
+
+[[Health Check]] shows whether the PostgreSQL service is installed and running, and whether every game database is ready. It changes nothing.

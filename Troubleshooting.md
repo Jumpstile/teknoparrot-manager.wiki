@@ -1,127 +1,160 @@
 # Troubleshooting
 
-Release state: v1.0 RC7 is the current published release. RC8 is the
-candidate under review and is not published. Final v1.0 is unpublished. RC4 is
-historical and superseded.
+Find the problem that looks like yours, then follow the steps under it. Press `D` on a result screen to see the details. The full story is also in the log, `TeknoParrot-Manager.log` (in `TeknoParrotManager\Logs` inside your TeknoParrot folder).
+
+If you are stuck, make a package with **16) Create Support Package** and ask for help. See [[Support Package]]. Questions and bug reports go to the [issues page](https://github.com/Jumpstile/teknoparrot-manager/issues).
 
 ---
 
-## Known issues being investigated
+## A game will not start
 
-Not yet confirmed bugs -- tracked on GitHub so you can follow progress or add your own findings.
+**It needs files TPM does not provide (firmware, BIOS, or settings files).**
+TPM checks for these before you start a game and says which games will not start. It never downloads them. It can copy them from your own game collection after checking them against the DAT list. To let it check, say yes when it offers to get the DAT list.
 
-**Two reference games in the same control family disagree on Input API.**
-[Issue #1](https://github.com/Jumpstile/teknoparrot-manager/issues/1) -- the script has no reliable signal for which of two independently-plausible reference games is "correct" in cases like this, so by default neither is ever modified. As of v0.99.17, you can resolve this yourself with the `canonicalArchetype` override -- see Setup's "Overrides file" section. RetroBat itself has been ruled out as a cause (confirmed via on-machine testing: it does not rewrite `UserProfiles` XML on launch).
+- **PlayStation 3 (RPCS3) games:** put the PlayStation 3 firmware (`PS3UPDAT.PUP`, in the `[EMU] Sony PlayStation 3 Firmware` ZIP) in your collection. Run TPM again and answer `Y` when it offers to install it. This takes about a minute and no window opens.
+- **Play! games:** each game needs its own small settings file (`.arcadedef`). Put the `[EMU] Play! working arcadedefs` ZIP in your collection, run TPM again, and answer `Y` when it offers to copy the files.
+- **Chihiro games:** four BIOS files are needed. They come from the `[EMU] CxbxR BIOS Firmware for Sega Chihiro` ZIP.
+- **PCSX2x6 games:** two firmware files are needed. They come from the `[EMU] PCSX2x6 Emulator BIOS Files` ZIP.
 
-**FFB Blaster field not found despite a paid membership.**
-[Issue #2](https://github.com/Jumpstile/teknoparrot-manager/issues/2) -- the field-discovery scan found nothing on at least one real install. Root cause not yet confirmed (could be expected if the field isn't shipped locally, or a real detection gap).
+See [[Game Startup Files]]. For the optional CPS3 step, see [[CPS3 First-Boot Files]].
+
+**A game shows in TeknoParrotUI but will not launch.**
+Its path may point to the wrong `.exe`, or the game was not fully extracted. In TeknoParrotUI, point the game to the right `.exe`. Or run TPM and answer `Y` to `Check for and repair broken game paths now? (Y/N)`.
+
+**The game folder path is too long.**
+TPM finds and reads games in very long folder paths (over 259 characters). But installing add-ons into one stops with a message and changes nothing. Move the game to a shorter folder and try again. If a restore says the path is too long for Windows, move TeknoParrot to a folder with a shorter path.
 
 ---
 
 ## Registration
 
-**A game appears in TeknoParrotUI but won't launch.**
-Its GamePath is pointing to the wrong executable or the game was not fully extracted. Open TeknoParrotUI, find the game, and point it to the correct `.exe`. Re-run the script and choose Repair to fix broken paths automatically where possible.
+**A game does not show up in TeknoParrotUI.**
+Read the ACTION REQUIRED part at the end of the run. The game may need manual registration (it shares an `.exe`, or another copy already claimed its profile), or it is not extracted yet. If neither fits, look in the log for a registration error for that game.
 
-**A game does not appear in TeknoParrotUI after running the script.**
-Check the ACTION REQUIRED section printed at the end of the run. The game may need manual registration (shared executable, or its profile was already claimed by another copy of the game) or may not yet be extracted. If neither applies, check `TeknoParrot-Manager.log` for a registration error for that game.
+**A game was registered with the wrong profile.**
+Copy that game's `.xml` from `UserProfiles` to a safe place first. Then choose the correct profile and path in TeknoParrotUI. Do not delete a profile just to try matching again.
 
-**A fuzzy-matched game was registered against the wrong profile.**
-Delete that game's `.xml` from `UserProfiles` and add a `forceArchetype` entry in `overrides.json`:
-```json
-{ "forceArchetype": { "WrongProfileCode": "CorrectProfileCode" } }
-```
-Re-run and the correct profile is used.
+**A game shows up twice.**
+Two profile files may exist for one game. Compare their paths and settings, keep copies of both, and remove only the one you are sure is a duplicate.
 
-**A game appears twice in TeknoParrotUI.**
-Two UserProfile files exist for the same game (registered manually and then again by the script). Delete one of the duplicate `.xml` files from `UserProfiles`. Keep the one with the correct GamePath and any manual bindings.
+**TeknoParrot's own first-time setup is not finished.**
+TPM says so in ACTION REQUIRED with the path to `TeknoParrotUi.exe`. Open it, choose your DAT file when it asks, let it scan for games, and set up your controls.
 
 ---
 
-## RC8 candidate recovery problems
-
-**Eggman update says the current DAT is protected.**
-TPM will not overwrite a DAT under the TeknoParrot root. Configure or select a
-reachable primary ZIP/source folder outside protected roots, then retry the
-update. The supplementary source is not an automatic destination. If no safe
-folder exists, TPM keeps the current DAT and explains the correction; no
-download or unsafe write is performed.
-
-**PostgreSQL recovery says Administrator is required.**
-Close TPM, right-click `TeknoParrot-Manager.bat` (or the PowerShell script),
-choose **Run as administrator**, and select mode 12 again. The blocked step does
-not change PostgreSQL data or profiles.
-
-**BepInEx update says the game root is unsafe.**
-Review the affected game's profile path and confirm the game is inside the
-configured games root. Remove any junction or symlink, or correct the profile
-path, then run mode 9 again. No BepInEx download or write is attempted while
-the root is unsafe.
-
-## Extraction
+## AutoSync
 
 **A game does not extract.**
-Check that the ZIP source path is correct and the file is not corrupted. A failed extraction leaves no partial folder behind -- the next run retries automatically. Check the log for the specific error and verify the staging drive has sufficient free space.
+Check that the ZIP folder is right and the ZIP is not damaged, and that the games drive has free space. A failed extraction leaves no half-made folder, so the next run tries again. Open Details and read the log before you retry.
 
-**An extraction was interrupted and the game re-extracts every run.**
-The `.extracting` sentinel was not cleaned up (this should be rare -- the script uses `try/finally` to remove it unconditionally). Delete the file named `<GameName>.extracting` from your staging folder and re-run.
+**My saves or settings in a game folder are gone.**
+AutoSync leaves a game folder alone when its ZIP did not change. When a changed ZIP does replace a folder, every file in the old folder that is extra or different from the ZIP (saves, settings, ReShade files) is copied first to `TeknoParrotManager\Backups\AutoSyncReplaced`. Copy what you need back from there.
+
+**AutoSync skipped a game and left the old folder as it was.**
+It could not save the extra files first, or no Backups folder is set up. Nothing was changed for that game. Close programs that may be using the folder (a virus scanner, for example), check the free space and the Backups folder, and run AutoSync again.
+
+**A game extracts again on every run.**
+An extraction was cut short. Read the log and check the free space and the ZIP before you retry. Do not delete the `.extracting` marker just to hide the warning.
 
 ---
 
 ## Controls
 
-**Controls are not being copied to a game.**
-Either no reference game for that control type has been bound yet (see "Set up controls" in ACTION REQUIRED), the game is in the `noPropagate` list in `overrides.json`, or the game already has five or more bound controls and is treated as a reference game itself.
+**Controls are not copied to a game.**
+There may be no set-up reference game for that control type yet, the game is in `noPropagate` in the overrides file, or the game already has five or more controls set up and counts as a reference game itself. See [[Propagate Controls]].
 
-**A game's controls are wrong after propagation.**
-Use mode 11 (Restore backup) to roll back to the backup made at the start of that run, or delete the affected game's `.xml` from `UserProfiles` and re-run propagation after correcting the reference game's bindings in TeknoParrotUI.
+**A game's controls are wrong after copying.**
+Use **14) Restore backup** and look at the list before you restore. Fix the reference game's controls in TeknoParrotUI, then copy again.
 
-**A game's control family is wrong (e.g. a trackball game treated as a lightgun).**
-Add a `familyOverride` entry in `overrides.json`:
+**A game has the wrong control type** (for example a trackball game treated as a lightgun).
+Add a `familyOverride` entry to `TeknoParrot-Manager.overrides.json`:
+
 ```json
 { "familyOverride": { "GameProfileCode": "trackball" } }
 ```
-Valid values: `button`, `driving`, `lightgun`, `trackball`, `analog`, `spinner`.
+
+Valid values: `button`, `driving`, `lightgun`, `trackball`, `analog`, `spinner`. See [[Setup]].
+
+**Two reference games of the same type disagree on Input API.**
+TPM changes neither by default. Pick the right one with the `canonicalArchetype` override. See [[Setup]].
+
+TPM does not promise working controls, full-screen mode, firmware, or a game that starts. Map and test the controls in TeknoParrot and read ACTION REQUIRED.
 
 ---
 
-## Controls readiness is separate
+## Check for Updates
 
-Registration, launch observation, controls readiness, and verification are
-separate. If a profile exists or a test launch was observed, still open
-TeknoParrot controls configuration, map and test the controls, and resolve
-ACTION REQUIRED. TPM does not guarantee working controls, full-screen behavior,
-firmware/BIOS availability, or a successful launch.
+See [[Check for Updates]].
+
+**"Could not check for updates (GitHub was unreachable or returned no usable release)."**
+Your copy is unchanged. Try again later.
+
+**I run a build before RC8.1 (such as RC8 or RC7) and the update does not install.**
+Builds before RC8.1 cannot install a whole release. This is a one-time step. After RC8.1 comes out, download its ZIP from the [releases page](https://github.com/Jumpstile/teknoparrot-manager/releases) and extract all of it over your TeknoParrot Manager folder. After that, Check for Updates installs releases for you.
+
+**"There is not enough free space for the update."**
+Nothing was installed. Free some space on the drive that holds TeknoParrot Manager and try again.
+
+**"The update was not installed ..."**
+TPM checks the download against the published SHA-256 value and looks inside the ZIP first. If the ZIP has no script, or does not match the published file, it stops. Your current copy is not changed. Try again later or download the release ZIP yourself.
 
 ---
-## Logging
 
-**The console shows `[UNLOGGED]` entries.**
-The log file (`TeknoParrot-Manager.log`) cannot be written to. Check that the TeknoParrot folder is not read-only and you have write permission. The `[UNLOGGED]` entries are echoed on-screen so nothing is lost during the run.
+## PostgreSQL setup
 
----
+See [[Postgres Setup]].
 
-## HyperSpin 2
+**It asks for the PostgreSQL password.**
+Choose `F` and type the existing password. TPM checks it and saves it. If nobody knows it and `X` is offered, choose it: it explains the manual steps and changes nothing. You can leave a password prompt by pressing Enter.
 
-**HyperSpin 2 export fails with "TeknoParrot not found in emulators.json".**
-TeknoParrot must be set up as an emulator in HyperSpin 2 before the export can add games. Open HyperSpin 2, add TeknoParrot as an emulator (the title must contain "TeknoParrot" -- variations like "Tekno Parrot" are fine), then re-run the export.
+**Windows asks for permission, or setup says Administrator is needed.**
+Click Yes in the Windows window and approve it with an administrator account of this PC. If your Windows account is not an administrator, close TPM and start it again with "Run as administrator". Then read the result before you try again.
 
-**HyperSpin 2 export fails with "Could not find a TeknoParrot game list".**
-Verify that TeknoParrot is fully configured as an emulator in HyperSpin 2 (not just listed but with its executable path set), then try again. Check `TeknoParrot-Manager.log` for the exact failure detail.
+**It says a game could NOT be made ready.**
+That game has no starting database file (`pg_backup`). Put its `pg_backup` folder back and run Postgres setup again. The other games are still set up.
+
+**"PostgreSQL did not finish installing" or "PostgreSQL setup did not complete successfully".**
+The screen says what happened to your data. Press `D` for why, and open View Log. If setup lists PostgreSQL items it found on this PC, read the warning before you delete anything. A PostgreSQL folder can hold game databases and saved scores.
 
 ---
 
 ## ReShade
 
-**The Home key doesn't open the ReShade overlay.**
-Either ReShade was not installed on that game (check whether the DLL exists in the game folder), or the game uses the Home key for another function. Change ReShade's key by editing `KeyOverlay=` in the game's `ReShade.ini`.
+See [[ReShade]].
+
+**ReShade does not work on a game.**
+ReShade works with 64-bit games only. 32-bit games are skipped and nothing in their folder changes. Press `D` on the result to see why a game was left alone.
+
+**The Home key does not open ReShade.**
+ReShade may not be installed for that game, or the game uses Home for something else. Change `KeyOverlay=` in the game's `ReShade.ini`.
+
+**The picture looks doubled with a CRT look.**
+The game may already use TeknoParrot's own CRT look. When you pick a look, TPM asks whether to turn TeknoParrot's off for that game (`[T]`) or keep it. To bring it back, use ReShade > Undo ReShade changes, or Restore backup.
 
 ---
 
-## General
+## Other messages
 
-**The script asks for settings even though I have already saved them.**
-Either `TeknoParrot-Manager.config.json` was deleted, or you pressed N at the "Use these settings?" prompt. Re-enter your settings and save.
+**BepInEx says the game folder is unsafe.**
+The game must be inside your games folder and must not contain a junction or symlink. Fix the profile path or remove the link, then run item 9 again. Nothing is downloaded or written meanwhile.
 
-**I want to reset everything and start fresh.**
-Delete `TeknoParrot-Manager.config.json` (settings) and `TeknoParrot-Manager.syncstate.json` from your staging folder (extraction state). Your UserProfiles, game files, and backups are not affected.
+**BepInEx says "TPM TRANSACTION ROLLBACK FAILED".**
+TPM could not prove it undid its own changes. Do not retry. Close TeknoParrot, keep the `BepInEx_Backup_<id>` folder inside the game folder, and ask for help. See [[BepInEx]].
+
+**It says LaunchBox or BigBox is still open.**
+Close it, then press Enter to check again, or type `N` to cancel. TPM never closes either app. See [[LaunchBox Integration]] and [[Restore Backup]].
+
+**A LaunchBox restore says PARTIAL, or lists "Needs review".**
+Some files were not verified or were left in place on purpose. Keep the reported backup and every listed file, do not retry blindly, and open Details or make a support package. See [[Restore Backup]].
+
+**The Eggman DAT update says the current DAT is protected.**
+TPM will not overwrite a DAT inside your TeknoParrot folder. Choose a folder outside it (for example your ZIP folder) and try again.
+
+**Start-up stops with "needs review" or "the registration evidence ledger is ...".**
+TPM could not safely check one of its own files. Keep every file and path it prints, make a support package, and ask for help. See [[Registration Ledger]].
+
+**The console shows `[UNLOGGED]`.**
+The log file cannot be written. Make sure the TeknoParrot folder is not read-only. Nothing is lost: the lines are shown on screen.
+
+**TPM asks for my settings again.**
+You pressed `N` at `Use these settings?`, or the settings file was deleted or damaged (`WARNING: Saved configuration could not be read`). Answer the questions again. To start fresh, see "Resetting" in [[Setup]].

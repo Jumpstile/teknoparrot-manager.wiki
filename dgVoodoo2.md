@@ -1,71 +1,83 @@
-# dgVoodoo2 (Mode 6)
+# dgVoodoo2
 
-dgVoodoo2 (by Dege) is a free compatibility layer that translates old DirectX 8, DirectDraw, and 3dfx Glide API calls into modern DirectX 11/12. It works by placing one or more small DLL files in a game's folder. Your original game files are never modified.
+dgVoodoo2 (by Dege) helps a few old games that crash or show a black screen. These games use very old graphics systems (DirectX 8, DirectDraw or Glide). dgVoodoo2 translates them for a modern PC. It is main menu item 6, **dgVoodoo2 setup**.
 
-**Only use this for games that crash, show a black screen, or render incorrectly on first launch.** Games that run correctly do not need it.
+**Use it only for games that crash, show a black screen or draw wrongly.** Games that already run fine do not need it.
 
 ---
 
-## What it fixes
+## Quick steps
 
-| API detected in game exe | DLLs deployed |
+1. Start TeknoParrot Manager. At `Enter 1-17:` type `6` and press Enter.
+2. If the dgVoodoo2 files are not on your PC yet, press `D` to download them (see below).
+3. Setup scans your registered games and lists the ones that need dgVoodoo2.
+4. At `Enter A, M, or Q`, press `A` to use the games it found, `M` to pick games yourself, or `Q` to cancel.
+5. Wait for the result. Start the game and check it.
+
+If no game needs dgVoodoo2, you see `No dgVoodoo2 setup is needed right now.` and nothing is changed. Press `D`, then `M`, if you still want to pick a game yourself.
+
+---
+
+## What goes into a game folder
+
+Setup adds only the files a game folder is missing. Files that are already there are kept.
+
+| What the game uses | Files added |
 |---|---|
-| DirectX 8 (`d3d8.dll` import) | `D3D8.dll` + `D3DImm.dll` |
-| DirectDraw (`ddraw.dll` import) | `DDraw.dll` + `D3DImm.dll` |
-| Glide 2x (`glide2x.dll` import) | `Glide2x.dll` |
-| Glide 3x (`glide3x.dll` import) | `Glide3x.dll` |
+| DirectX 8 | `D3D8.dll` + `D3DImm.dll` |
+| DirectDraw | `DDraw.dll` + `D3DImm.dll` |
+| Glide 2x | `Glide2x.dll` |
+| Glide 3x | `Glide3x.dll` |
+
+For a game you pick yourself that shows no old graphics system, all the dgVoodoo2 DLLs are added.
+
+If your dgVoodoo2 folder has a `dgVoodoo.conf`, a copy is added to each chosen game folder that has none. A `dgVoodoo.conf` that is already in a game folder is kept.
+
+<details>
+<summary>Details: how detection works</summary>
+
+Setup reads the first 2 MB of each game's program file and looks for the names `d3d8.dll`, `ddraw.dll`, `glide2x.dll` and `glide3x.dll`. Games whose saved path cannot be found are skipped and named. Fix their paths with [[Health Check]], then run setup again.
+
+</details>
 
 ---
 
-## Setup
+## Where the files come from
 
-DLLs are never bundled in the release ZIP. TPM can fetch them from the official
-source, or an advanced user can provide a folder already obtained from that
-source.
+TeknoParrot Manager does not ship dgVoodoo2 in its ZIP. It looks for the files in:
 
-**Automatic (recommended):** run dgVoodoo2 setup from the main menu and choose
-D. TPM downloads the latest release directly from the official
-dege-diosg/dgVoodoo2 GitHub Releases channel, verifies the ZIP SHA-256 against
-the GitHub asset digest when available, and extracts only the files TPM needs.
-The log records the source, filename/version, computed SHA-256, and transfer
-metrics. A digest mismatch is logged and fails closed.
+- `<your TeknoParrot folder>\TeknoParrotManager\Assets\dgVoodoo2\`
+- the `dgVoodoo2\` folder next to the script (used if you declined the tidy-up)
 
-**Advanced fallback:** if the automatic source is unavailable, obtain the
-official ZIP separately and enter its folder when prompted. TPM still validates
-the folder layout before deployment.
+If none are found, you see `dgVoodoo2 DLL folder not found.` with three choices:
 
-**Manual folder setup:**
+- `D` -- download from the official dgVoodoo2 GitHub release (recommended)
+- `B` -- browse for a folder you already have
+- `N` -- skip
 
-1. Create a `dgVoodoo2\` folder next to the script and copy in:
-   - From `MS\x86\`: `D3D8.dll`, `DDraw.dll`, `D3DImm.dll`
-   - From `3Dfx\x86\`: `Glide2x.dll`, `Glide3x.dll`
-   - From the root of the ZIP: `dgVoodoo.conf`
-2. Run TeknoParrot Manager and choose **mode 6**, or answer Y when prompted
-   after a normal run.
+The download is checked against the SHA-256 that GitHub lists for the file. Only the files setup needs are kept.
+
+<details>
+<summary>Details: using your own folder</summary>
+
+The folder must hold at least one of `D3D8.dll`, `DDraw.dll`, `D3DImm.dll`, `Glide2x.dll`, `Glide3x.dll`. In the official ZIP, the first three are in `MS\x86\`, the Glide files are in `3Dfx\x86\`, and `dgVoodoo.conf` is at the top.
+
+</details>
 
 ---
 
-## How the wizard works
+## Your own config for one game
 
-1. Scans every registered game executable (first 2 MB) for legacy API imports.
-2. Shows you a list of auto-detected games before asking for confirmation.
-3. You can install to all auto-detected games at once, or pick manually from the full list.
+To give one game its own `dgVoodoo.conf`, put a file named `ProfileCode.conf` in `<your TeknoParrot folder>\TeknoParrotManager\Assets\dgVoodoo2Presets\` (or a `dgVoodoo2Presets\` folder next to the script). Example: `VF5.conf`.
 
-For **auto-detected** games the script deploys only the DLL(s) needed for that game's API.
-For **manually selected** games with no detectable API, all available DLLs are deployed.
+That file **replaces** the `dgVoodoo.conf` already in that game's folder. Setup warns you about this before you pick games. Other games are not affected.
 
-If `dgVoodoo.conf` is present in your dgVoodoo2 folder it is copied alongside the DLLs (once per game -- never overwritten on re-runs).
-
-## Per-game config overrides
-
-The global `dgVoodoo.conf` above applies to every selected game. To give one specific game a different config, create a `dgVoodoo2Presets\` folder next to the script and drop a file named `ProfileCode.conf` in it -- for example `dgVoodoo2Presets\VF5.conf`.
-
-Unlike the global conf, a per-game file always overwrites the destination on every run (it's an explicit per-game choice), so it takes effect even if a previous run already deployed a config to that game. A filename that doesn't match any registered profile code is reported as `WRONG NAME` and ignored, same as [[ReShade]]'s per-game presets.
+A file whose name matches no registered game is reported as `WRONG NAME` and ignored, like the per-game presets in [[ReShade]]. Find a game's profile code in `TeknoParrot-Manager-controls.txt`.
 
 ---
 
 ## Removing dgVoodoo2
 
-Delete the deployed DLL files (`D3D8.dll`, `DDraw.dll`, `Glide2x.dll`, `Glide3x.dll`) and `dgVoodoo.conf` from the game's folder. Nothing else is changed.
+Delete the dgVoodoo2 DLLs and `dgVoodoo.conf` from that game's folder. If you had your own dgVoodoo2 files in a game before, keep those.
 
-(v0.95+) Mode 10 (Library health check) reports which registered games import a legacy API but don't have the matching DLL deployed yet -- read-only, no network access.
+[[Health Check]] lists registered games that look like they need dgVoodoo2 and are not set up yet. It only reports and changes nothing.

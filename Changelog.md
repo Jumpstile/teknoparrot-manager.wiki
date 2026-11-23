@@ -193,7 +193,7 @@ The previous published release was v1.0 RC9: https://github.com/Jumpstile/teknop
   the same game. The default follows your Region setup choice.
 - New choice S keeps LaunchBox in step with your library: games you
   removed are removed, moved folders get the new location, and old
-  Manager names become the clean title. A missing game file (an
+  TeknoParrot Manager names become the clean title. A missing game file (an
   unplugged drive) never removes a game, and nothing is removed if most
   games would go at once.
 - Pictures from a folder are matched by the game itself when LaunchBox's

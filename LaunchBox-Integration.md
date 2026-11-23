@@ -50,7 +50,7 @@ V turns the regions and versions of one game into a single LaunchBox game with a
 
 ## Keep LaunchBox in step (S)
 
-S makes LaunchBox match TeknoParrot. Games you removed from TeknoParrot are removed from LaunchBox. Moved games get their new location. Old Manager names become the clean title. A game whose game file is only missing (for example an unplugged drive) is never removed. Names you typed yourself, and games that have a Games Database ID, are never renamed. If most games have no profile, nothing changes. It shows what it would change first, makes a backup, and asks before it saves. Restore puts everything back.
+S makes LaunchBox match TeknoParrot. Games you removed from TeknoParrot are removed from LaunchBox. Moved games get their new location. Old TeknoParrot Manager names become the clean title. A game whose game file is only missing (for example an unplugged drive) is never removed. Names you typed yourself, and games that have a Games Database ID, are never renamed. If most games have no profile, nothing changes. It shows what it would change first, makes a backup, and asks before it saves. Restore puts everything back.
 
 ---
 

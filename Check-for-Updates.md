@@ -57,13 +57,15 @@ After that, menu 15 does the updating.
 
 ## Check at start
 
-TeknoParrot Manager also checks once when it starts. If you are current, you see nothing. If a newer version exists, you see the version numbers and this question:
+TeknoParrot Manager also checks once when it starts, before it asks about your saved settings. If you are current, you see nothing. If a newer version exists, you see the version numbers and these choices:
 
 ```
-Update now, remind me later, or view release notes? (Y/N/V)
+Y = Update now
+N = Remind me later
+V = View release notes
 ```
 
-`V` shows the release notes. `Y` shows the same list of steps and asks `Proceed? (Y/N)`. `N` continues to the menu.
+`Y` starts the update right away. The list of steps is shown above the choices, and there is no second question. `N` keeps this version and goes on. `V` shows the release notes and asks again.
 
 To turn the start check off, set `CheckForUpdatesOnStartup` to `false` in `TeknoParrot-Manager.config.json`. The file is in `<your TeknoParrot folder>\TeknoParrotManager\State\`. The start check never runs in an unattended run.
 
@@ -73,7 +75,7 @@ To turn the start check off, set `CheckForUpdatesOnStartup` to `false` in `Tekno
 - The script inside the ZIP is checked before it is installed, and its version must match the release. Anything else is refused.
 - The download goes to a temporary folder first and is checked before the ZIP is opened.
 - The separate command-line helper `tools\Invoke-TpmAutoUpdate.ps1` has `-CheckOnly` (the default) and `-Apply`. `-Apply` still refuses a release that has many files and changes nothing; it tells you to use menu 15 instead.
-- Before it installs, the free space on the drive must be at least twice the unpacked size. Files are unpacked into a temporary `tpm-update-staging-...` folder first, and that folder is removed at the end. If an update is cut off, that folder stays; the next start tells you, and your old files are in `UpdateBackups`. Nothing is deleted for you.
+- Before it installs, the free space on the drive must be at least twice the unpacked size. Files are unpacked into a temporary `tpm-update-staging-...` folder first, and that folder is removed at the end. If an update is cut off, that folder stays and the next start tells you. If it stopped before it changed any program file, the notice says all your files are from one version. If it stopped later, your old files are in `UpdateBackups`. Nothing is deleted for you.
 
 </details>
 

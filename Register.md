@@ -62,9 +62,11 @@ The question is not asked in a preview, or when none of the new games offers a r
 
 Next, TeknoParrot Manager goes through these steps. Each one asks first:
 
-1. **Repair game paths.** `Check for and repair broken game paths now? (Y/N)` fixes games whose saved path points to a missing file.
-2. **Pictures.** `Download the missing game pictures? (Y/N, D = use your own pictures)` fetches small icons from the TeknoParrotUIThumbnails project on GitHub. It never downloads games, and never replaces an icon you already have. A missing icon does not mean the game is unsupported. To use your own pictures, put `ProfileCode.png` files in `<your TeknoParrot folder>\TeknoParrotManager\Assets\CustomThumbnails\`.
-3. **Controls.** `Copy controls from N games to your other games of the same type? (Y/N, D = details)` -- see [[Propagate Controls]].
+1. **Repair game paths.** `Check for and repair broken game paths now? (Y/N)` fixes games whose saved path points to a missing file. TPM uses the folder names and file name of the old saved path to find the game after you move your library. It saves a game only when one file clearly fits. For the rest, it offers to let you pick the file yourself. If some games are fixed and others still need you, the result says `Partly done: N repaired, N still need your help`. Press `D` to see each game and why.
+2. **Pictures.** `Download the missing game pictures? (Y/N, D = use your own pictures)` fetches small icons from the TeknoParrotUIThumbnails project on GitHub. It never downloads games, and never replaces an icon you already have. After the download, TPM names the games that still have no picture and lets you pick your own PNG for each one. A missing icon does not mean the game is unsupported. You can also put `ProfileCode.png` files in `<your TeknoParrot folder>\TeknoParrotManager\Assets\CustomThumbnails\`.
+3. **Controller Layout.** TPM sets up controls only from your controller layout. It does not copy controls from example games. See [[Propagate Controls]] (the Controls page).
+
+TPM covers all 2,572 current TeknoParrot game profiles, including the 90 games on ten emulator types (Tekno3DO, TeknoCoJag, TeknoEagle, TeknoFL, TeknoG3D, TeknoGRE, TeknoPNet, TeknoPsikyo, TeknoTZ and TeknoVP). Games that TeknoParrot adds later register without a new TPM version. Screens, lists and reports show each game's full title, not its profile code.
 
 ---
 
@@ -85,7 +87,7 @@ At the end, TeknoParrot Manager prints a list of what needs your attention and s
 | Register these games in TeknoParrotUI | Games it could not pick a profile for, or whose only matching profile is used by another folder. Add each one yourself in TeknoParrotUI. |
 | Fix these game paths in TeknoParrotUI | Broken paths it could not fix. |
 | Extract these games first, then re-run repair | Profiles whose game is not unzipped yet. Use AutoSync, then run again. |
-| Controls skipped by design | Games whose control type has no usable example game yet. Nothing failed. Set up one game of that type yourself, then copy controls. This is shown (and saved) even when it is the only thing left. |
+| Controls skipped by design | Games whose controls TPM could not set from your controller layout (for example a control that clashed with another). Nothing failed. Set those controls with Controls (menu 4, choice 5) or in TeknoParrotUI. This is shown (and saved) even when it is the only thing left. |
 | Game folders not matched to a TeknoParrot profile | Folders that match no profile. Update TeknoParrot, open TeknoParrotUI once, then run Register again. They may be games TeknoParrot does not support yet, tools, or games whose main file is named differently than TeknoParrot expects. |
 | Path too long -- these games may fail to launch | Raw Thrills games and Yu-Gi-Oh! Duel Terminal 6 have a short path limit. It shows the folder name to use. |
 | File version mismatch -- these games need a specific older file | BlazBlue games (`iDmacDrv32.dll`) and Tekken Tag Tournament 2 (`EBOOT.BIN`) need an older file. It shows the file name and the checksums. |

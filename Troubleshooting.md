@@ -72,13 +72,11 @@ An extraction was cut short. Read the log and check the free space and the ZIP b
 
 ## Controls
 
-**Controls are not copied to a game.**
-There may be no set-up reference game for that control type yet, the game is in `noPropagate` in the overrides file, or the game already has five or more controls set up and counts as a reference game itself. See [[Propagate Controls]].
+**A game's controls are still empty after Controls (menu 4).**
+TPM sets only controls that TeknoParrot's own file for the game lists, and only when your saved settings for the game are the same version as that file. Open the game once in TeknoParrotUI, then run menu 4 again. A control that a button clash skipped is named under "Still needs you". Set it with choice 5 (change one control by hand) or in TeknoParrotUI. See [[Propagate Controls]] (the Controls page).
 
-After a copy run, a skipped type names one game of that type to set up first (`Games to set up first`). Set that game up in TeknoParrotUI, then run Propagate Controls again. Choosing a device in the binding plan does not set up a game.
-
-**A game's controls are wrong after copying.**
-Use **15) Restore backup** and look at the list before you restore. Fix the reference game's controls in TeknoParrotUI, then copy again.
+**A game's controls are wrong after setup.**
+Use **15) Restore backup** and look at the list before you restore. Fix your controller layout (menu 4, choice 2), or set the control by hand (menu 4, choice 5), then set up again.
 
 **A game has the wrong control type** (for example a trackball game treated as a lightgun).
 Add a `familyOverride` entry to `TeknoParrot-Manager.overrides.json`:
@@ -88,9 +86,6 @@ Add a `familyOverride` entry to `TeknoParrot-Manager.overrides.json`:
 ```
 
 Valid values: `button`, `driving`, `lightgun`, `trackball`, `analog`, `spinner`. See [[Setup]].
-
-**Two reference games of the same type disagree on Input API.**
-TPM changes neither by default. Pick the right one with the `canonicalArchetype` override. See [[Setup]].
 
 TPM does not promise working controls, full-screen mode, firmware, or a game that starts. Map and test the controls in TeknoParrot and read ACTION REQUIRED.
 

@@ -116,7 +116,7 @@ You do not have to delete, move or reset anything first. Pick your TeknoParrot f
 
 RetroBat mode only changes the folder names TeknoParrot Manager makes. It does not change RetroBat. TeknoParrot runs the games and keeps each game's controls and input type; RetroBat keeps its own list and starts games its own way.
 
-TeknoParrot Manager does not set up mouse or keyboard input. Set one game's controls in TeknoParrotUI (RawInput is the mouse and keyboard type), start it from TeknoParrot first, then use [[Propagate Controls]] for the others and test one game. Starting from TeknoParrot and from RetroBat are two different ways to start a game, and TeknoParrot Manager cannot tell you why one works and the other does not. It does not detect or set up Sinden lightguns.
+TeknoParrot Manager does not set up mouse or keyboard input. Set one game's controls in TeknoParrotUI (RawInput is the mouse and keyboard type), start it from TeknoParrot first, and test it. Starting from TeknoParrot and from RetroBat are two different ways to start a game, and TeknoParrot Manager cannot tell you why one works and the other does not. It does not detect or set up Sinden lightguns.
 
 ---
 
@@ -126,4 +126,6 @@ AutoSync goes straight on to registration. See [[Register]].
 
 When new games were unzipped, you are asked `Choice (N/A/B)`. `N` (the default) checks only the new games and skips the whole-library steps. `A` goes on to the repair, pictures and controls steps for all your games. `B` goes back to the menu.
 
-At the end, the ACTION REQUIRED list tells you if a game's controls are missing, not verified, unsupported or unknown. A game can be registered and still need its controls set up. Open TeknoParrot's controls screen, map the controls and test them before you call the game ready. TeknoParrot Manager does not write any control mappings in this step. See [[Propagate Controls]] to copy controls from a game you already set up.
+AutoSync no longer stops when it reaches the LaunchBox step. See [[LaunchBox Integration]].
+
+At the end, the ACTION REQUIRED list tells you if a game's controls are missing, not verified, unsupported or unknown. A game can be registered and still need its controls set up. Open TeknoParrot's controls screen, map the controls and test them before you call the game ready. The last step of AutoSync is **Controller Layout**. It sets up controls only from your controller layout, never by copying from example games. See [[Propagate Controls]] (the Controls page).

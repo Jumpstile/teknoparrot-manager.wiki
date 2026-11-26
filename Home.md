@@ -2,11 +2,11 @@
 
 ![TeknoParrot Manager](banner.png)
 
-TeknoParrot Manager sets up your extracted TeknoParrot games for you. It registers them, copies controls between games of the same type, and keeps your library tidy. It backs up your game settings before it changes them.
+TeknoParrot Manager sets up your extracted TeknoParrot games for you. It registers them, sets up their controls from your controller layout, and keeps your library tidy. It backs up your game settings before it changes them. It covers all 2,572 current TeknoParrot game profiles, including the 90 games on ten emulator types (Tekno3DO, TeknoCoJag, TeknoEagle, TeknoFL, TeknoG3D, TeknoGRE, TeknoPNet, TeknoPsikyo, TeknoTZ and TeknoVP).
 
 It is made for beginners and is also useful if you already know TeknoParrot. It hides complexity, not detail: repeatable bulk steps save manual work, and Details and the log show what was done.
 
-This page is for v1.0 RC9.3: https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.3. Versions from RC8.1 on can update themselves in place with Check for Updates.
+RC9.4 is the latest version. This page is for v1.0 RC9.4. Get it from the [releases page](https://github.com/Jumpstile/teknoparrot-manager/releases). Versions from RC8.1 on can update themselves in place with Check for Updates.
 What is new in v1.0 is listed at the top of the [[Changelog]].
 
 Test one game after each run before you trust the rest.
@@ -19,7 +19,7 @@ Test one game after each run before you trust the rest.
 2. Run `TeknoParrotUi.exe` once so it downloads its game profiles.
 3. Run TeknoParrot Manager and choose **AutoSync** (games are ZIP files) or **Register only** (games are already extracted).
 4. Open TeknoParrotUI. Your games are there.
-5. In TeknoParrotUI, set up the controls for one game of each type you use. Run TeknoParrot Manager again. It copies those controls to the other games of the same type.
+5. Run TeknoParrot Manager again and choose **4) Controls**. Pick your controller layout (Xbox, PlayStation, Nintendo, or arcade stick). TeknoParrot Manager sets up your games with that layout.
 6. Test one game before you trust the rest.
 
 ---
@@ -33,7 +33,7 @@ Type a number and press Enter. After each task you come back to this menu.
 | 1 | AutoSync | Extracts your game ZIPs, then registers the games | [[AutoSync]] |
 | 2 | Register only | Registers games you already extracted | [[Register]] |
 | 3 | LaunchBox integration | Adds your registered games to LaunchBox, fills in details and playlists, links art, and keeps LaunchBox in step. Opens any time, without registering first | [[LaunchBox Integration]] |
-| 4 | Propagate Controls | Copies controls from a game you set up to games of the same type | [[Propagate Controls]] |
+| 4 | Controls | Sets up your games' controls from your controller layout. Also checks controls, learns your arcade buttons, and lets you set any control by hand | [[Propagate Controls]] |
 | 5 | Crosshair setup | Adds custom crosshairs to lightgun games | [[Crosshairs]] |
 | 6 | ReShade setup | Visual filters: sharper image, CRT-style scanlines, borders | [[ReShade]] |
 | 7 | dgVoodoo2 setup | Fixes some old DX8, DirectDraw, and Glide games | [[dgVoodoo2]] |

@@ -116,6 +116,9 @@ After setup, the result screen says what changed and what was left alone. A game
 - it is a 32-bit game, or its type cannot be read
 - it already has a ReShade that TeknoParrot Manager did not install
 - its game file cannot be found (check its drive is connected, then run [[Health Check]])
+- its 32-bit or 64-bit type cannot be read. It is left unchanged, and the screen says it is not damaged.
+
+When a game already uses TeknoParrot's CRT look, the notice says that look stays on, ReShade adds another effect, and names the game. ReShade picks its hook from the game's real imports. For many games, setup ends with a short summary that groups skipped games by reason. Press `D` for the game lists. The result says only what happened.
 
 Before it installs anything, ReShade tells you how many of the games you picked it can change now (for example `You selected 4 games. 3 can be changed now.`) and that it leaves the others alone. Press `D` on the result screen to see why for each game. If a game only has a leftover ReShade.ini or older ReShade files, press `A` to replace them. You are asked to confirm, and a copy of the old files is saved first so you can undo it.
 

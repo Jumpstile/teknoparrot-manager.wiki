@@ -1,6 +1,6 @@
 # Quick Start
 
-Get TeknoParrot Manager (TPM) running in a few minutes. This page is for v1.0 RC9.4, the latest version. See the [releases page](https://github.com/Jumpstile/teknoparrot-manager/releases).
+Get TeknoParrot Manager (TPM) running in a few minutes. This page is for v1.0 RC9.4, the latest published release. See the [releases page](https://github.com/Jumpstile/teknoparrot-manager/releases).
 
 Test one game after each run.
 
@@ -10,7 +10,7 @@ Test one game after each run.
 
 [TeknoParrot](https://www.teknoparrot.com/) is a free Windows program that runs arcade games on a normal PC. **TPM is not TeknoParrot.** It is a helper that sets up TeknoParrot's saved game settings (called profiles) for many games at once, so you do not have to do each game by hand in `TeknoParrotUi.exe`.
 
-TPM does not provide game files, firmware, or BIOS. You bring your own.
+TPM does not provide game files, firmware, or BIOS (startup files some game systems need). You bring your own.
 
 It plays safe: it makes a backup first, shows a preview first, asks before it changes things, and stops if a check fails.
 
@@ -23,7 +23,7 @@ Registered, launched, and controls-ready are three different things. A game that
 |---|---|
 | **TeknoParrotUi.exe** | TeknoParrot's own window, where you launch games and set them up by hand. TPM edits the same profile files. |
 | **DAT file** | A community list of game names (Eggman/RomVault). TPM uses it to recognize games with odd or renamed files. |
-| **Control propagation** | You set up the controls for one game. TPM copies them to other games of the same type. |
+| **Controller layout** | Your choice of controller type (Xbox, PlayStation, Nintendo, arcade stick, or your learned arcade controls). TPM sets up your games' controls from it. |
 | **BepInEx** | A plugin framework some games use. See [[BepInEx]]. |
 | **FFB** | Force feedback for wheels and sticks. See [[FFB Setup]]. |
 
@@ -95,7 +95,7 @@ You can also double-click `TeknoParrot-Manager.bat`.
 | 17 | Create Support Package | You need to send diagnostics when asking for help. See [[Support Package]] |
 | 18 | Exit | |
 
-After each item you come back to this menu. In a small window the menu shows a short layout. At the prompt you can also type `H` (help), `L` (view log), or `Q` (quit).
+After each item you come back to this menu. The menu shows Game Requirements in its own color. In a small window the menu shows a short layout, each option shows in its section color, and one line names the colors. At the prompt you can also type `H` (help), `L` (view log), or `Q` (quit).
 
 Many result screens say `Press D for details`. Press `D` for the full technical information. It is also saved in the log.
 
@@ -114,13 +114,12 @@ Many result screens say `Press D for details`. Press `D` for the full technical 
   3) LaunchBox integration -- Add your registered games to LaunchBox,
                         fill in details and playlists, link art, keep
                         LaunchBox in step. Opens the LaunchBox choices
-                        (P, A, G, V, S, L, C, F, B) any time, without
-                        registering or extracting anything first. If you
-                        have no LaunchBox yet, it tells you so and how
-                        to continue.
+                        any time, without registering or extracting
+                        anything first.
   4) Controls        -- Set up your games' controls from your
                         controller layout, without going through
-                        AutoSync/Register first.
+                        AutoSync/Register first. Also checks which
+                        games have all their controls.
 
   GAME ENHANCEMENTS (OPTIONAL -- NOT EVERY GAME NEEDS THEM)
   ---------------------------------------------------------
@@ -151,12 +150,15 @@ Many result screens say `Press D for details`. Press `D` for the full technical 
   ---------------------------------------
   12) Postgres setup -- For games set to Existing PostgreSQL.
                         Installs/configures local PostgreSQL 8.3 for
-                        Golden Tee Live (2020 too), Power Putt Live,
-                        Silver Strike Bowling Live, Target Toss Pro.
+                        every Golden Tee Live game (also 2020),
+                        every PGA Tour game, Power Putt Live,
+                        Silver Strike Bowling Live, Target Toss Pro
+                        and Orange County Choppers.
                         Games on Internal storage (the new default)
                         need no database install and are skipped.
                         A missing game database is made from the
-                        game's own backup, then tested before ready.
+                        game's own backup. A game that ships none is
+                        left to TeknoParrot to make on first start.
                         Administrator is required if PostgreSQL isn't
                         installed yet.
   13) Required game patches -- Find required patches for supported exact
@@ -203,7 +205,9 @@ Enter 1-18:
 | D | Done: go on with the games you picked |
 | B | Back: cancel |
 
-After new games are registered, TPM asks once which country they should start in. Type `0` to leave them as they are. See [[Region Setup]].
+If a new game offers a region choice, TPM asks once after registering which country it should start in. Type the number of a country, or `0` to leave them as they are. To see a country's games first, type `L` and its number (example: `L1`). See [[Region Setup]].
+
+Remember: `P` (Preview) registers nothing. If you only previewed, run the same item again and choose `R` before you open TeknoParrotUI.
 
 **6.** Open `TeknoParrotUi.exe`. Your games are there.
 
@@ -213,9 +217,10 @@ After new games are registered, TPM asks once which country they should start in
 
 TPM sets up your controls from your controller layout. It does not copy controls from example games. Pick your layout once, and TPM uses it for your games.
 
-1. Choose **4) Controls**, then choice **2** to pick your controller layout: Xbox, PlayStation, Nintendo, arcade stick, or "My learned arcade controls" (for an arcade encoder in keyboard mode).
-2. Choose choice **1** to set up your games with that layout. AutoSync and Register do the same in their last step. Pad volume uses the stick clicks (L3 and R3). Choice **5** sets any one control by hand. See [[Propagate Controls]].
-3. Start **one** game and test it before you trust the rest.
+1. Run TPM and choose item 4 (Controls). It sets up your games with the controller layout you pick: Xbox, PlayStation, Nintendo, arcade stick or "My learned arcade controls" (for an arcade encoder in keyboard mode). See [[Controls]].
+2. Run TPM again (item 1 or 2) any time. At the end it also offers the Controller Layout step. Pad volume uses the stick clicks (L3 and R3). Choice 5 sets any one control by hand.
+3. Open TeknoParrot and set up by hand any control TPM could not set, such as steering or aim.
+4. Start **one** game and test it before you trust the rest.
 
 ---
 
@@ -225,7 +230,7 @@ TPM sets up your controls from your controller layout. It does not copy controls
 - [[Region Setup]] (11)
 - [[Postgres Setup]] (12), [[Required Game Patches]] (13)
 - [[Health Check]] (14)
-- Games that will not start because files are missing (PS3 firmware, Chihiro files): see [[Game Startup Files]], which also covers the optional System 11 saved files. [[CPS3 First-Boot Files]] covers the optional CPS3 step.
+- Games that will not start because files are missing (PS3 firmware, Chihiro files): see [[Game Startup Files]], which also covers the optional saved files for TeknoS11 arcade games. [[CPS3 First-Boot Files]] covers the optional CPS3 step.
 - [[LaunchBox Integration]] (3)
 
 ---

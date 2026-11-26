@@ -2,11 +2,11 @@
 
 ![TeknoParrot Manager](banner.png)
 
-TeknoParrot Manager sets up your extracted TeknoParrot games for you. It registers them, sets up their controls from your controller layout, and keeps your library tidy. It backs up your game settings before it changes them. It covers all 2,572 current TeknoParrot game profiles, including the 90 games on ten emulator types (Tekno3DO, TeknoCoJag, TeknoEagle, TeknoFL, TeknoG3D, TeknoGRE, TeknoPNet, TeknoPsikyo, TeknoTZ and TeknoVP).
+TeknoParrot Manager sets up your extracted TeknoParrot games for you. It registers them, sets up their controls from your controller layout, and keeps your library tidy. It backs up your game settings before it changes them. Every game profile in your TeknoParrot is supported, including the ten extra emulator types (Tekno3DO, TeknoCoJag, TeknoEagle, TeknoFL, TeknoG3D, TeknoGRE, TeknoPNet, TeknoPsikyo, TeknoTZ and TeknoVP). Checked with TeknoParrot 1.0.0.2339 (2,572 profiles).
 
 It is made for beginners and is also useful if you already know TeknoParrot. It hides complexity, not detail: repeatable bulk steps save manual work, and Details and the log show what was done.
 
-RC9.4 is the latest version. This page is for v1.0 RC9.4. Get it from the [releases page](https://github.com/Jumpstile/teknoparrot-manager/releases). Versions from RC8.1 on can update themselves in place with Check for Updates.
+This page is for v1.0 RC9.4. RC9.4 is the latest published release: https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.4. The previous release was RC9.3. Versions from RC8.1 on can update themselves in place with Check for Updates.
 What is new in v1.0 is listed at the top of the [[Changelog]].
 
 Test one game after each run before you trust the rest.
@@ -17,9 +17,9 @@ Test one game after each run before you trust the rest.
 
 1. Read [[Quick Start]]. It takes a few minutes.
 2. Run `TeknoParrotUi.exe` once so it downloads its game profiles.
-3. Run TeknoParrot Manager and choose **AutoSync** (games are ZIP files) or **Register only** (games are already extracted).
-4. Open TeknoParrotUI. Your games are there.
-5. Run TeknoParrot Manager again and choose **4) Controls**. Pick your controller layout (Xbox, PlayStation, Nintendo, or arcade stick). TeknoParrot Manager sets up your games with that layout.
+3. Run TeknoParrot Manager and choose **AutoSync** (games are ZIP files) or **Register only** (games are already extracted). It first asks `P`, `R` or `B`. `P` (Preview, the default) only shows what would change and registers nothing, so press **`R`** (Run now) to really set up your games.
+4. Open TeknoParrotUI. Your games are there (if you pressed `R`).
+5. Run TeknoParrot Manager again and choose **Controls**. Pick your controller layout (Xbox, PlayStation, Nintendo or arcade stick). It sets up your games with that layout.
 6. Test one game before you trust the rest.
 
 ---
@@ -33,7 +33,7 @@ Type a number and press Enter. After each task you come back to this menu.
 | 1 | AutoSync | Extracts your game ZIPs, then registers the games | [[AutoSync]] |
 | 2 | Register only | Registers games you already extracted | [[Register]] |
 | 3 | LaunchBox integration | Adds your registered games to LaunchBox, fills in details and playlists, links art, and keeps LaunchBox in step. Opens any time, without registering first | [[LaunchBox Integration]] |
-| 4 | Controls | Sets up your games' controls from your controller layout. Also checks controls, learns your arcade buttons, and lets you set any control by hand | [[Propagate Controls]] |
+| 4 | Controls | Sets up your games' controls from your controller layout. Also checks controls, learns your arcade buttons, and lets you set any control by hand | [[Controls]] |
 | 5 | Crosshair setup | Adds custom crosshairs to lightgun games | [[Crosshairs]] |
 | 6 | ReShade setup | Visual filters: sharper image, CRT-style scanlines, borders | [[ReShade]] |
 | 7 | dgVoodoo2 setup | Fixes some old DX8, DirectDraw, and Glide games | [[dgVoodoo2]] |
@@ -57,7 +57,7 @@ Items 5 to 11 are optional. Items 12 and 13 are only for some games.
 
 - [[Setup]] -- first run, folders, and saved settings
 - [[LaunchBox Integration]] -- add your games to LaunchBox
-- [[Game Startup Files]] -- firmware, System 11 saved files and other files some games need
+- [[Game Startup Files]] -- firmware, saved files for TeknoS11 arcade games and other files some games need
 - [[CPS3 First-Boot Files]] -- optional files that speed up the first start of CPS3 games
 - [[Registration Ledger]] -- the record of what AutoSync and Register did
 - [[Troubleshooting]] -- common problems and fixes
@@ -67,7 +67,7 @@ Items 5 to 11 are optional. Items 12 and 13 are only for some games.
 
 ## Who is it for?
 
-- Large TeknoParrot libraries and NAS-based collections
+- Large TeknoParrot libraries and NAS-based (network storage) collections
 - LaunchBox users
 - RetroBat and Batocera users
 

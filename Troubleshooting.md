@@ -11,7 +11,7 @@ If you are stuck, make a package with **17) Create Support Package** and ask for
 **It needs files TPM does not provide (firmware, BIOS, or settings files).**
 TPM checks for these before you start a game and says which games will not start. It never downloads them. It can copy them from your own game collection after checking them against the DAT list. To let it check, say yes when it offers to get the DAT list.
 
-- **PlayStation 3 (RPCS3) games:** put the PlayStation 3 firmware (`PS3UPDAT.PUP`, in the `[EMU] Sony PlayStation 3 Firmware` ZIP) in your collection. Run TPM again and answer `Y` when it offers to install it. This takes about a minute and no window opens.
+- **Arcade games on PlayStation 3 style hardware (RPCS3):** some arcade games (for example the Tekken 6 arcade games) need this. Put the firmware file (`PS3UPDAT.PUP`, in the `[EMU] Sony PlayStation 3 Firmware` ZIP) in your collection. Run TPM again and answer `Y` when it offers to install it. This takes about a minute and no window opens.
 - **Play! games:** each game needs its own small settings file (`.arcadedef`). Put the `[EMU] Play! working arcadedefs` ZIP in your collection, run TPM again, and answer `Y` when it offers to copy the files.
 - **Chihiro games:** four BIOS files are needed. They come from the `[EMU] CxbxR BIOS Firmware for Sega Chihiro` ZIP.
 - **PCSX2x6 games:** two firmware files are needed. They come from the `[EMU] PCSX2x6 Emulator BIOS Files` ZIP.
@@ -46,7 +46,7 @@ Copy that game's `.xml` from `UserProfiles` to a safe place first. Then choose t
 **A game shows up twice.**
 Two profile files may exist for one game. Compare their paths and settings, keep copies of both, and remove only the one you are sure is a duplicate.
 
-**A System 11 game was not registered.**
+**A TeknoS11 arcade game was not registered.**
 Some games name two ZIPs: the game's own ZIP and a parent ZIP. They must sit in the same folder. A folder that holds only the parent ZIP does not register the game. Put both ZIPs in one folder, then run Register again. See [[Register]].
 
 **TeknoParrot's own first-time setup is not finished.**
@@ -73,19 +73,10 @@ An extraction was cut short. Read the log and check the free space and the ZIP b
 ## Controls
 
 **A game's controls are still empty after Controls (menu 4).**
-TPM sets only controls that TeknoParrot's own file for the game lists, and only when your saved settings for the game are the same version as that file. Open the game once in TeknoParrotUI, then run menu 4 again. A control that a button clash skipped is named under "Still needs you". Set it with choice 5 (change one control by hand) or in TeknoParrotUI. See [[Propagate Controls]] (the Controls page).
+TPM sets only controls that TeknoParrot's own file for the game lists, and only when your saved settings for the game are the same version as that file. Open the game once in TeknoParrotUI, then run menu 4 again. A control that a button clash skipped is named under "Still needs you". Set it with choice 5 (change one control by hand) or in TeknoParrotUI. See [[Controls]].
 
 **A game's controls are wrong after setup.**
-Use **15) Restore backup** and look at the list before you restore. Fix your controller layout (menu 4, choice 2), or set the control by hand (menu 4, choice 5), then set up again.
-
-**A game has the wrong control type** (for example a trackball game treated as a lightgun).
-Add a `familyOverride` entry to `TeknoParrot-Manager.overrides.json`:
-
-```json
-{ "familyOverride": { "GameProfileCode": "trackball" } }
-```
-
-Valid values: `button`, `driving`, `lightgun`, `trackball`, `analog`, `spinner`. See [[Setup]].
+Use **15) Restore backup** and look at the list before you restore. Fix your controller layout (menu 4, choice 2), or set the control by hand (menu 4, choice 5), then set up again. See [[Controls]].
 
 TPM does not promise working controls, full-screen mode, firmware, or a game that starts. Map and test the controls in TeknoParrot and read ACTION REQUIRED.
 
@@ -114,7 +105,7 @@ TPM checks the download against the published SHA-256 value and looks inside the
 See [[Postgres Setup]].
 
 **It asks for the PostgreSQL password.**
-Choose `F` and type the existing password. TPM checks it and saves it. If nobody knows it and `X` is offered, choose it: it explains the manual steps and changes nothing. You can leave a password prompt by pressing Enter.
+Choose `F` and type the existing password. TPM checks it and saves it. If nobody knows it and `X` is offered, choose it: it explains why TPM cannot reset it for you and changes nothing. Then follow the steps in "If you forgot the PostgreSQL password" on [[Postgres Setup]]. Do the last steps (put your `pg_hba.conf` copy back) straight away. You can leave a password prompt by pressing Enter.
 
 **Golden Tee, Power Putt, Silver Strike Bowling, Target Toss or Orange County Choppers Pinball is skipped, or its database is not mentioned.**
 The game's profile is set to Internal storage (the new default). It needs no PostgreSQL. Start the game once and it makes its own database. Postgres setup and the health check skip it on purpose. Only games set to Existing PostgreSQL (or older profiles with no Storage box) use this page.
@@ -166,13 +157,13 @@ Some files were not verified or were left in place on purpose. Keep the reported
 That game cannot start yet: its game file, firmware or BepInEx is missing. Fix that (see [[Health Check]] and [[Game Startup Files]]). The note and the playlist entry go away by themselves when the problem is fixed. Notes you wrote yourself stay.
 
 **The Eggman DAT update says the current DAT is protected.**
-TPM will not overwrite a DAT inside your TeknoParrot folder. Choose a folder outside it (for example your ZIP folder) and try again.
+TPM will not save a DAT inside your TeknoParrot folder, your games folder or the folder TeknoParrot Manager runs from. Choose a different folder (for example your ZIP folder) and try again.
 
 **Start-up stops with "needs review" or "the registration evidence ledger is ...".**
 TPM could not safely check one of its own files. Keep every file and path it prints, make a support package, and ask for help. See [[Registration Ledger]].
 
 **The console shows `[UNLOGGED]`.**
-The log file cannot be written. Make sure the TeknoParrot folder is not read-only. Nothing is lost: the lines are shown on screen.
+The log file cannot be written. Make sure the TeknoParrot folder is not read-only. The lines are still shown on screen, but they are not saved to the log, so copy anything you need from the screen first.
 
 **TPM asks for my settings again.**
 You pressed `N` at `Use these settings?`, or the settings file was deleted or damaged (`WARNING: Saved configuration could not be read`). Answer the questions again. To start fresh, see "Resetting" in [[Setup]].

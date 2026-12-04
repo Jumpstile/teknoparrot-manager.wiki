@@ -24,9 +24,16 @@ TeknoParrot Manager saves copies for you:
 5) Rebuild one game from its ZIP: put one game folder back to exactly what
    its ZIP holds (your old folder is kept). It also has a choice to
    rebuild several games from their ZIPs at once.
+6) Undo a firmware install: remove the firmware folder that TeknoParrot
+   Manager installed for an emulator
+B) Back to the main menu
 ```
 
-3. At `Enter 1-5`, type a number and press Enter.
+3. At `Enter 1-6, or B to go back`, type a number and press Enter. Type `B`, or just press Enter, to go back to the main menu.
+
+For option 6, pick the RPCS3 firmware install. Check the folder and the file count, then type **YES** to remove it. TPM only removes a `dev_flash` folder it made that has not changed. Close the emulator first.
+
+If a saved game settings file cannot be checked, no game settings are changed. Choose another backup.
 
 Every list of backups is shown newest first. You pick every backup yourself, so restore cannot run in an unattended run.
 
@@ -100,7 +107,7 @@ If the result says `PARTIAL`, some files were left or could not be checked. Keep
 <details><summary>Details</summary>
 
 - If there is no backup, you see `No LaunchBox backup is available; no library writes were attempted.`
-- Only `Data\Emulators.xml`, `Data\Platforms.xml` and `Data\Platforms\<name>.xml` can be restored.
+- Only `Data\Emulators.xml`, `Data\Platforms.xml`, `Data\Platforms\<name>.xml`, and `Data\Playlists\<name>.xml` can be restored.
 - An older backup with no `manifest.json` is listed as `legacy snapshot; source library unknown`. Only the files in it are restored, and nothing else is deleted.
 - To restore by hand: close LaunchBox and BigBox, copy your current files to a safe folder, copy the backup files into LaunchBox's `Data\` folder at the same paths, then open LaunchBox again.
 

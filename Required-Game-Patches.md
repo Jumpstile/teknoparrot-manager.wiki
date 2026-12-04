@@ -27,9 +27,14 @@ TeknoParrot Manager never downloads these fixes. They come from your own game ZI
 ## What to expect
 
 - It only patches a game when the version matches exactly. A game that has no patch in the list is left alone.
-- You are asked only for the ZIP folder of the version you have. TeknoParrot Manager reads just the named file inside the ZIP. It does not unpack the whole ZIP.
+- If asked for a patch ZIP folder, press Enter to skip that patch. TPM asks again next time. If a patch ZIP is old or damaged, TPM tries the game ZIP next and says which ZIP it used.
 - TeknoParrot Manager never downloads a patch file. A few patches also accept the game's own ZIP (for example the APM3 `apm.dll` for Dead or Alive 6, Otoshu DX and Rolling Gunner). The screen names every file that would work. Other separate patch ZIPs, such as the Guilty Gear APM3 files, are a separate download that TeknoParrot Manager does not provide.
 - A copy of the original files is saved first, so Undo can put them back. Undo only works for patches TeknoParrot Manager installed.
+- If a patch only renames files, the screen names them. When the patch files are already in the game folder, TPM can rename the other DLLs without replacing the patch files. Undo puts the names back. If a file has changed since patching, removal may keep it and list it in the result. If a game drive is not connected, connect it or repair the path in [[Health Check]] (menu 14).
+- Dragon Dance is fixed only when `Game_liong.exe` is the exact original. If `ddraw.dll` is present, TPM renames it instead of deleting it. Undo puts both files back. The NVIDIA 640x480 setting is still a step you do yourself; see Game Notes.
+- Block King uses the replacement `game.exe` from the JConfig ZIP. Ghost Squad Evolution offers a shader fix for AMD or NVIDIA.
+- If TPM cannot tell which patch fits, you choose one or go back. This applies to the screen-size patch for The Fast and the Furious: Drift and the region patch for Chase H.Q. 2.
+- The House of the Dead EX and Tatsunoko vs. Capcom need a group of patch files. TPM copies them together or not at all. It backs up replaced files first. For Tatsunoko vs. Capcom it creates missing folders under `Wii` as needed; Undo removes only empty folders TPM created.
 - If your PC has two real graphics cards, you are asked once which one the game uses. Press Enter if you are not sure. Fixes made for one make of card are then skipped.
 
 <details>

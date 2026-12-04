@@ -23,16 +23,18 @@ On the first run TPM asks a few things. Your answers are saved, so later runs on
 
 | Question | What it means |
 |---|---|
-| TeknoParrot folder | The folder that has `TeknoParrotUi.exe`. TPM looks for it and asks `Use this path? (Y/N)`. If it finds more than one, pick a number. If it finds none, it asks `Type the path of your TeknoParrot folder, the one with TeknoParrotUi.exe in it, or Q to quit (or type B to browse)`. Type the folder, type `B` to browse, or type `Q` to quit (nothing is changed). TPM never offers a folder that has no `TeknoParrotUi.exe`. If you close the browse window without choosing, it asks again. If the folder does not exist, or has no `TeknoParrotUi.exe`, it tells you and asks again. |
-| Staging folder for game files | Where AutoSync puts extracted games, one folder per game. It has the same choices: type a path, or type `B` to browse. It must be outside TeknoParrot and outside your ZIP folder. |
+| TeknoParrot folder | The folder that has `TeknoParrotUi.exe`. TPM looks for it and lists the TeknoParrot folders it found, each with a number. Type a number to pick one, or use `R` to search again, `B` to type or browse for the folder, or `Q` to quit (nothing is changed). If it finds none, you see `No TeknoParrot folder was found (a folder needs TeknoParrotUi.exe in it).` and the same choices. After you choose `B`, it asks `TeknoParrot folder (or type B to browse)`: type the folder, or type `B` to browse. TPM never offers a folder that has no `TeknoParrotUi.exe`. If you close the browse window without choosing, it asks again. If the folder does not exist, or has no `TeknoParrotUi.exe`, it tells you and asks again. |
+| Staging folder for game files | Where AutoSync puts extracted games. Type a path or type `B` to browse. Pick a folder outside your TeknoParrot, game ZIP, and TeknoParrot Manager folders. |
 | Folder naming | `N` (default) names folders `GameName`. `Y` uses `GameName.teknoparrot` for RetroBat/Batocera. |
-| DAT list | Optional. A list of game names that helps TPM recognize games. Press `D` to download it, `B` to browse for one you have, or `N` to skip. |
-| Game ZIP folder | Asked when you first choose AutoSync. The folder that directly holds your `.zip` files. It can be a network folder. |
+| DAT list | An optional list of game names. Press `D` (the default) to download it, `B` to browse for one you have, or `N` to skip this time. |
+| Game ZIP folder | Asked when you choose AutoSync without a saved folder that works. Pick the folder that directly holds your `.zip` files. |
+
+You can paste a Windows **Copy as path** result, including its quotes, at a file or folder question. With one TeknoParrot install found, Enter picks it.
 
 <details>
 <summary>Details</summary>
 
-TPM looks for `TeknoParrotUi.exe` in common places: your LaunchBox Emulators folder, drive roots such as `C:\TeknoParrot`, folders such as `\Games\TeknoParrot` and `\Emulators\TeknoParrot`, and the Program Files folders on every drive.
+TPM searches the top folders and their folders on each local drive, plus common game and emulator folders. If it stops a search early, choose **B** to pick the folder yourself.
 
 </details>
 
@@ -84,7 +86,7 @@ Crosshairs stay in the script folder.
 |---|---|
 | `noSync` | ZIP names AutoSync always skips |
 | `onlySync` | AutoSync extracts only these ZIPs |
-| `subFolderMap` | For a game code, the sub-folder inside the game folder where its game file is, when Register cannot find it |
+| `subFolderMap` | The folder for a game code, relative to your TeknoParrot folder, not your games folder. Used when scanning the whole games folder for new games. It does not replace an existing profile. |
 | `datFile` | Full path to a DAT file |
 
 All keys are optional. Older versions had other keys (`noPropagate`, `forceArchetype`, `familyOverride` and `canonicalArchetype`). They are ignored if they are still in the file.

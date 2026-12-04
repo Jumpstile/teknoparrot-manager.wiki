@@ -10,11 +10,11 @@ AutoSync and Register only use the same controller layout. Their last step is th
 
 Menu 4 says "This sets up your games with your controller layout and checks which games have all their controls." Then it asks "Choose 1, 2, 3, 4 or 5". Pressing Enter picks 3, which changes nothing.
 
-- **1 - Set up games with my controller layout.** The first time, choose a layout once: Xbox, PlayStation, Nintendo, arcade stick or "My learned arcade controls". You can change any single button. Test and Service start empty. Volume Up and Volume Down use the left and right stick clicks (L3 and R3). Then set up one game, all your games at once (one preview, one `Y`), or game by game (a `Y` for each game). A saved copy of your `UserProfiles` is made first. You can put it back with [[Restore Backup]].
-- **2 - Choose or change my controller layout.** It is saved in TPM's own settings folder. If you have not saved a layout yet and TPM finds one kind of controller (a standard gamepad or an arcade encoder), it selects that layout for you and says so. Press Enter to use it, or pick another number. The answer is always yours. Your choices are Xbox, PlayStation, Nintendo, arcade stick or **My learned arcade controls**. The last one is for an arcade encoder in keyboard mode. It changes nothing in your games and needs no mode switch. It keeps your learned keys and input type. TPM does not check the mode.
+- **1 - Set up games with my controller layout.** For a gamepad layout, set up one game, all games with one approval, or one at a time. Test and Service start empty. The layout does not set the emulator's own volume keys. A checked copy of your game settings is made before a change. Use [[Restore Backup]] to put it back.
+- **2 - Choose or change my controller layout.** TPM saves your choice. If it finds one kind of controller, it may suggest a layout; press Enter to take it or pick another. Choose **My learned arcade controls** for arcade buttons that send keyboard keys. Changing your saved layout alone does not change your games.
 - **3 - Check which games have all their controls.** Every registered game is sorted into every control set up, some, none, or cannot tell. Press `D` for the games and the controls that are still missing. The Library health check shows the same counts on a Controls line. It changes nothing.
-- **4 - My controls.** It opens a small menu: 1 = Tell TPM which controls I have, 2 = Learn my arcade buttons, 3 = Show or print the controls of one game, 4 = Tell TPM how a game played, 5 = Show or print my cabinet controls, 6 = Undo my last save (only when a saved copy exists), B = Back. Nothing in your game files changes.
-  - Choice 1 asks Y/N questions about which controls you own (pad, arcade stick, trackball, spinner, wheel, lightgun, keyboard) and saves your answers. TPM also looks for extra devices such as Wii remotes, guitars, drums and dance pads. If TPM does not know what a device is, you can tell it. It ends with "TPM uses your answers in your control guides and your cabinet summary."
+- **4 - My controls.** This lets you describe your controls, learn arcade buttons, show or print game and cabinet controls, record how a game played, or undo the last cabinet save when a copy exists. Learning the keys saves them in TPM. The trackball step can write to games when you approve.
+  - Choice 1 asks what controls you own, such as a pad, stick, trackball, wheel, lightgun, or keyboard. TPM can also look for other devices such as Wii remotes, guitars, drums, and dance pads.
   - Choice 2 asks you to press each control (for example "Press Player 1 Start") and remembers the key it sends. If LEDBlinky is installed it offers its key list first.
   - Before it learns, it checks for a stuck button (2 seconds, hands off) and tells you if a press also sends another key or a button is still down after 3 seconds.
   - It offers the standard arcade keys that MAME and Ultimarc I-PAC boards both use only after you say yes and two buttons you press send those keys.
@@ -27,14 +27,27 @@ More in **My controls**: the page for one game starts with plain lines that comp
 What a layout setup does and does not do:
 
 - It sets only controls that TeknoParrot's own file for the game lists, and only when your saved settings for the game are the same version as that file. Otherwise the game is left alone, and the screen says why (often: open the game once in TeknoParrotUI).
-- It never replaces a controller button that is already set and never touches keyboard or arcade-encoder settings.
+A gamepad layout leaves keyboard and arcade encoder settings alone. To apply learned keys to a keyboard game, use the choices below.
 - **A clash skips only that control.** If a button the layout wants is already used by another control in that game, only that one control is skipped and named under "Still needs you". The rest of the game is still set up. TPM never writes a pad button that another control already uses. Set the skipped control with choice 5 or in TeknoParrotUI.
+- Player 2 stays on pad 2. The same button on a different pad is not a clash.
 - It does not set triggers or analog sticks (steering, aim, throttle). The preview names them so you can set them in TeknoParrotUI.
-- PlayStation and Nintendo controllers only work here when something shows them to Windows as an XInput controller. XInput is the standard mode most pads use, including PlayStation and Nintendo pads through Windows. An arcade stick needs its XInput mode only for the arcade stick layout. If your arcade encoder is in keyboard or DirectInput mode, choose **My learned arcade controls**.
+- PlayStation and Nintendo controllers work with these layouts when Windows sees them as XInput (a standard gamepad mode). Set DirectInput buttons that do not send keys in TeknoParrotUI.
 - Switching a game to XInput may stop that game from using an arcade encoder. Choose game by game if you are not sure.
 - A saved copy of your game settings is made and checked first. Each changed game is read back and compared, and put back exactly if the check fails. You can undo the whole run afterward.
 
 The controls check and the layout setup are not a test. Most game control lists come from TeknoParrot's own game file and no person has checked them. Start one game and test it.
+
+## Keyboard arcade buttons
+
+Choose **My learned arcade controls** (layout 5) if your buttons send keyboard keys. The screen shows your saved keys, grouped by player, menu and admin controls, and trackball. Press **L** to learn all controls, **C** to change one, **K** to keep the layout, or **B** to go back. It does not offer Xbox buttons. Back does not undo keys you already saved. If you stop learning early, keys you did not reach are kept.
+
+When setting up games with this layout:
+
+1. Press Enter for **Keep my game settings**, **2** to **Fill empty controls**, or **3** to **Replace keyboard keys and fill empty controls**. **4** is **Change my cabinet keys**; it saves keys in TPM, not in your games.
+2. TPM asks once for shared keys: Test, Service, Coin 1, Start 1, Coin 2, and Start 2. Confirm saving those keys separately from saving any game changes. Service can also reach a game's second Service button.
+3. Read each game's preview. At `Save these game changes? (Y/N, D = details)`, press **Y** to save. TPM makes a checked backup first, reads each file back, and puts the saved settings back if the check fails. It reports which controls were not set. It never changes a game's input type, mouse or controller settings when it applies learned keyboard keys.
+
+If you learn a trackball, roll it left and right, then up and down. Choose your device from the Windows list. TPM offers to set it in games with one trackball control, after a preview and your approval. It backs up and checks the settings first. Undo puts them back. It keeps an existing trackball unless you approve replacing it, and leaves games with a different trackball layout for you to set up by hand.
 
 ---
 

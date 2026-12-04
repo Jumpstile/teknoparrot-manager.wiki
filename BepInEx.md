@@ -9,7 +9,7 @@ TeknoParrot Manager installs or updates BepInEx only after you approve. It has n
 ## Quick steps
 
 1. Start TeknoParrot Manager. At `Enter 1-18:` type `10` and press Enter.
-2. The screen shows a few known examples of games that need BepInEx. The list comes from the TeknoParrot compatibility data (eggmansworld.github.io), so it stays current. Check the screen for the latest list.
+2. The screen shows examples of games that need BepInEx. Check the screen before picking a game.
 3. If some games have no BepInEx, you see `{n} game(s) do not have BepInEx. Only a few games need it, so they are left alone unless you pick them.` Pick a game from the list only if that game needs it. Press `B` when you are done picking.
 4. You see your list of games. New installs (no BepInEx yet) and updates are listed apart, and each update says why it is on the list.
 5. At `[Y] Install/update  [E] Edit the list (remove games)  [B] Back  [N] Cancel`, press `Y` to go ahead. `E` lets you type the numbers of games to take off the list (the other numbers do not change). `B` (the default) goes back and `N` cancels. Nothing is changed until you press `Y`.
@@ -24,6 +24,7 @@ TeknoParrot Manager installs or updates BepInEx only after you approve. It has n
 - A healthy BepInEx is updated only if a newer stable release is out. Up to date games are left alone.
 - There is no repair-reset and no removal choice.
 - If a game's folder is outside your games folder, or contains a link to another folder (a junction or symlink), that game is skipped before anything is downloaded or written. The screen tells you what to fix. Then run menu 10 again.
+- If a folder path is too long to set up BepInEx safely, the game is left untouched. Move it to a shorter folder, then run menu 10 again.
 
 If something goes wrong, the failure screen offers `R` to try again, `D` for details, `O` to open help and log guidance and `B` to go back. If a path is the problem, `H` opens the Library health check (menu 14). If it says the rollback could not be verified, do not retry. Keep the files it names and have the game folder checked first.
 

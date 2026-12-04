@@ -11,7 +11,7 @@ It never downloads or supplies these files. They must come from your own collect
 | Games | Missing item | What happens |
 |---|---|---|
 | PCSX2x6 games | PCSX2x6 firmware | Copied from your collection |
-| Chihiro games | Four Chihiro firmware files | Copied from your collection |
+| Chihiro games (including games of type `TeknoChi`) | Four Chihiro firmware files | Copied from your collection |
 | Arcade games on PlayStation 3 style hardware (RPCS3; for example the Tekken 6 arcade games) | Firmware file from your own collection | Installed from the firmware file in your collection. This is for those arcade games only. |
 | Play! games | The game's own settings file | Copied from your collection |
 
@@ -21,7 +21,7 @@ Only emulators that are installed in your TeknoParrot folder are checked. The ch
 
 ## When you see it
 
-- At the end of a normal run. In a preview or an unattended run it only tells you and copies nothing.
+- After **AutoSync** or **Register only**. TPM says the startup files are all there only if none are missing and every kind that is needed could be checked. A preview copies nothing. A run without questions only runs the Library health check.
 - In the Library health check (menu 14). If games are missing files and no saved path is broken, the menu offers **F** to fix them. See [[Health Check]].
 
 The screen says which games will not start and what to do next.
@@ -37,9 +37,11 @@ The screen says which games will not start and what to do next.
 
 The result names what was installed, what already matched, what is invalid (not the file the DAT list describes; the DAT list is a list of the right file names and fingerprints) and what was not finished.
 
-TeknoParrot Manager checks every file against the Eggman DAT list first, and checks the result after. If it has no DAT list, it cannot check the files, so it copies none. Start it again and let it get the DAT list when it asks.
+TeknoParrot Manager checks every file against the DAT list first, and checks the result after. If it has no DAT list, it cannot check the files, so it copies none. Start it again and let it get the DAT list when it asks.
 
 If a different file with the same name is already there, you are asked whether to replace it. Your file is copied to a backup first. The default is to keep yours.
+
+To undo the RPCS3 firmware folder TPM installed, use **15) Restore backup**, then **6) Undo a firmware install**. See [[Restore Backup]].
 
 ---
 

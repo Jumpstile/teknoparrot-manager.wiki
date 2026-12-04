@@ -39,7 +39,7 @@ Before anything changes, a new restore point of your current settings is saved a
 - The whole settings file of a game goes back. That includes the game path, controls, and every other setting. Changes you made since then are lost.
 - Restore all can also put back TeknoParrot Manager's own settings. If it does, the program closes after. Start it again to load them.
 - Games added after a restore point stay as they are when you restore one game. Restore all removes their settings files from `UserProfiles`, and the restore point made first keeps a copy.
-- A damaged restore point is not offered.
+- A damaged restore point is not offered. If a saved game settings file does not pass its check, nothing is restored. Choose another backup or restore point.
 
 <details>
 <summary>Details</summary>

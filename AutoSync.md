@@ -26,7 +26,7 @@ Every run starts with this choice:
   [B] Back
 ```
 
-A preview shows which games would be unzipped and why (new, changed ZIP, and so on). It makes no backup and changes no folders or profiles. It still reads your files and writes the log.
+A preview shows which games would be unzipped and why (for example, new games). It makes no backup and changes no folders or profiles. It still reads your files and writes the log.
 
 When the preview ends, you are asked if you want to make the changes for real. Answer `Y` and TeknoParrot Manager scans again first, so nothing is out of date. Answer `N` and nothing changes.
 
@@ -35,15 +35,17 @@ When the preview ends, you are asked if you want to make the changes for real. A
 ## What AutoSync does to games you already unzipped
 
 - **ZIP did not change:** the game folder is left alone. Your saves and settings stay as they are. You see `Already extracted (ZIP unchanged)`.
-- **ZIP changed:** the game folder is replaced with the new one. Before that, every file in the old folder that is extra or different from the ZIP (saves, settings, ReShade files) is copied to a backup folder. You find it here: `<your TeknoParrot folder>\TeknoParrotManager\Backups\AutoSyncReplaced\<game>_<date and time>\`.
+- **ZIP changed:** the game list still does not show a game that already has a folder. To replace one game from its ZIP, open Restore backup in the main menu and choose 5 (Rebuild one game from its ZIP); the old folder is kept. Health Check repair, or a game named in `onlySync`, can still replace the folder with the new one. Before that, every file in the old folder that is extra or different from the ZIP (saves, settings, ReShade files) is copied to a backup folder. You find it here: `<your TeknoParrot folder>\TeknoParrotManager\Backups\AutoSyncReplaced\<game>_<date and time>\`.
 - **Those files cannot be saved, or no Backups folder is set up:** that game is not updated, and nothing is changed for it. You see `This game was not updated`. Other games continue. Fix the Backups folder or free some space, then run AutoSync again.
 
-If AutoSync extracts nothing new, registration is skipped and you see one short note: `Nothing new was extracted, so registration was skipped. To register games already extracted, choose Register only.` It is only a note. It is not under ACTION REQUIRED and does not send you to a saved list.
+When there is nothing new to unzip, you see `Nothing new was extracted, so registration was skipped.` and `To register games already extracted, choose Register only.` If ZIPs failed to unzip, TPM says so and points you to **View Log**.
 
 <details><summary>Details</summary>
 
-- A game is unzipped again if its ZIP changed, the folder is missing, or an earlier unzip was cut short (a `.extracting` marker file stays next to the folder until the unzip is finished).
+- A game is unzipped again if the folder is missing or an earlier unzip was cut short (a `.extracting` marker file stays next to the folder until the unzip is finished).
 - Files whose names start with `!TeknoParrot Collection` (notes, changelog) are never unzipped.
+- The DAT list ZIP is not a game and is not unpacked. ZIPs deliberately skipped (for example, a ZIP with unsafe names or no supported game program) are counted apart from failed unzips.
+- If Windows Security blocks a file, read the reason and the steps shown. Only allow the file if you know it is safe.
 - A ZIP with unsafe file paths is refused before anything is written.
 - If two ZIPs in one run would write to the same game folder, only the first one is used.
 - The list of what was unzipped is kept in `TeknoParrot-Manager.syncstate.json` in your games folder.
@@ -104,7 +106,7 @@ During first setup you are asked `Use RetroBat folder naming? (Y/N, default N)`.
 
 <details><summary>Details</summary>
 
-To decide that a ZIP is already unzipped, AutoSync tries these in order: the exact or cleaned-up folder name, the RetroBat endings, the game code from the Eggman DAT list or an existing profile, known short names (Raw Thrills games and other games with path limits), and finally a match on name with date, version and region ignored. This only stops duplicate unzipping. It never deletes, renames or moves a folder.
+AutoSync can match an existing game folder even if its name differs from the ZIP. If two folders could match, it leaves both alone.
 
 </details>
 
@@ -116,7 +118,7 @@ You do not have to delete, move or reset anything first. Pick your TeknoParrot f
 
 RetroBat mode only changes the folder names TeknoParrot Manager makes. It does not change RetroBat. TeknoParrot runs the games and keeps each game's controls and input type; RetroBat keeps its own list and starts games its own way.
 
-TeknoParrot Manager does not set up mouse or keyboard input. Set one game's controls in TeknoParrotUI (RawInput is the Windows way of reading mouse and keyboard input), start it from TeknoParrot first, and test it. Starting from TeknoParrot and from RetroBat are two different ways to start a game, and TeknoParrot Manager cannot tell you why one works and the other does not. It can notice something that looks like a Sinden lightgun (a light gun that acts like a mouse), but it does not set one up.
+TPM does not switch a game to mouse or keyboard input. It can apply learned arcade keys to games already set up for keyboard input. Set up other devices in TeknoParrotUI and test one game there first. See [[Controls]].
 
 ---
 
@@ -128,6 +130,8 @@ When new games were unzipped, you are asked `Choice (N/A/B)`. `N` (the default) 
 
 AutoSync no longer stops when it reaches the LaunchBox step. See [[LaunchBox Integration]].
 
-The controls step is Controller Layout, the same screen as [[Controls]], choice 1. It sets up your games with the layout you chose, and you approve it first. In a Preview run it only shows what would change. If AutoSync is run without questions, it applies your saved layout after it makes a backup, or skips if you have not chosen one. (The `-Unattended` flag on its own runs only the Health Check.)
+The controls step is Controller Layout, the same screen as [[Controls]], choice 1. It sets up your games with the layout you chose, and you approve it first. In a Preview run it only shows what would change. Before it changes any game, it makes a backup of your game settings in `UserProfiles\FullBackup\`. (Running TeknoParrot Manager without questions, with the `-Unattended` flag, only runs the Health Check, not AutoSync.)
+
+For keyboard arcade buttons, choose **My learned arcade controls**. Learn all the keys or change one, then choose whether to apply them to your games. TPM shows each game and waits for your approval; it makes a checked backup and checks each saved file. See [[Controls]]. The result also says when all needed startup files could be checked and are in place. See [[Game Startup Files]].
 
 At the end, the ACTION REQUIRED list tells you if a game's controls are missing, not verified, unsupported or unknown. A game can be registered and still need its controls set up. Open TeknoParrot's controls screen, map the controls and test them before you call the game ready. See [[Controls]] to set up more games with your controller layout.

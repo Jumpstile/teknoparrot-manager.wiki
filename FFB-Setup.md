@@ -19,6 +19,8 @@ There are two ways to get it. You can use one or both. They cover different game
 6. If you chose the plugin, you see what will be installed or updated and are asked `Go ahead?` The plugin is not installed until you say `Y`. The FFB Blaster step (step 2) is already finished by then.
 7. Read the result. Start a game to try it.
 
+If some games could not be checked, the result is partial. A game set to use the free plugin instead is not counted as using FFB Blaster. If a plugin file changes after the preview, setup stops and puts back the files it took out.
+
 ---
 
 ## FFB Blaster (needs a membership)
@@ -65,7 +67,7 @@ TeknoParrot Manager lists the games covered by both. Then you answer once for al
 ## Undo
 
 - **FFB Blaster:** set the field back to `0` in the game's `UserProfiles\*.xml`, or use [[Restore Backup]] to go back to the saved copy. A restore also puts back anything else changed after that copy was made.
-- **Plugin:** to start the undo, open main menu item 9 (**Force feedback (FFB) setup**). Answer `Y` to the membership question, and `Y` to setting up the free plugin (the default is `N`; with `N` you never reach the next question). When asked about games covered by both, answer `Y` (keep native FFB Blaster). TeknoParrot Manager then backs up and removes only plugin files it recorded as its own (the plugin, the settings file and `SDL2.dll`), and only if they are unchanged. This works for games covered by both. For a game only the plugin covers, there is no menu choice to remove it. If you are not sure a file is part of the plugin, leave it.
+- **Plugin:** to start the undo, open main menu item 9 (**Force feedback (FFB) setup**). Answer `Y` to the membership question. This also turns on FFB Blaster for every registered game that has that setting, not only the games you want to undo. A copy of your UserProfiles is saved first. Then answer `Y` to setting up the free plugin (the default is `N`; with `N` you never reach the next question). When asked about games covered by both, answer `Y` (keep native FFB Blaster). TeknoParrot Manager then backs up and removes only plugin files it recorded as its own (the plugin, the settings file and `SDL2.dll`), and only if they are unchanged. This works for games covered by both. For a game only the plugin covers, there is no menu choice to remove it. If you are not sure a file is part of the plugin, leave it.
 
 [[Health Check]] shows which registered games could use FFB Blaster but do not have it on yet. It does not check the plugin, because that needs a look at the newest release online.
 

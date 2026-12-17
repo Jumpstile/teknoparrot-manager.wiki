@@ -16,8 +16,6 @@ dgVoodoo2 (by Dege) helps a few old games that crash or show a black screen. The
 
 The result screen says how many games were checked and how many need dgVoodoo2, then `You selected N games: X set up now, Y already set up (nothing to change), Z skipped, W failed` (only the counts that apply). The scan line shows how many games were checked out of the total. Kept DLL files are not checked or replaced, and `dgVoodoo.conf` comes from your dgVoodoo2 folder. The result says only what happened. This also happens when nothing needed changing. Press `D` to see every game you selected with its old graphics system, its result and the reason. The same list is in the log.
 
-If files needed for a game are missing from your dgVoodoo2 folder, that game is skipped. Add the files the screen names, then try again. If a setup fails in a shared game folder, the other games sharing it are reported as failed too. A run that only skips games or cannot check any of them reports that nothing changed. Connect any missing game drives before trying again, or use [[Health Check]] (menu 14).
-
 If no game needs dgVoodoo2, you see `No dgVoodoo2 setup is needed right now.` and nothing is changed. Press `D`, then `M`, if you still want to pick a game yourself.
 
 ---

@@ -19,7 +19,7 @@ TPM checks for these before you start a game and says which games will not start
 See [[Game Startup Files]]. For the optional CPS3 step, see [[CPS3 First-Boot Files]].
 
 **A game shows in TeknoParrotUI but will not launch.**
-Its path may point to the wrong `.exe`, or the game was not fully extracted. In TeknoParrotUI, point the game to the right `.exe`. Or run TPM and answer `Y` to `Check for and repair broken game paths now? (Y/N)`.
+Its path may point to the wrong `.exe`, or the game was not fully extracted. In TeknoParrotUI, point the game to the right `.exe`. Or run TPM and answer `Y` to `Check for and repair broken game paths now? Y = Yes, do it. N = No, leave it as it is`.
 
 **The game folder path is too long.**
 TPM finds and reads games in very long folder paths (over 259 characters). But installing add-ons into one stops with a message and changes nothing. Move the game to a shorter folder and try again. If a restore says the path is too long for Windows, move TeknoParrot to a folder with a shorter path.
@@ -47,7 +47,7 @@ Copy that game's `.xml` from `UserProfiles` to a safe place first. Then choose t
 Two profile files may exist for one game. Compare their paths and settings, keep copies of both, and remove only the one you are sure is a duplicate.
 
 **A TeknoS11 arcade game was not registered.**
-Some games need their own ZIP and a parent ZIP in the same folder. A parent ZIP on its own works only if the DAT list names it for that game. See [[Register]].
+Some games name two ZIPs: the game's own ZIP and a parent ZIP. They must sit in the same folder. A folder that holds only the parent ZIP does not register the game. Put both ZIPs in one folder, then run Register again. See [[Register]].
 
 **TeknoParrot's own first-time setup is not finished.**
 TPM says so in ACTION REQUIRED with the path to `TeknoParrotUi.exe`. Open it, choose your DAT file when it asks, let it scan for games, and set up your controls.
@@ -57,7 +57,7 @@ TPM says so in ACTION REQUIRED with the path to `TeknoParrotUi.exe`. Open it, ch
 ## AutoSync
 
 **A game does not extract.**
-Check that the ZIP folder is right and the ZIP is not damaged, and that the games drive has free space. If Windows Security blocked a file, TPM says so. Review the Windows Security warning before allowing anything. Open Details and read the log before you retry.
+Check that the ZIP folder is right and the ZIP is not damaged, and that the games drive has free space. A failed extraction leaves no half-made folder, so the next run tries again. Open Details and read the log before you retry.
 
 **My saves or settings in a game folder are gone.**
 AutoSync does not show a game that already has a folder, even if its ZIP changed, so it leaves that folder alone. Health Check repair can still replace a folder from a changed ZIP. When that happens, every file in the old folder that is extra or different from the ZIP (saves, settings, ReShade files) is copied first to `TeknoParrotManager\Backups\AutoSyncReplaced`. Copy what you need back from there.
@@ -66,7 +66,7 @@ AutoSync does not show a game that already has a folder, even if its ZIP changed
 It could not save the extra files first, or no Backups folder is set up. Nothing was changed for that game. Close programs that may be using the folder (a virus scanner, for example), check the free space and the Backups folder, and run AutoSync again.
 
 **A game extracts again on every run.**
-An extraction was cut short. Read the log and check the free space and the ZIP before you retry. Do not delete the `.extracting` marker just to hide the warning.
+An extraction was cut short. Run AutoSync again. TeknoParrot Manager puts the old game folder back itself when it can. When it cannot, it shows numbered steps (move the old game folder back, delete the `.extracting` file it names, run AutoSync again). Follow them. If it keeps an old game folder, copy your saves and settings out of it before you delete it.
 
 ---
 
@@ -89,10 +89,10 @@ See [[Check for Updates]].
 **"TeknoParrot Manager could not check for updates right now. Your current version is unchanged."**
 Your copy is unchanged. Try again later.
 
-**The update does not install.**
-If your folder is read-only, move TPM to a folder you can write to. If another TPM window is updating, let it finish. See [[Check for Updates]] for what to do if an update stops partway through.
+**I run a build before RC8.1 (such as RC8 or RC7) and the update does not install.**
+Builds before RC8.1 cannot install a whole release. This is a one-time step. Download the newest release ZIP from the [releases page](https://github.com/Jumpstile/teknoparrot-manager/releases) and extract all of it over your TeknoParrot Manager folder. After that, Check for Updates installs releases for you.
 
-**The update says `Free up some space and try again.`**
+**"There is not enough free space for the update."**
 Nothing was installed. Free some space on the drive that holds TeknoParrot Manager and try again.
 
 **"The update was not installed ..."**
@@ -156,7 +156,7 @@ Some files were not verified or were left in place on purpose. Keep the reported
 **A LaunchBox game has a `Needs setup` note, or is in a `Needs setup` playlist.**
 That game cannot start yet: its game file, firmware or BepInEx is missing. Fix that (see [[Health Check]] and [[Game Startup Files]]). The note and the playlist entry go away by themselves when the problem is fixed. Notes you wrote yourself stay.
 
-**The DAT update says the current DAT is protected.**
+**The Eggman DAT update says the current DAT is protected.**
 TPM will not save a DAT inside your TeknoParrot folder, your games folder or the folder TeknoParrot Manager runs from. Choose a different folder (for example your ZIP folder) and try again.
 
 **Start-up stops with "needs review" or "the registration evidence ledger is ...".**

@@ -4,13 +4,13 @@ The health check looks over your registered games and tells you what needs atten
 
 When it ends, it offers follow-up actions (repair a path, set up PostgreSQL, and so on). Those are separate steps. Each one tells you what it will do and asks before it changes anything.
 
-After a game path repair, the result says how many games were repaired and how many still need you, and what to do next. When a check could not run, the result says so. It never says everything is fine then.
+After a game path repair, the result says how many games were repaired and how many still need you, and what to do next. For example: `Repair result: 2 repaired, 1 still need you.` When a check could not run, the result says so. It never says everything is fine then.
 
 Path repair only points a game at the same game and version, even when another game uses the same file name. It does not point two games at one folder unless they are a known twin pair (a TeknoChi game and its older matching game). TPM leaves the game unchanged if the file is missing or a file is found in the wrong version's folder.
 
-Choose **R** to search for safe matches. Review the old and new paths and the reasons for any games left unchanged. Only approve the reviewed changes if they point to the right files. TPM makes a backup before it saves.
+When you choose `[R] Try automatic path repair`, you first see `Candidate paths found (no profile changes made):` with a before and an after path for each game. Games that cannot be pointed anywhere safely are listed under `Left unchanged, not pointed anywhere` with one reason per line, and are not changed. Only after you answer Y to `[Y] Apply only these reviewed candidates` are paths saved, after a safety backup. If no candidate is found, it says `No safe automatic candidates were found in this folder. Nothing was changed.` and offers S, D, B (and C when a ZIP source folder is set up).
 
-After registration, **Game Path Repair** lists games with no safe match. It shows the expected version and folder and what it found. **F** lets you pick a file. **R** removes the game from TeknoParrot after a backup, not from your drive. **S** skips for this run. **I** leaves it out until you turn it back on. **D** shows details. If two games claim the same file, neither path is saved.
+After registration, Game Path Repair lists games it could not fix. For a wrong version it shows the expected version, the version it found, and the folder where it found the file. `[F] Fix` lets you pick the game file. `[R] Remove` takes the game out of TeknoParrot after a backup; it never deletes game files. `[S] Skip` leaves it out this run. `[I] Ignore` adds it to your Ignore list, so every later step leaves it out until you turn it back on. These choices work on one, some, or all games. TPM shows the Ignore list with a number, the exact name and the saved path for each game, and you choose which games come back by number (Enter turns none back on). In Library health, `[G] Games you ignored` opens that list when it has games on it, and `[I] Choose for each game: fix, remove, skip or ignore` gives the same four choices for a game with no game file at its saved path. `[D] Details` shows the whole repair report. Enter picks Skip. Enter again skips all for this run.
 
 ---
 
@@ -37,11 +37,13 @@ One line per area. Each line starts with `OK`, `Needs attention`, `Not checked` 
 | [[BepInEx]] | Games whose profile says they need BepInEx but do not have it set up. |
 | [[Postgres Setup]] | Whether PostgreSQL is installed and running, whether games still need setup, and whether each game database is there and opens. A database that is not ready shows as `Problem - <game>`. A game that has no database yet but makes its own the first time it starts (`Profile ready`) is not a problem. A game set to Internal storage needs no database install. It is skipped and counted as `Game database: OK` with a note to start the game once so it makes its own database. |
 | Game startup files | Games whose emulator is missing files it needs to start. See below. |
-| Game types | Whether the emulator folder is installed or the game is not available yet. For a new type, TPM looks for a folder named after the platform or the type. If neither is there, you see `TeknoParrot needs an update`. Press `D` for the list. |
+| Game types | Whether each game's type is one TeknoParrot Manager knows, whether TeknoParrot has released the game yet (a game still in development shows as `not available yet`), and whether the emulator for that type is in your TeknoParrot folder. Press `D` for the list. |
 | Game files | Games that need you to pick the game file by hand, because their profile names no game file and TeknoParrot has no setup file for them. Press `D` for the list, then set the game file in TeknoParrotUI. |
+| Second game file | Games that need a second game file (for example a disc image) that is not set or not found. Press `D` for the list, then set the second game file in TeknoParrotUI. |
 | Saved files | A note (not a problem) when some arcade games that use the TeknoS11 loader (System 10, System 11, System 12, Sony ZN, Konami 573, Taito G-NET and similar boards) have no saved setup files yet. If you have the saved-files set for these games, the main run can copy it. See [[Game Startup Files]]. |
 | Game support | Whether games need you: a game file is missing, a second game file (for example a CHD, a disk-image file) is not chosen, or PostgreSQL settings are missing. Press `D` for counts per emulator. The setup steps come from the saved copy of the Game Notes page; this check never goes online. |
 
+If you have a `TeknosArcade` game (for example Appoooh or Robo Wres 2001) but not that game's own package folder (for example `TeknoAppoooh` or `TeknoFunkyBee`), the check asks you to update TeknoParrot. It also looks for the `TeknoDOS` and `TeknoRender0` folders when you have games that use them.
 
 The last lines give the verdict: `Everything looks fine.` or `Some things need attention.` If a check could not finish, you see `Some checks could not finish, so this is not an all-clear.` A game in a very long folder path counts as not fully checked.
 
@@ -56,7 +58,7 @@ Press `D` at any time to see every detail. The details are also saved in the log
 | Key | When it is shown | What it does |
 |---|---|---|
 | `R`, `M`, `S` | Some saved paths are broken | `R` searches your games folder for the right file, `M` lets you pick the file yourself, `S` searches another folder. TeknoParrot Manager shows what it found and asks before it changes a profile. A safety backup is made first. |
-| `P` | The game check finished and some games can be set up with PostgreSQL | Opens [[Postgres Setup]] (menu 12). If a game needs a database but has no starting file, put its `pg_backup` folder back first. |
+| `P` | Some games need PostgreSQL, and the game check finished | Opens [[Postgres Setup]] (menu 12). |
 | `F` | Games are missing startup files, no paths are broken and the game check finished | Opens the startup files review (see below). |
 | `6` to `10` | No broken paths and the game check finished | Opens ReShade, dgVoodoo2, GPU Fix, Force Feedback or BepInEx setup. |
 | `D`, `B` | Always | Details, or back to the main menu. |
@@ -67,7 +69,7 @@ Press `D` at any time to see every detail. The details are also saved in the log
 
 Some emulators need files before a game can start: firmware for arcade games on PlayStation 3 style hardware (RPCS3), PCSX2x6 firmware, Chihiro (CxbxR) firmware, and a settings file for each Play! game. The check only looks. It does not read or change those files.
 
-If files are missing, no saved paths are broken and the game check finished, you see `[F] Fix the missing startup files (shows what it found and asks before copying)`. If a saved path is broken or the check did not finish, the `F` choice is not shown. It looks in your own game collection and other TeknoParrot folders. It checks every file against the DAT list, asks before it copies, and keeps a different file that is already there unless you choose to replace it (your file is backed up first). Nothing is ever downloaded. See [[Game Startup Files]].
+If files are missing, no saved paths are broken and the game check finished, you see `[F] Fix the missing startup files (shows what it found and asks before copying)`. If a saved path is broken or the check did not finish, the `F` choice is not shown. It looks in your own game collection and other TeknoParrot folders. It checks every file against the Eggman DAT list, asks before it copies, and keeps a different file that is already there unless you choose to replace it (your file is backed up first). Nothing is ever downloaded. See [[Game Startup Files]].
 
 ---
 

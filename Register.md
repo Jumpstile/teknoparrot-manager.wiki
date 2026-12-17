@@ -18,21 +18,19 @@ Register only works on games that are already in your games folder. It does not 
 
 ## What you see
 
-At startup, TPM waits up to 30 seconds if TeknoParrot has not made its first game profile. If none appears, open TeknoParrot once, then start TeknoParrot Manager again. Failed registrations are counted and named in the result. Close TeknoParrotUI and choose **Register only** again; check **View Log** if a game still fails.
-
 | Result | Meaning |
 |---|---|
 | `Registered` | The profile was matched and the game now shows in TeknoParrot. |
-| `Registered (dat)` | The folder name matched the DAT list, so the profile code came from the list. |
+| `Registered (dat)` | The folder name matched the Eggman DAT list, so the profile code came from the list. |
 | `Registered (fuzzy ...)` | The folder name was close to a profile name. Shown in cyan with the folder name. Check that it is the right game. |
-| `Existing profile files: N` | These games already had a profile. They are left as they are. |
+| `Existing settings files: N` | These games already had their own TeknoParrot settings file. TeknoParrot Manager did not use those files to confirm the games you picked. The registration result shows any changes it made. |
 | Games listed under ACTION REQUIRED | TeknoParrot Manager could not choose safely. You pick the profile yourself in TeknoParrotUI. |
 
 An existing profile is never overwritten by registration. Two exceptions, both with a backup first: if you choose `S` for a duplicate (below), the existing profile is changed to point to the other folder; and if an already-added game's saved path points into another game's folder, it is fixed to the game's own folder.
 
 A real run ends with the banner `Registration run finished.` It means the run is over. It does not mean every game's controls are set up.
 
-**Two folders want the same profile.** If one profile is claimed by two folders (for example two copies of one game), TeknoParrot Manager asks `Resolve them now by picking which folder keeps the profile? (Y/N)`. For each one, choose `K` to keep the current folder, `S` to switch to the other folder, or `Q` to stop. A profile left unresolved is listed under ACTION REQUIRED. A preview only reports these.
+**Two folders want the same profile.** If one profile is claimed by two folders (for example two copies of one game), TeknoParrot Manager asks `Resolve them now by picking which folder keeps the profile? Y = Yes, do it. N = No, leave it as it is`. For each one, choose `K` to keep the current folder, `S` to switch to the other folder, or `Q` to stop. A profile left unresolved is listed under ACTION REQUIRED. A preview only reports these.
 
 ---
 
@@ -54,11 +52,8 @@ The question is not asked in a preview, in an unattended run, or when none of th
 
 - **Games with a second program.** A few games (for example the Initial D Arcade Stage series) start a second program next to the main one. Register fills in the second game path when that file sits in the same folder as the main one. A second path that already points at a file that exists is kept.
 - **Very long folder paths.** Games in folders longer than 259 characters are found and set up like any other game. Some games still cannot start from a long path. They are listed under ACTION REQUIRED with the short folder name to use.
-- **Blank profile.** A game with a blank saved path can be picked by hand. TPM fills it after a checked backup. This also applies to a blank second profile.
-- **Guide settings.** For a few games, TPM applies settings from Game Notes, such as hiding the cursor or limiting the frame rate. It changes only a setting that still has its original value, and makes a checked backup first. Use [[Restore Backup]] to undo.
-- **Startup files.** Some emulators need files before a game can start: firmware for arcade games on PlayStation 3 style hardware (RPCS3), PCSX2x6 firmware, Chihiro (CxbxR) firmware, and a settings file for each Play! game. A missing file shows up in ACTION REQUIRED, which tells you which one applies. In a normal run, TeknoParrot Manager then offers to copy the files from your own game collection after checking them against the DAT list. It never downloads them. See [[Game Startup Files]].
-  If TPM can check every needed startup file and none are missing, it says they are all there.
-- **Games that come as a set of ZIPs.** Some games (TeknoS11 arcade games, for example) name two ZIPs: the game's own ZIP and a parent ZIP. A game like this is registered only when both ZIPs are in the same folder. A folder that holds only the parent ZIP does not register the game, unless the DAT list names that parent ZIP for the game. Put both ZIPs in one folder, then run again. If one of these games also needs a disc image (`.chd`), it is chosen for you when exactly one is there. When there are several, none is guessed.
+- **Startup files.** Some emulators need files before a game can start: firmware for arcade games on PlayStation 3 style hardware (RPCS3), PCSX2x6 firmware, Chihiro (CxbxR) firmware, and a settings file for each Play! game. A missing file shows up in ACTION REQUIRED, which tells you which one applies. In a normal run, TeknoParrot Manager then offers to copy the files from your own game collection after checking them against the Eggman DAT list. It never downloads them. See [[Game Startup Files]].
+- **Games that come as a set of ZIPs.** Some games (TeknoS11 arcade games, for example) name two ZIPs: the game's own ZIP and a parent ZIP. A game like this is registered only when both ZIPs are in the same folder. A folder that holds only the parent ZIP does not register the game, unless the Eggman list names that parent ZIP for the game. Put both ZIPs in one folder, then run again. If one of these games also needs a disc image (`.chd`), it is chosen for you when exactly one is there. When there are several, none is guessed.
 - **Saved game files for TeknoS11 arcade games.** In a normal run, if a registered arcade game that uses the TeknoS11 loader (System 10, System 11, System 12, Sony ZN, Konami 573, Taito G-NET and similar boards) has no saved files yet, you are offered an optional step to copy them from your own saved-files set. See [[Game Startup Files]].
 
 ---
@@ -67,11 +62,10 @@ The question is not asked in a preview, in an unattended run, or when none of th
 
 Next, TeknoParrot Manager goes through these steps. Each one asks first:
 
-1. **Repair game paths.** If the automatic search cannot fix a path, **Game Path Repair** shows what it expected and what it found. A wrong version is not the same as a missing file. You can fix, remove, skip or ignore the game, or read Details. If two games claim the same file, neither path is saved. See [[Health Check]].
-2. **Pictures.** `Download the missing game pictures? (Y/N, D = use your own pictures)` fetches small icons from the TeknoParrotUIThumbnails project on GitHub. It never downloads games, and never replaces an icon you already have. A missing icon does not mean the game is unsupported. To use your own pictures, put `ProfileCode.png` files in `<your TeknoParrot folder>\TeknoParrotManager\Assets\CustomThumbnails\`.
-   After the download, TeknoParrot Manager names the games that still have no picture and asks `Do you want to pick your own pictures for some of them? (Y/N, D = Details)`. If you say Y, you choose the games and pick one PNG file for each.
+1. **Repair game paths.** `Check for and repair broken game paths now? Y = Yes, do it. N = No, leave it as it is` fixes games whose saved path points to a missing file. TPM uses the folder names and file name of the old saved path to find the game after you move your library. It saves a game only when one file clearly fits. For the rest, it offers to let you pick the file yourself. If some games are fixed and others still need you, the result says `Partly done: N repaired, N still need your help`. Press `D` to see each game and why.
+2. **Pictures.** `Download the missing game pictures? Y = Yes, do it. N = No, leave it as it is. D = Show how to use your own pictures instead` fetches small icons from the TeknoParrotUIThumbnails project on GitHub. It never downloads games, and never replaces an icon you already have. A missing icon does not mean the game is unsupported. To use your own pictures, put `ProfileCode.png` files in `<your TeknoParrot folder>\TeknoParrotManager\Assets\CustomThumbnails\`.
+   After the download, TeknoParrot Manager names the games that still have no picture and asks `Do you want to pick your own pictures for some of them? Y = Yes, do it. N = No, leave it as it is. D = Show the details`. If you say Y, you choose the games and pick one PNG file for each.
 3. **Controller layout.** The same screen as [[Controls]], choice 1. TPM sets up controls only from your controller layout. It does not copy controls from example games. It sets up your games with the layout you chose, and shows a preview first. In a Preview run it only shows what would change.
-   For keyboard arcade controls, choose **My learned arcade controls** to learn or change keys, preview the changes for each game, and save only if you approve. See [[Controls]].
 
 Every game profile in your TeknoParrot is supported, including the ten extra emulator types (Tekno3DO, TeknoCoJag, TeknoEagle, TeknoFL, TeknoG3D, TeknoGRE, TeknoPNet, TeknoPsikyo, TeknoTZ and TeknoVP). Games that TeknoParrot adds later register without a new TPM version. Screens, lists and reports show each game's full title, not its profile code.
 
@@ -116,7 +110,7 @@ After every real run, TeknoParrot Manager saves `TeknoParrot-Manager-controls.tx
 
 <details><summary>Details</summary>
 
-TeknoParrot Manager first matches the game's program file name to the profiles. For games that share a file name (for example `game.exe`), it then uses the DAT list, and last it compares the folder name with the profile names. The folder name is compared with the year, version and region parts removed.
+TeknoParrot Manager first matches the game's program file name to the profiles. For games that share a file name (for example `game.exe`), it then uses the Eggman DAT list, and last it compares the folder name with the profile names. The folder name is compared with the year, version and region parts removed.
 
 A close match (score 0.72 or higher, and clearly better than the next one) is registered and shown as `fuzzy`. Anything less sure goes to ACTION REQUIRED with its best guess.
 

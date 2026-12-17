@@ -122,8 +122,6 @@ When a game already uses TeknoParrot's CRT look, the notice says that look stays
 
 TeknoParrot Manager names every game it leaves out and says why. If the first check said 88 games could get ReShade and the result says 84 were set up, the result also says the other 4 were skipped at the last check, which games they were, and the reason for each. A game whose type could not be read is never called a 32-bit game. It says TeknoParrot Manager could not read the type, nothing was changed, and what you can do.
 
-In one-by-one mode (**S**), even if just one game is ready, setup asks before installing. If you replaced a hook file yourself, TPM keeps it unless you approve replacing it. If you cancel after downloading a new copy of ReShade, the download is kept and your games stay unchanged.
-
 Before it installs anything, ReShade tells you how many of the games you picked it can change now (for example `You selected 4 games. 3 can be changed now.`) and that it leaves the others alone. After a setup for many games, the result is a short summary (selected, set up, failed, skipped) with the skipped games grouped by reason, and no failure warning when every game that could be set up was set up. Press `D` on the result screen to see the game lists and why for each game. If a game only has a leftover ReShade.ini or older ReShade files, press `A` to replace them. You are asked to confirm, and a copy of the old files is saved first so you can undo it.
 
 ---
@@ -133,13 +131,13 @@ Before it installs anything, ReShade tells you how many of the games you picked 
 A bezel is a picture that frames the game on a wide screen, like the edge of an arcade cabinet. TeknoParrot Manager does not come with bezels and never downloads them. This step only uses `.png` bezel pictures you already have in a folder. A game needs ReShade first. A game without it is listed as `set up ReShade for this game first` and left alone.
 
 1. At `Action (S/R/U/B, default S)`, type `B`. You see `F) Pick bezels from my folder`, `U) Undo bezels I applied` and `X) Back`.
-2. Press Enter for `F`, then type or browse to your bezel folder. If you choose a whole drive, TPM searches that drive.
+2. Press Enter for `F`, then type or browse to your bezel folder.
 3. You see `Bezel preview. Nothing has been changed yet.` Each game shows the bezel it would get and how sure the match is: High, Medium or Low. A Low match, or a bezel with a different sequel number (a "4" picture for a "3" game), says `needs your choice` and is not applied unless you pick it. Games with no bezel in your folder are counted, not guessed.
 4. Type a game's number to pick a different bezel (or no bezel) for it. Your pick is remembered. Type `D` for details, `C` to cancel, or `A` to apply.
 
 The bezel is copied to the game's `reshade-shaders\Textures` folder as `bezel.png` and checked. A bezel you put there yourself is kept unless you say yes to replacing it, and a copy of yours is saved first. A game that shares its folder with other games is skipped, because one bezel would show on all of them.
 
-To undo, type `6`, `B`, then `U`. TPM leaves a bezel alone if you changed it after setup or the game moved. If the changed bezel has a saved original, TPM keeps the game in the Undo list and shows where that original is.
+To undo, type `6`, `B`, then `U`. Each bezel TeknoParrot Manager copied is removed, and the bezel you had before is put back. A file you changed since is left alone.
 
 TeknoParrot Manager puts the file where ReShade looks for it. It is not confirmed that every game shows it. Games in exclusive fullscreen, or that start through a loader, may not.
 
@@ -151,7 +149,7 @@ All of these start at menu 6.
 
 - **Change the look:** press `S` again, pick another look and games.
 - **Undo:** press `U` at the first screen. You see the games TeknoParrot Manager changed, newest first. Type a game's number, then `YES` to undo that game. Press `A`, then type `ALL`, to undo every game. Undo puts files back only while they are exactly as TeknoParrot Manager left them. If a game was changed after that, it is left as it is.
-- **Remove:** press `R` at the first screen and pick the games. You see a preview of what will be removed (`REMOVE`) and what is kept (`KEEP`). Type `REMOVE` to confirm; a backup is made first. Only files TeknoParrot Manager made are removed. A ReShade you installed yourself stays.
+- **Remove:** press `R` at the first screen and pick the games. You see a preview of what will be removed (rows that start `Remove from`) and what is kept (rows that start `Keep`). Type `REMOVE` to confirm; a backup is made first. Only files TeknoParrot Manager made are removed. A ReShade you installed yourself stays.
 
 [[Health Check]] shows how many registered games have ReShade installed. It does not treat that as a problem.
 

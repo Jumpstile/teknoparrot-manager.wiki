@@ -2,12 +2,12 @@
 
 ![TeknoParrot Manager](banner.png)
 
-TeknoParrot Manager sets up your own TeknoParrot games. It registers them, helps set up their controls, and keeps your library tidy. It backs up your game settings before it changes them, with one exception (see Staying safe below).
+TeknoParrot Manager sets up your extracted TeknoParrot games for you. It registers them, sets up their controls from your controller layout, and keeps your library tidy. It backs up your game settings before it changes them, with one exception (see Staying safe below). Every game profile in your TeknoParrot is supported, including the ten extra emulator types (Tekno3DO, TeknoCoJag, TeknoEagle, TeknoFL, TeknoG3D, TeknoGRE, TeknoPNet, TeknoPsikyo, TeknoTZ and TeknoVP). Checked with TeknoParrot 1.0.0.2370 (2,626 profiles).
 
 It is made for beginners and is also useful if you already know TeknoParrot. It hides complexity, not detail: repeatable bulk steps save manual work, and Details and the log show what was done.
 
-This page is for v1.0 RC9.6. [Download v1.0 RC9.6](https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.6), or use [[Check for Updates]] (menu 16) to install updates and restart in the same window.
-See the [[Changelog]] for what is new.
+This page is for v1.0 RC9.7. RC9.7 is the latest published release: https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.7. The previous release was RC9.6, after RC9.5, RC9.4 and RC9.3. Versions from RC8.1 on can update themselves in place with Check for Updates.
+What is new in v1.0 is listed at the top of the [[Changelog]].
 
 Test one game after each run before you trust the rest.
 
@@ -17,7 +17,7 @@ Test one game after each run before you trust the rest.
 
 1. Read [[Quick Start]]. It takes a few minutes.
 2. Run `TeknoParrotUi.exe` once so it downloads its game profiles.
-3. Run TeknoParrot Manager and choose **AutoSync** for games in ZIPs or **Register only** for games you already extracted. Choose **P** to preview changes or **R** to make them. A preview does not register games.
+3. Run TeknoParrot Manager and choose **AutoSync** (games are ZIP files) or **Register only** (games are already extracted). It first asks `P`, `R` or `B`. Press `P` (Preview, the default) first. It only shows what would change and registers nothing. If the preview looks right, run it again and press `R` (Run now) to really set up your games.
 4. Open TeknoParrotUI. Your games are there (if you pressed `R`).
 5. Run TeknoParrot Manager again and choose **Controls**. Pick your controller layout (Xbox, PlayStation, Nintendo or arcade stick). It sets up your games with that layout.
 6. Test one game before you trust the rest.
@@ -44,8 +44,8 @@ Type a number and press Enter. After each task you come back to this menu.
 | 12 | Postgres setup | Sets up PostgreSQL for games set to Existing PostgreSQL (games on Internal storage need none) | [[Postgres Setup]] |
 | 13 | Required game patches | Installs required fixes for exact game versions | [[Required Game Patches]] |
 | 14 | Library health check | Checks your library without changing it | [[Health Check]] |
-| 15 | Restore backup | Puts back game settings, PostgreSQL or LaunchBox backups; also rebuilds games or undoes a firmware install | [[Restore Backup]], [[Reset and Restore]] |
-| 16 | Check for Updates | Installs a newer release and restarts in the same window | [[Check for Updates]] |
+| 15 | Restore backup | Puts back UserProfiles, PostgreSQL, or LaunchBox backups, or resets games | [[Restore Backup]], [[Reset and Restore]] |
+| 16 | Check for Updates | Checks GitHub for a newer release | [[Check for Updates]] |
 | 17 | Create Support Package | Makes one ZIP of logs and reports to send when you ask for help | [[Support Package]] |
 | 18 | Exit | Closes the program | |
 
@@ -92,7 +92,7 @@ You may not need it if you only manage a few games by hand.
 - Windows owns drivers, permissions, services, and input devices.
 - PostgreSQL owns its service and databases.
 - Dolphin/Triforce and PCSX2x6 own their runtimes, firmware, and BIOS. BepInEx owns its plugins.
-- The optional DAT is a separate list of game names, not a source of game files.
+- Eggman/RomVault owns its community DAT list.
 
 </details>
 

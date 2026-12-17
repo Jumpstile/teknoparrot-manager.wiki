@@ -20,8 +20,6 @@ Setup finds the games that need it by itself. If none of your registered games n
 
 At the end, press Enter to go back to the menu, or `D` for details. Everything on the screen is also in the log.
 
-When setup needs a separate administrator window to install or rebuild PostgreSQL, the result appears in the original window. You can return to the menu from there.
-
 ---
 
 ## The two passwords
@@ -48,7 +46,6 @@ If the saved database password does not work, you are told. Choose `F` and type 
 - A database that already exists is never recreated and never restored over.
 - A game profile that already has its own password, server, port or user is listed, and you are asked first. `K` keeps them as they are (the default). `R` replaces the password in them.
 - A game that has no starting database file (`pg_backup` folder) is `Profile ready` when TeknoParrot creates its database itself (Golden Tee Live 2018 and newer, Golden Tee PGA Tour). Start the game once. Any other game with none cannot get a database: it is left out and named, and every other game is still set up.
-- If you choose **K** to keep a game's settings and it shares a database name with another game, setup leaves both games out. Run **12) Postgres setup** again and choose **R** to replace the saved settings, or give the game you kept its own database name in TeknoParrot.
 - Two games that name the same database (Golden Tee Live 2006 and Orange County Choppers Pinball both use `GameDB06`) keep their saved progress in the same tables, so one database cannot hold both. The first game keeps the name. The other gets its own database, made from its own backup, and its profile is saved with the new name. The old database is not changed and nothing is deleted. If a game that shares the name has no starting file, setup stops before changing anything. [[Health Check]] names games that still share one database.
 - A backup that holds data that is not valid UTF8 (Golden Tee Live 2006 has some) is restored into a database that keeps every byte, so no table comes back empty.
 - If a check fails, setup puts your data back and checks that it worked, and tells you which game and why. If it cannot show that your data is back, it says so (see "If setup stops" below).
@@ -82,7 +79,7 @@ You do it yourself, on purpose, with the steps below, and you turn the safety ch
 7. Open Postgres setup again, choose **F** and type the new password.
 8. Check the safety check is back on. The `trust` line must be gone from `pg_hba.conf`. If it is still there, repeat step 6.
 
-Do step 6 straight away. While PostgreSQL is using the `trust` line, any program on this PC can log in as `postgres`. If a step fails after step 3, still do step 6 first. If you have no copy from step 2, stop the service, delete the `trust` line you added in step 3, then start the service again.
+Do step 6 straight away. While the `trust` line is there, any program on this PC can log in as `postgres`. If a step fails after step 3, still do step 6 first. If you have no copy from step 2, delete the `trust` line you added in step 3 instead.
 
 If it does not work:
 
@@ -110,7 +107,7 @@ If it does not work:
 
 **Administrator.** Installing PostgreSQL needs administrator access. TeknoParrot Manager asks for it itself through the Windows permission box and continues by itself after you approve. Approving alone does not mean setup worked, so read the result.
 
-**Where this comes from.** This automates the manual steps in [the manual guide](https://github.com/Eggmansworld/tp-it-guides), which also explains how to do it by hand.
+**Where this comes from.** This automates the manual steps in [Eggmansworld/tp-it-guides](https://github.com/Eggmansworld/tp-it-guides), which also explains how to do it by hand.
 
 </details>
 

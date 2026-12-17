@@ -42,6 +42,4 @@ At the end of a normal run you may also be asked `Apply now?` for GPU fix. Answe
 
 The GPU fix offered at the end of first-time setup shows the same result screen as the menu when some games were skipped or failed: how many games you selected, changed, skipped and failed. If it finishes cleanly, it shows one short summary line and no counts. A game on a drive that is not connected is called skipped, not failed. The drive letter is named, and it points to [[Health Check]] to repair the game paths.
 
-After fixing the problem, choose **8) GPU fix setup** again from the main menu.
-
 </details>

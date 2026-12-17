@@ -11,7 +11,7 @@ It never downloads or supplies these files. They must come from your own collect
 | Games | Missing item | What happens |
 |---|---|---|
 | PCSX2x6 games | PCSX2x6 firmware | Copied from your collection |
-| Chihiro games (including games of type `TeknoChi`) | Four Chihiro firmware files | Copied from your collection |
+| Chihiro games | Four Chihiro firmware files | Copied from your collection |
 | Arcade games on PlayStation 3 style hardware (RPCS3; for example the Tekken 6 arcade games) | Firmware file from your own collection | Installed from the firmware file in your collection. This is for those arcade games only. |
 | Play! games | The game's own settings file | Copied from your collection |
 
@@ -21,7 +21,7 @@ Only emulators that are installed in your TeknoParrot folder are checked. The ch
 
 ## When you see it
 
-- After **AutoSync** or **Register only**. TPM says the startup files are all there only if none are missing and every kind that is needed could be checked. A preview copies nothing. A run without questions only runs the Library health check.
+- At the end of a normal run. In a preview or an unattended run it only tells you and copies nothing.
 - In the Library health check (menu 14). If games are missing files and no saved path is broken, the menu offers **F** to fix them. See [[Health Check]].
 
 The screen says which games will not start and what to do next.
@@ -37,11 +37,9 @@ The screen says which games will not start and what to do next.
 
 The result names what was installed, what already matched, what is invalid (not the file the DAT list describes; the DAT list is a list of the right file names and fingerprints) and what was not finished.
 
-TeknoParrot Manager checks every file against the DAT list first, and checks the result after. If it has no DAT list, it cannot check the files, so it copies none. Start it again and let it get the DAT list when it asks.
+TeknoParrot Manager checks every file against the Eggman DAT list first, and checks the result after. If it has no DAT list, it cannot check the files, so it copies none. Start it again and let it get the DAT list when it asks.
 
 If a different file with the same name is already there, you are asked whether to replace it. Your file is copied to a backup first. The default is to keep yours.
-
-To undo the RPCS3 firmware folder TPM installed, use **15) Restore backup**, then **6) Undo a firmware install**. See [[Restore Backup]].
 
 ---
 
@@ -50,7 +48,7 @@ To undo the RPCS3 firmware folder TPM installed, use **15) Restore backup**, the
 Arcade games that use the TeknoS11 loader (System 10, System 11, System 12, Sony ZN, Konami 573, Taito G-NET and similar boards) need no startup file to start. But without saved files, one of these games sets itself up from scratch, which can take hours. If you have your own saved-files set (the `[NVRAM] TeknoS11 preinstalled game files for System 11` ZIP, which covers all these boards), TeknoParrot Manager can copy the saved files for your games.
 
 - You see `OPTIONAL: Saved game files for TeknoS11 arcade games` near the end of a normal run, only when a registered TeknoS11 arcade game has no saved files yet.
-- If the ZIP is in your collection folders, it says it found the set and asks `Copy the saved files for these games? (Y/N, default Y)`. If not, it asks `Do you have the saved-files set? (Y/N, default N)`. Answer `Y`, then choose `F` for a folder or `Z` for a ZIP, and pick it.
+- If the ZIP is in your collection folders, it says it found the set and asks `Copy the saved files for these games? Y = Yes, do it. N = No, leave it as it is. Just pressing Enter means Y`. If not, it asks `Do you have the saved-files set? Y = Yes. N = No. Just pressing Enter means N`. Answer `Y`, then choose `F` for a folder or `Z` for a ZIP, and pick it.
 - The files go to `TeknoS11\state\<game>\cabinet-1` in your TeknoParrot folder. It only adds files. A file that is already there is kept, never replaced.
 - If your set has no saved files for some of your games, it names them. Those games start without them.
 - It does not ask again when your set has nothing new for your games. It never downloads the set.
